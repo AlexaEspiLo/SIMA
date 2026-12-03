@@ -48,9 +48,9 @@ En otra terminal ejecuta `.\venv\Scripts\python.exe -m streamlit run app/streaml
 
 ### Fuentes y cobertura
 
-El cuadro 3.2 de la Unidad de Política Migratoria está en `data/raw/cuadro32/`. Los archivos incluidos cubren enero–diciembre de 2024 y 2025 y enero–septiembre de 2026. El ETL verifica por mes y sexo que los municipios sumen el subtotal estatal y las entidades sumen el total nacional. Conserva por separado los dos niveles en `municipios.csv` y `eventos.csv`. Cuando existe la carpeta de cuadros 3.2, el cuadro 3.1 de referencia se excluye de la suma. Para reproducir el análisis anual anterior se conserva el tag Git `respaldo-antes-cuadro-32`.
+El cuadro 3.2 de la Unidad de Política Migratoria está en `data/raw/cuadro32/`. Los archivos incluidos cubren enero–diciembre de 2023, 2024 y 2025 y enero–septiembre de 2026. El ETL verifica por mes y sexo que los municipios sumen el subtotal estatal y las entidades sumen el total nacional. Conserva por separado los dos niveles en `municipios.csv` y `eventos.csv`. Cuando existe la carpeta de cuadros 3.2, el cuadro 3.1 de referencia se excluye de la suma. Para reproducir el análisis anual anterior se conserva el tag Git `respaldo-antes-cuadro-32`.
 
-La serie descriptiva conserva todos los meses publicados. El modelo compara enero–septiembre en los tres años y recalcula en esa ventana el mínimo de 30 eventos, las proporciones mensuales, el peso nacional y la proporción de mujeres. La unidad es una entidad en un periodo. El nombre histórico del campo `eventos_anio` corresponde al total dentro de la ventana del modelo. Los perfiles publicados son promedios del conjunto de entrenamiento.
+La serie descriptiva conserva todos los meses publicados. El modelo compara enero–septiembre en los cuatro años y recalcula en esa ventana el mínimo de 30 eventos, las proporciones mensuales, el peso nacional y la proporción de mujeres. La unidad es una entidad en un periodo. El nombre histórico del campo `eventos_anio` corresponde al total dentro de la ventana del modelo. Los perfiles publicados son promedios del conjunto de entrenamiento.
 
 ### Selección e interpretación
 
@@ -64,11 +64,12 @@ El control contra el cuadro 3.1 reproduce los totales nacionales anuales de 2024
 
 | Año | Eventos | Proporción de mujeres | Grupo |
 |---|---:|---:|---:|
+| 2023 | 4,611 | 30.7 % | 3 |
 | 2024 | 7,401 | 36.6 % | 2 |
-| 2025 | 867 | 26.5 % | 1 |
-| 2026 | 293 | 14.3 % | 2 |
+| 2025 | 867 | 26.5 % | 2 |
+| 2026 | 293 | 14.3 % | 4 |
 
-En 2026 el perfil volvió al grupo asignado en 2024 a pesar de la caída en volumen. Para orientar una revisión territorial, el tablero permite consultar en qué municipios se registraron los eventos y cómo cambió su distribución mensual. Con ocho grupos, la silueta fue 0.207 y el ARI por remuestreo fue 0.546. Las siluetas de validación fueron −0.035, −0.063 y 0.286. Dos pliegues dieron valores negativos, lo que limita la confianza en fronteras precisas entre perfiles. Al retirar el peso nacional, el ARI fue 0.26: la elección de esa variable afecta las agrupaciones. Los cambios de grupo son descriptivos y las cifras de 2026 son preliminares.
+Con el modelo entrenado en 2023 y 2024, Puebla conservó el grupo 2 en 2025 y pasó al grupo 4 en 2026. Los identificadores pertenecen a esta corrida. El modelo final obtuvo una silueta de 0.182 y un ARI por remuestreo de 0.490. Las siluetas de validación fueron 0.018, 0.021 y −0.001, lo que indica escasa separación en los pliegues de validación. El tablero permite contrastar las asignaciones con los conteos municipales y el perfil mensual. Las cifras de 2026 son preliminares.
 
 Con SQLite cargada, ejecuta `python -m tests.verificar_local` para comprobar la API, inferencia, conciliación municipal y ejecución de Streamlit sobre un puerto local temporal.
 

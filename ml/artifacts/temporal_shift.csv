@@ -1,60 +1,60 @@
 entidad,anio,cluster,anio_ref,cluster_ref,cambio
-Aguascalientes,2025,1,2024,5,1
-Baja California,2025,3,2024,0,1
-Baja California Sur,2025,3,2024,2,1
-Campeche,2025,1,2024,3,1
-Chiapas,2025,1,2024,0,1
-Chihuahua,2025,2,2024,3,1
-Ciudad de México,2025,1,2024,2,1
-Coahuila,2025,1,2024,1,0
-Durango,2025,1,2024,3,1
-Guanajuato,2025,2,2024,6,1
-Guerrero,2025,1,2024,3,1
-Hidalgo,2025,1,2024,2,1
-Jalisco,2025,2,2024,7,1
-Michoacán,2025,2,2024,4,1
-Morelos,2025,2,2024,2,0
-México,2025,1,2024,1,0
-Nuevo León,2025,1,2024,1,0
-Oaxaca,2025,1,2024,2,1
-Puebla,2025,1,2024,2,1
-Querétaro,2025,2,2024,3,1
-Quintana Roo,2025,1,2024,2,1
-San Luis Potosí,2025,2,2024,1,1
-Sinaloa,2025,1,2024,4,1
-Sonora,2025,1,2024,1,0
-Tabasco,2025,1,2024,0,1
-Tamaulipas,2025,1,2024,1,0
-Tlaxcala,2025,1,2024,1,0
-Veracruz,2025,1,2024,0,1
-Yucatán,2025,2,2024,2,0
-Zacatecas,2025,3,2024,2,1
-Baja California,2026,2,2024,0,1
-Baja California Sur,2026,6,2024,2,1
-Campeche,2026,3,2024,3,0
+Aguascalientes,2025,2,2024,6,1
+Baja California,2025,1,2024,1,0
+Baja California Sur,2025,1,2024,2,1
+Campeche,2025,2,2024,1,1
+Chiapas,2025,2,2024,0,1
+Chihuahua,2025,3,2024,1,1
+Ciudad de México,2025,2,2024,3,1
+Coahuila,2025,2,2024,2,0
+Durango,2025,2,2024,1,1
+Guanajuato,2025,6,2024,5,1
+Guerrero,2025,2,2024,1,1
+Hidalgo,2025,2,2024,6,1
+Jalisco,2025,3,2024,7,1
+Michoacán,2025,4,2024,3,1
+Morelos,2025,6,2024,6,0
+México,2025,2,2024,1,1
+Nuevo León,2025,2,2024,2,0
+Oaxaca,2025,2,2024,1,1
+Puebla,2025,2,2024,2,0
+Querétaro,2025,6,2024,1,1
+Quintana Roo,2025,2,2024,1,1
+San Luis Potosí,2025,5,2024,2,1
+Sinaloa,2025,2,2024,4,1
+Sonora,2025,3,2024,2,1
+Tabasco,2025,2,2024,0,1
+Tamaulipas,2025,2,2024,2,0
+Tlaxcala,2025,3,2024,2,1
+Veracruz,2025,2,2024,1,1
+Yucatán,2025,2,2024,6,1
+Zacatecas,2025,1,2024,2,1
+Baja California,2026,0,2024,1,1
+Baja California Sur,2026,5,2024,2,1
+Campeche,2026,1,2024,1,0
 Chiapas,2026,0,2024,0,0
-Chihuahua,2026,2,2024,3,1
-Ciudad de México,2026,0,2024,2,1
-Coahuila,2026,2,2024,1,1
-Durango,2026,2,2024,3,1
-Guanajuato,2026,2,2024,6,1
-Guerrero,2026,2,2024,3,1
-Hidalgo,2026,2,2024,2,0
-Jalisco,2026,2,2024,7,1
-Michoacán,2026,2,2024,4,1
-Morelos,2026,2,2024,2,0
-México,2026,2,2024,1,1
-Nuevo León,2026,2,2024,1,1
-Oaxaca,2026,2,2024,2,0
-Puebla,2026,2,2024,2,0
-Querétaro,2026,2,2024,3,1
-Quintana Roo,2026,2,2024,2,0
-San Luis Potosí,2026,0,2024,1,1
-Sinaloa,2026,2,2024,4,1
-Sonora,2026,1,2024,1,0
+Chihuahua,2026,0,2024,1,1
+Ciudad de México,2026,3,2024,3,0
+Coahuila,2026,2,2024,2,0
+Durango,2026,4,2024,1,1
+Guanajuato,2026,1,2024,5,1
+Guerrero,2026,1,2024,1,0
+Hidalgo,2026,3,2024,6,1
+Jalisco,2026,3,2024,7,1
+Michoacán,2026,3,2024,3,0
+Morelos,2026,3,2024,6,1
+México,2026,4,2024,1,1
+Nuevo León,2026,3,2024,2,1
+Oaxaca,2026,3,2024,1,1
+Puebla,2026,4,2024,2,1
+Querétaro,2026,4,2024,1,1
+Quintana Roo,2026,3,2024,1,1
+San Luis Potosí,2026,3,2024,2,1
+Sinaloa,2026,4,2024,4,0
+Sonora,2026,2,2024,2,0
 Tabasco,2026,0,2024,0,0
-Tamaulipas,2026,2,2024,1,1
-Tlaxcala,2026,2,2024,1,1
-Veracruz,2026,0,2024,0,0
-Yucatán,2026,2,2024,2,0
-Zacatecas,2026,4,2024,2,1
+Tamaulipas,2026,0,2024,2,1
+Tlaxcala,2026,3,2024,2,1
+Veracruz,2026,3,2024,1,1
+Yucatán,2026,3,2024,6,1
+Zacatecas,2026,3,2024,2,1
