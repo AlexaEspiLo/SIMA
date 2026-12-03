@@ -1,0 +1,161 @@
+"""Tablero de tipologías territoriales de eventos migratorios.
+
+Arranque local:  streamlit run app/streamlit_app.py
+(La API debe estar corriendo; la URL se toma de la variable API_URL.)
+"""
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import requests
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ml.geo import COORDS  # noqa: E402
+
+API = os.getenv("API_URL", "http://localhost:8000")
+MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+
+st.set_page_config(page_title="Tipologías de eventos migratorios", page_icon="🗺️", layout="wide")
+
+
+@st.cache_data(ttl=120)
+def get(ruta, **params):
+    r = requests.get(f"{API}{ruta}", params=params or None, timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+def post(ruta, cuerpo):
+    r = requests.post(f"{API}{ruta}", json=cuerpo, timeout=60)
+    r.raise_for_status()
+    return r.json()
+
+
+try:
+    salud = get("/health")
+    resumen = get("/resumen")
+except Exception as e:
+    st.error(f"No pude conectar con la API en {API}. ¿Está corriendo? Detalle: {e}")
+    st.stop()
+
+st.title("🗺️ Tipologías territoriales de los eventos migratorios irregulares registrados en México")
+st.caption("Aprendizaje no supervisado sobre registros administrativos de la Unidad de Política Migratoria. "
+           "Enfoque: Equidad social y de género. Foco de lectura: Puebla.")
+if salud.get("origen_datos") != "real":
+    st.warning("⚠️ Los datos cargados son SINTÉTICOS (de prueba). No son cifras oficiales ni deben interpretarse.")
+
+with st.sidebar:
+    st.header("Filtros")
+    asign_all = pd.DataFrame(get("/clusters"))
+    anios = sorted(asign_all["anio"].unique())
+    anio = st.select_slider("Año", options=anios, value=anios[-1])
+    entidad_foco = st.selectbox("Entidad a resaltar", sorted(COORDS), index=sorted(COORDS).index("Puebla"))
+    st.markdown("---")
+    st.caption("**Cómo leer esto:** los eventos son registros de la autoridad, no el flujo real de personas. "
+               "Los grupos describen perfiles (proporciones), no tamaños.")
+
+t1, t2, t3, t4, t5 = st.tabs(["1. Contexto", "2. Mapa de tipologías", "3. Perfiles y equidad",
+                              "4. Cambio de régimen", "5. Asistente de interpretación"])
+
+with t1:
+    st.subheader("Serie histórica nacional de eventos registrados")
+    serie = pd.DataFrame(get("/serie/nacional"))
+    serie["fecha"] = pd.to_datetime(dict(year=serie["anio"], month=serie["mes"], day=1))
+    st.plotly_chart(px.line(serie, x="fecha", y="eventos", labels={"eventos": "Eventos registrados", "fecha": ""}),
+                    use_container_width=True)
+    anual = serie.groupby("anio", as_index=False)["eventos"].sum()
+    st.plotly_chart(px.bar(anual, x="anio", y="eventos", labels={"anio": "Año", "eventos": "Eventos por año"}),
+                    use_container_width=True)
+    st.info("Un cambio tan abrupto en el volumen hace que los totales nacionales digan poco sobre la estructura "
+            "territorial. Por eso se comparan proporciones y perfiles estacionales.")
+
+with t2:
+    st.subheader(f"Tipología territorial, {anio}")
+    d = asign_all[asign_all["anio"] == anio].copy()
+    d["lat"] = d["entidad"].map(lambda e: COORDS[e][0])
+    d["lon"] = d["entidad"].map(lambda e: COORDS[e][1])
+    d["Grupo"] = d["cluster"].astype(str)
+    d["tam"] = np.where(d["entidad"] == entidad_foco, 22, 11)
+    fig = px.scatter_geo(d, lat="lat", lon="lon", color="Grupo", size="tam", size_max=22,
+                         hover_name="entidad", hover_data={"lat": False, "lon": False, "tam": False,
+                                                            "eventos_anio": True, "split": True})
+    fig.update_geos(lonaxis_range=[-119, -85], lataxis_range=[14, 33.5], showcountries=True,
+                    showland=True, landcolor="#f0f0f0")
+    fig.update_layout(height=520, margin=dict(l=0, r=0, t=10, b=0))
+    st.plotly_chart(fig, use_container_width=True)
+    ya = asign_all[asign_all["entidad"] == entidad_foco].sort_values("anio")
+    if len(ya):
+        st.markdown(f"**{entidad_foco} a lo largo del tiempo:** " +
+                    " → ".join(f"{int(r.anio)}: grupo {int(r.cluster)}" for r in ya.itertuples()))
+    else:
+        st.caption(f"{entidad_foco} no tiene registros suficientes en el periodo.")
+    st.dataframe(d[["entidad", "cluster", "split", "eventos_anio"]].sort_values(["cluster", "entidad"]),
+                 use_container_width=True, hide_index=True)
+
+with t3:
+    st.subheader("Perfil de cada grupo")
+    perf = pd.DataFrame(get("/perfiles")["perfiles"]).set_index("cluster")
+    meses_cols = [c for c in perf.columns if c.startswith("mes_")]
+    if meses_cols:
+        est = perf[meses_cols].copy()
+        est.columns = MESES
+        st.plotly_chart(px.imshow(est, aspect="auto", color_continuous_scale="Blues",
+                                  labels=dict(x="Mes", y="Grupo", color="% del año")),
+                        use_container_width=True)
+    eq = [c for c in ("share_mujeres", "share_menores", "share_nacional") if c in perf.columns]
+    if eq:
+        st.markdown("**Equidad: composición por grupo** (proporción promedio de los eventos)")
+        etiquetas = {"share_mujeres": "Mujeres", "share_menores": "Menores de edad", "share_nacional": "Peso nacional"}
+        long = perf[eq].reset_index().melt(id_vars="cluster", var_name="indicador", value_name="proporcion")
+        long["indicador"] = long["indicador"].map(etiquetas)
+        long["Grupo"] = long["cluster"].astype(str)
+        st.plotly_chart(px.bar(long, x="indicador", y="proporcion", color="Grupo", barmode="group"),
+                        use_container_width=True)
+    st.markdown("**¿Los grupos solo reflejan el tamaño de la entidad?**")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("k elegido", resumen["k"])
+    c2.metric("Silueta", f"{resumen['silhouette']:.2f}")
+    c3.metric("Estabilidad (ARI)", f"{resumen['estabilidad']:.2f}")
+    c4.metric("η² tamaño", f"{resumen['eta2_tamano']:.2f}")
+    st.caption(f"ARI al entrenar sin la variable de tamaño: {resumen['ari_sin_tamano']:.2f} "
+               "(cerca de 1: los grupos se mantienen aunque se quite el tamaño; cerca de 0: dependían de él).")
+    with st.expander("Comparación de algoritmos y valores de k"):
+        st.dataframe(pd.DataFrame(get("/metrics")).drop(columns=["es_final"]).round(3),
+                     use_container_width=True, hide_index=True)
+
+with t4:
+    st.subheader("¿Cambió la geografía después del año de corte?")
+    st.caption(f"El modelo se entrenó con datos hasta {resumen['train_end']}. Los años posteriores se asignan "
+               "a los grupos ya aprendidos y se compara con el último año de entrenamiento de cada entidad.")
+    cam = pd.DataFrame(get("/cambios"))
+    if len(cam):
+        pct = cam.groupby("anio", as_index=False)["cambio"].mean()
+        pct["% de entidades que cambian de grupo"] = (pct["cambio"] * 100).round(1)
+        st.plotly_chart(px.bar(pct, x="anio", y="% de entidades que cambian de grupo"), use_container_width=True)
+        solo = st.checkbox("Mostrar solo entidades que cambiaron", value=True)
+        st.dataframe(cam[cam["cambio"] == 1] if solo else cam, use_container_width=True, hide_index=True)
+    else:
+        st.info("No hay años de prueba posteriores al corte.")
+
+with t5:
+    st.subheader("Explicación en lenguaje natural")
+    st.caption("La explicación se genera únicamente a partir de las estadísticas del grupo. "
+               "No sustituye el análisis de un especialista.")
+    g = st.selectbox("Grupo a explicar", sorted(asign_all["cluster"].unique()))
+    if st.button("Explicar este grupo"):
+        with st.spinner("Generando explicación..."):
+            try:
+                out = post("/explain", {"cluster": int(g)})
+                st.write(out["explicacion"])
+                st.caption("Generada con IA a partir del perfil del grupo." if out["fuente"] == "llm"
+                           else "Explicación de plantilla (sin llave de IA configurada).")
+            except Exception as e:
+                st.error(f"No se pudo generar la explicación: {e}")
+
+st.markdown("---")
+st.caption("Limitaciones: son registros administrativos de eventos de detección. Dependen de la actividad "
+           "operativa de la autoridad, un evento no equivale a una persona distinta y los resultados no implican causalidad.")

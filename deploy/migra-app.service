@@ -1,0 +1,14 @@
+[Unit]
+Description=Tablero de tipologias migratorias (Streamlit)
+After=network.target migra-api.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/migra-clusters
+EnvironmentFile=/home/ubuntu/migra-clusters/.env
+ExecStart=/home/ubuntu/migra-clusters/venv/bin/streamlit run app/streamlit_app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+{
+  "origen_datos": "real",
+  "k": 8,
+  "train_end": 2024,
+  "n_entrenamiento": 31,
+  "n_prueba": 30,
+  "n_componentes_pca": 8,
+  "varianza_pca": 0.9240521081299297,
+  "silhouette": 0.2142301659535037,
+  "davies_bouldin": 0.9222421235782314,
+  "calinski_harabasz": 9.091448779422759,
+  "estabilidad": 0.605167248094151,
+  "eta2_tamano": 0.6038563842090936,
+  "ari_sin_tamano": 0.5554189715222291,
+  "columnas_modelo": [
+    "log_share_nacional",
+    "mes_01",
+    "mes_02",
+    "mes_03",
+    "mes_04",
+    "mes_05",
+    "mes_06",
+    "mes_07",
+    "mes_08",
+    "mes_09",
+    "mes_10",
+    "mes_11",
+    "mes_12"
+  ]
+}
