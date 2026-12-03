@@ -65,6 +65,17 @@ class SerieMensual(Base):
     eventos: Mapped[float] = mapped_column(Float)
 
 
+class RegistroMunicipal(Base):
+    __tablename__ = "registro_municipal"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    entidad: Mapped[str] = mapped_column(String(60), index=True)
+    municipio: Mapped[str] = mapped_column(String(180))
+    anio: Mapped[int] = mapped_column(Integer, index=True)
+    mes: Mapped[int] = mapped_column(Integer)
+    sexo: Mapped[str] = mapped_column(String(12))
+    eventos: Mapped[int] = mapped_column(Integer)
+
+
 class BitacoraConsulta(Base):
     """Registro de consultas a la API (trazabilidad)."""
     __tablename__ = "request_log"

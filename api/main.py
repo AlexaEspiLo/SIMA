@@ -10,15 +10,14 @@ from pathlib import Path
 from typing import List, Optional
 
 import joblib
-import numpy as np
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException, Request
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from api.db import SessionLocal, get_db
 from api.models import (Asignacion, BitacoraConsulta, CambioTemporal, ModelRun,
-                        PerfilCluster, SerieMensual)
+                        PerfilCluster, RegistroMunicipal, SerieMensual)
 from api.schemas import (AsignacionOut, ExplainIn, ExplainOut, MetricaOut,
                          PredictIn, PredictOut)
 from ml.geo import normalizar_entidad
@@ -144,8 +143,22 @@ def estacionalidad(entidad: str, db: Session = Depends(get_db)):
     if not filas:
         raise HTTPException(404, f"Sin datos para {ent}")
     df = pd.DataFrame(filas, columns=["anio", "mes", "eventos"]).groupby(["anio", "mes"], as_index=False).sum()
-    df["proporcion_del_anio"] = df["eventos"] / df.groupby("anio")["eventos"].transform("sum")
+    total = df.groupby("anio")["eventos"].transform("sum")
+    df["proporcion_del_anio"] = df["eventos"].div(total.where(total > 0)).fillna(0)
     return {"entidad": ent, "serie": df.to_dict(orient="records")}
+
+
+@app.get("/municipios/{entidad}")
+def municipios(entidad: str, anio: int, db: Session = Depends(get_db)):
+    ent = normalizar_entidad(entidad)
+    if ent is None:
+        raise HTTPException(404, "Entidad no reconocida")
+    meses = _resumen().get("meses_comparables", list(range(1, 13)))
+    r = RegistroMunicipal
+    consulta = (select(r.municipio, r.sexo, func.sum(r.eventos).label("eventos"))
+                .where(r.entidad == ent, r.anio == anio, r.mes.in_(meses))
+                .group_by(r.municipio, r.sexo).order_by(r.municipio, r.sexo))
+    return {"meses": meses, "registros": [dict(f) for f in db.execute(consulta).mappings()]}
 
 
 @app.post("/predict", response_model=PredictOut)
@@ -156,7 +169,7 @@ def predict(entrada: PredictIn):
     faltan = [c for c in m["feature_cols"] if c not in entrada.features]
     if faltan:
         raise HTTPException(422, f"Faltan atributos: {faltan}")
-    x = np.array([[entrada.features[c] for c in m["feature_cols"]]])
+    x = pd.DataFrame([entrada.features], columns=m["feature_cols"])
     z = m["pca"].transform(m["scaler"].transform(x))
     cluster = int(m["label_map"][m["kmeans"].predict(z)[0]])
     return PredictOut(cluster=cluster, atributos_usados=m["feature_cols"])
@@ -172,7 +185,7 @@ def _plantilla(cluster: int, perfil: dict, entidades: list) -> str:
     texto += "."
     if meses:
         pico = max(meses, key=meses.get)
-        texto += f" Su mes de mayor concentración es {nombres[int(pico[-2:]) - 1]} ({meses[pico] * 100:.1f}% del año)."
+        texto += f" Su mes de mayor concentración es {nombres[int(pico[-2:]) - 1]} ({meses[pico] * 100:.1f}% del periodo comparable)."
     if entidades:
         texto += f" Ejemplos recientes: {', '.join(entidades[:6])}."
     return texto + " Son eventos registrados por la autoridad, no una medición del flujo real."

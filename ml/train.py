@@ -25,6 +25,7 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import (adjusted_rand_score, calinski_harabasz_score,
                              davies_bouldin_score, silhouette_score)
 from sklearn.mixture import GaussianMixture
+from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 
 from ml.features import columnas_interpretables, columnas_modelo, construir_features
@@ -94,8 +95,13 @@ def main():
     df = pd.read_csv(PROCESADO / "eventos.csv")
     origen = (PROCESADO / "ORIGEN.txt").read_text().strip() if (PROCESADO / "ORIGEN.txt").exists() else "desconocido"
 
-    F = construir_features(df)
-    cols = columnas_modelo(F)
+    coberturas = df.groupby("anio").mes.apply(set)
+    meses = sorted(set.intersection(*coberturas))
+    if not meses:
+        raise SystemExit("Los años no tienen meses comunes.")
+    print(f"[ML] meses comparables: {meses}")
+    F = construir_features(df[df.mes.isin(meses)])
+    cols = [c for c in columnas_modelo(F) if not c.startswith("mes_") or int(c[-2:]) in meses]
     train = F["anio"] <= args.train_end
     n_tr, n_te = int(train.sum()), int((~train).sum())
     print(f"[ML] filas entidad-año: {len(F)} | entrenamiento (<= {args.train_end}): {n_tr} | prueba: {n_te}")
@@ -109,6 +115,16 @@ def main():
     cand = evaluar_candidatos(Ztr)
     km_c = cand[(cand.algoritmo == "kmeans") & (cand.k >= args.k_min_select)]
     k = args.k or int(km_c.sort_values("silhouette", ascending=False).iloc[0]["k"])
+    # Validación adicional fuera de muestra, con escalado y PCA propios de cada pliegue.
+    muestra = F.loc[train, cols].reset_index(drop=True)
+    cv = []
+    for ajuste, prueba in KFold(n_splits=3, shuffle=True, random_state=SEMILLA).split(muestra):
+        escala, proyeccion = preparar(muestra.iloc[ajuste])
+        z_ajuste = proyeccion.transform(escala.transform(muestra.iloc[ajuste]))
+        z_prueba = proyeccion.transform(escala.transform(muestra.iloc[prueba]))
+        etiquetas = KMeans(n_clusters=k, n_init=20, random_state=SEMILLA).fit(z_ajuste).predict(z_prueba)
+        valor = metricas(z_prueba, etiquetas)[0]
+        cv.append(float(valor) if np.isfinite(valor) else None)
     cand["es_final"] = (cand.algoritmo == "kmeans") & (cand.k == k)
     print(f"[ML] k elegido: {k}")
     print(cand.round(3).to_string(index=False))
@@ -140,7 +156,7 @@ def main():
     sst = ((y - y.mean()) ** 2).sum()
     ssb = sum(len(g) * (g.mean() - y.mean()) ** 2 for _, g in y.groupby(F.loc[train, "cluster"]))
     eta2 = float(ssb / sst) if sst > 0 else np.nan
-    cols_sin = columnas_modelo(F, incluir_tamano=False)
+    cols_sin = [c for c in cols if c != "log_share_nacional"]
     sc2, pca2 = preparar(F.loc[train, cols_sin])
     Z2 = pca2.transform(sc2.transform(F.loc[train, cols_sin]))
     lab_sin = KMeans(n_clusters=k, n_init=20, random_state=SEMILLA).fit_predict(Z2)
@@ -149,13 +165,14 @@ def main():
           f"ARI con y sin variable de tamaño = {ari_sin:.2f}")
 
     # Perfiles de grupo
-    inter = columnas_interpretables(F)
-    perf = F.groupby("cluster")[inter].mean()
-    perf.insert(0, "n_filas", F.groupby("cluster").size())
+    inter = [c for c in columnas_interpretables(F) if not c.startswith("mes_") or c in cols]
+    perf = F[train].groupby("cluster")[inter].mean()
+    perf.insert(0, "n_filas", F[train].groupby("cluster").size())
     perf = perf.reset_index()
 
     fin = cand[cand.es_final].iloc[0]
     resumen = {
+        "meses_comparables": meses, "silueta_validacion_3_pliegues": cv,
         "origen_datos": origen, "k": k, "train_end": args.train_end,
         "n_entrenamiento": n_tr, "n_prueba": n_te, "n_componentes_pca": int(pca.n_components_),
         "varianza_pca": float(pca.explained_variance_ratio_.sum()),

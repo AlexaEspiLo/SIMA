@@ -12,10 +12,12 @@ import pandas as pd
 import plotly.express as px
 import requests
 import streamlit as st
+from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ml.geo import COORDS  # noqa: E402
 
+load_dotenv()
 API = os.getenv("API_URL", "http://localhost:8000")
 MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 
@@ -67,8 +69,10 @@ with t1:
     serie["fecha"] = pd.to_datetime(dict(year=serie["anio"], month=serie["mes"], day=1))
     st.plotly_chart(px.line(serie, x="fecha", y="eventos", labels={"eventos": "Eventos registrados", "fecha": ""}),
                     use_container_width=True)
-    anual = serie.groupby("anio", as_index=False)["eventos"].sum()
-    st.plotly_chart(px.bar(anual, x="anio", y="eventos", labels={"anio": "Año", "eventos": "Eventos por año"}),
+    comunes = resumen.get("meses_comparables", list(range(1, 13)))
+    st.caption("Meses comparados en todos los años: " + ", ".join(MESES[m-1] for m in comunes))
+    anual = serie[serie.mes.isin(comunes)].groupby("anio", as_index=False)["eventos"].sum()
+    st.plotly_chart(px.bar(anual, x="anio", y="eventos", labels={"anio": "Año", "eventos": "Eventos del periodo común"}),
                     use_container_width=True)
     st.info("Un cambio tan abrupto en el volumen hace que los totales nacionales digan poco sobre la estructura "
             "territorial. Por eso se comparan proporciones y perfiles estacionales.")
@@ -102,11 +106,22 @@ with t3:
     meses_cols = [c for c in perf.columns if c.startswith("mes_")]
     if meses_cols:
         est = perf[meses_cols].copy()
-        est.columns = MESES
+        est = est.reindex(sorted(est.columns), axis=1) * 100
+        est.columns = [MESES[int(c[-2:])-1] for c in est.columns]
         st.plotly_chart(px.imshow(est, aspect="auto", color_continuous_scale="Blues",
-                                  labels=dict(x="Mes", y="Grupo", color="% del año")),
+                                  labels=dict(x="Mes", y="Grupo", color="% del periodo")),
                         use_container_width=True)
     eq = [c for c in ("share_mujeres", "share_menores", "share_nacional") if c in perf.columns]
+    detalle = pd.DataFrame(get(f"/municipios/{entidad_foco}", anio=int(anio))["registros"])
+    if not detalle.empty:
+        st.subheader(f"Eventos por municipio y sexo en {entidad_foco}, {anio}")
+        st.caption("Municipio donde se registró el procedimiento. Periodo común: " + ", ".join(MESES[m-1] for m in comunes))
+        tabla = detalle.pivot(index="municipio", columns="sexo", values="eventos").fillna(0)
+        tabla["Total"] = tabla.sum(axis=1)
+        tabla["% mujeres"] = (100 * tabla["Mujer"] / tabla["Total"].replace(0, np.nan)).round(1)
+        st.dataframe(tabla.sort_values("Total", ascending=False))
+        municipio = st.selectbox("Municipio de registro", tabla.index)
+        st.bar_chart(tabla.loc[municipio, ["Hombre", "Mujer"]])
     if eq:
         st.markdown("**Equidad: composición por grupo** (proporción promedio de los eventos)")
         etiquetas = {"share_mujeres": "Mujeres", "share_menores": "Menores de edad", "share_nacional": "Peso nacional"}
@@ -129,6 +144,13 @@ with t3:
 
 with t4:
     st.subheader("¿Cambió la geografía después del año de corte?")
+    historico = pd.DataFrame(get(f"/seasonality/{entidad_foco}")["serie"])
+    historico = historico[historico.mes.isin(comunes)].copy()
+    denominador = historico.groupby("anio").eventos.transform("sum")
+    historico["Porcentaje del periodo"] = 100 * historico.eventos / denominador.replace(0, np.nan)
+    historico["Año"] = historico.anio.astype(str)
+    st.plotly_chart(px.line(historico, x="mes", y="Porcentaje del periodo", color="Año", markers=True,
+                            title=f"Distribución mensual de los eventos en {entidad_foco}"))
     st.caption(f"El modelo se entrenó con datos hasta {resumen['train_end']}. Los años posteriores se asignan "
                "a los grupos ya aprendidos y se compara con el último año de entrenamiento de cada entidad.")
     cam = pd.DataFrame(get("/cambios"))
@@ -152,7 +174,7 @@ with t5:
                 out = post("/explain", {"cluster": int(g)})
                 st.write(out["explicacion"])
                 st.caption("Generada con IA a partir del perfil del grupo." if out["fuente"] == "llm"
-                           else "Explicación de plantilla (sin llave de IA configurada).")
+                           else "Explicación de plantilla. El servicio de IA no produjo esta respuesta.")
             except Exception as e:
                 st.error(f"No se pudo generar la explicación: {e}")
 

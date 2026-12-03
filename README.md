@@ -4,7 +4,7 @@ Plataforma analítica con **aprendizaje no supervisado** (PCA + agrupamiento) so
 Unidad de Política Migratoria (UPM). Identifica tipologías territoriales y perfiles estacionales, evalúa si
 cambiaron tras el cambio de volumen 2024-2025, y explica cada grupo en lenguaje natural con IA generativa.
 
-- **SEAES rector:** Equidad social y de género (desagregación por sexo y edad; chequeo de que los grupos no sean solo tamaño).
+- **SEAES rector:** Equidad social y de género. Para Puebla se muestran los conteos H/M y la proporción de eventos registrados de mujeres por municipio. La fuente clasifica por sexo y ubica el procedimiento administrativo. Estas proporciones describen los registros y no permiten estimar riesgo individual, discriminación ni prevalencia poblacional.
 - **Alcance:** nacional (para comparar), con lectura enfocada en Puebla.
 - **Limitación clave:** son registros administrativos de *eventos* de detección; no miden el flujo real ni personas únicas, y no implican causalidad.
 
@@ -33,7 +33,46 @@ deploy/               setup_ec2.sh y servicios systemd
 docs/                 Arquitectura y guion de demo
 ```
 
-## Ejecución local (con datos sintéticos de prueba)
+## Ejecución local con los cuadros oficiales
+
+En Windows, desde la raíz del proyecto, usa un entorno con las dependencias de `requirements.txt`. Copia `.env.example` a `.env` la primera vez y configura `DATABASE_URL=sqlite:///./local.db`. Ejecuta en orden:
+
+```powershell
+.\venv\Scripts\python.exe -m etl.etl --input data/raw
+.\venv\Scripts\python.exe -m ml.train --train-end 2024
+.\venv\Scripts\python.exe -m api.load_data
+.\venv\Scripts\python.exe -m uvicorn api.main:app --port 8000
+```
+
+En otra terminal ejecuta `.\venv\Scripts\python.exe -m streamlit run app/streamlit_app.py`. En `http://localhost:8000/docs` prueba `GET /clusters/Puebla` y `GET /municipios/Puebla?anio=2026`. El tablero abre en `http://localhost:8501`.
+
+### Fuentes y cobertura
+
+El cuadro 3.2 de la Unidad de Política Migratoria está en `data/raw/cuadro32/`. Los archivos incluidos cubren enero–diciembre de 2024 y 2025 y enero–septiembre de 2026. El ETL verifica por mes y sexo que los municipios sumen el subtotal estatal y las entidades sumen el total nacional. Conserva por separado los dos niveles en `municipios.csv` y `eventos.csv`. Cuando existe la carpeta de cuadros 3.2, el cuadro 3.1 de referencia se excluye de la suma. Para reproducir el análisis anual anterior se conserva el tag Git `respaldo-antes-cuadro-32`.
+
+La serie descriptiva conserva todos los meses publicados. El modelo compara enero–septiembre en los tres años y recalcula en esa ventana el mínimo de 30 eventos, las proporciones mensuales, el peso nacional y la proporción de mujeres. La unidad es una entidad en un periodo. El nombre histórico del campo `eventos_anio` corresponde al total dentro de la ventana del modelo. Los perfiles publicados son promedios del conjunto de entrenamiento.
+
+### Selección e interpretación
+
+K-Means minimiza distancias cuadráticas al centro en el espacio estandarizado y reducido por PCA. Permite aplicar los mismos centros a registros posteriores. Se selecciona el mayor valor de silueta entre los candidatos **K-Means** con al menos tres grupos. Ward y GMM actúan como comparadores. Una silueta cercana a cero indica perfiles que también se parecen a grupos vecinos. Para interpretar una reasignación consulta las proporciones mensuales de la entidad y los perfiles del entrenamiento. El tamaño de los grupos, el ARI por remuestreo y las siluetas en tres pliegues complementan la comparación. Los pliegues se calculan en entrenamiento reajustando escalador, PCA y centros; el valor de k ya fue seleccionado, por lo que esta medida es descriptiva. Los años posteriores se reservan para el contraste temporal.
+
+El asistente devuelve `fuente=plantilla` cuando el servicio de IA está inactivo o falla. Para probar una integración real, configura la clave y un modelo habilitado en tu cuenta. Compara la respuesta con los valores de `GET /perfiles`. El repositorio excluye el archivo de credenciales.
+
+### Resultados de Puebla en enero–septiembre
+
+El control contra el cuadro 3.1 reproduce los totales nacionales anuales de 2024 y 2025. En 26 de las 768 combinaciones entidad–mes los dos cuadros difieren. En 2024 el contraste afecta Durango y Guanajuato; en 2025, Ciudad de México y Coahuila. Puebla coincide en ambos años. Esta versión conserva los valores del cuadro 3.2, que concilian con sus propios subtotales municipales por sexo. La causa de las diferencias entre publicaciones queda por confirmar con la fuente.
+
+| Año | Eventos | Proporción de mujeres | Grupo |
+|---|---:|---:|---:|
+| 2024 | 7,401 | 36.6 % | 2 |
+| 2025 | 867 | 26.5 % | 1 |
+| 2026 | 293 | 14.3 % | 2 |
+
+En 2026 el perfil volvió al grupo asignado en 2024 a pesar de la caída en volumen. Para orientar una revisión territorial, el tablero permite consultar en qué municipios se registraron los eventos y cómo cambió su distribución mensual. Con ocho grupos, la silueta fue 0.207 y el ARI por remuestreo fue 0.546. Las siluetas de validación fueron −0.035, −0.063 y 0.286. Dos pliegues dieron valores negativos, lo que limita la confianza en fronteras precisas entre perfiles. Al retirar el peso nacional, el ARI fue 0.26: la elección de esa variable afecta las agrupaciones. Los cambios de grupo son descriptivos y las cifras de 2026 son preliminares.
+
+Con SQLite cargada, ejecuta `python -m tests.verificar_local` para comprobar la API, inferencia, conciliación municipal y ejecución de Streamlit sobre un puerto local temporal.
+
+## Ejecución alternativa con datos sintéticos (en una copia separada)
 
 ```bash
 python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate

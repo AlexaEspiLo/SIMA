@@ -1,769 +1,2113 @@
-anio,mes,entidad,eventos
-2024,1,Aguascalientes,38
-2024,1,Baja California,4178
-2024,1,Baja California Sur,171
-2024,1,Campeche,301
-2024,1,Chiapas,26275
-2024,1,Chihuahua,343
-2024,1,Ciudad de México,840
-2024,1,Coahuila,3803
-2024,1,Colima,0
-2024,1,Durango,166
-2024,1,Guanajuato,3
-2024,1,Guerrero,15
-2024,1,Hidalgo,42
-2024,1,Jalisco,1
-2024,1,Michoacán,8
-2024,1,Morelos,1
-2024,1,México,1988
-2024,1,Nayarit,26
-2024,1,Nuevo León,2983
-2024,1,Oaxaca,501
-2024,1,Puebla,2465
-2024,1,Querétaro,353
-2024,1,Quintana Roo,286
-2024,1,San Luis Potosí,895
-2024,1,Sinaloa,1
-2024,1,Sonora,5617
-2024,1,Tabasco,55610
-2024,1,Tamaulipas,1776
-2024,1,Tlaxcala,1277
-2024,1,Veracruz,3601
-2024,1,Yucatán,45
-2024,1,Zacatecas,230
-2024,2,Aguascalientes,8
-2024,2,Baja California,5352
-2024,2,Baja California Sur,96
-2024,2,Campeche,387
-2024,2,Chiapas,38818
-2024,2,Chihuahua,1567
-2024,2,Ciudad de México,997
-2024,2,Coahuila,2327
-2024,2,Colima,0
-2024,2,Durango,144
-2024,2,Guanajuato,0
-2024,2,Guerrero,326
-2024,2,Hidalgo,225
-2024,2,Jalisco,0
-2024,2,Michoacán,16
-2024,2,Morelos,5
-2024,2,México,564
-2024,2,Nayarit,27
-2024,2,Nuevo León,2166
-2024,2,Oaxaca,1031
-2024,2,Puebla,130
-2024,2,Querétaro,358
-2024,2,Quintana Roo,307
-2024,2,San Luis Potosí,400
-2024,2,Sinaloa,464
-2024,2,Sonora,4186
-2024,2,Tabasco,53747
-2024,2,Tamaulipas,948
-2024,2,Tlaxcala,300
-2024,2,Veracruz,3749
-2024,2,Yucatán,112
-2024,2,Zacatecas,108
-2024,3,Aguascalientes,17
-2024,3,Baja California,6307
-2024,3,Baja California Sur,10
-2024,3,Campeche,646
-2024,3,Chiapas,39369
-2024,3,Chihuahua,374
-2024,3,Ciudad de México,838
-2024,3,Coahuila,1719
-2024,3,Colima,0
-2024,3,Durango,98
-2024,3,Guanajuato,0
-2024,3,Guerrero,236
-2024,3,Hidalgo,120
-2024,3,Jalisco,1
-2024,3,Michoacán,20
-2024,3,Morelos,3
-2024,3,México,1071
-2024,3,Nayarit,40
-2024,3,Nuevo León,1620
-2024,3,Oaxaca,465
-2024,3,Puebla,114
-2024,3,Querétaro,502
-2024,3,Quintana Roo,427
-2024,3,San Luis Potosí,224
-2024,3,Sinaloa,193
-2024,3,Sonora,1973
-2024,3,Tabasco,57226
-2024,3,Tamaulipas,604
-2024,3,Tlaxcala,219
-2024,3,Veracruz,3448
-2024,3,Yucatán,88
-2024,3,Zacatecas,1
-2024,4,Aguascalientes,21
-2024,4,Baja California,5303
-2024,4,Baja California Sur,1
-2024,4,Campeche,675
-2024,4,Chiapas,40776
-2024,4,Chihuahua,836
-2024,4,Ciudad de México,857
-2024,4,Coahuila,1435
-2024,4,Colima,1
-2024,4,Durango,355
-2024,4,Guanajuato,0
-2024,4,Guerrero,258
-2024,4,Hidalgo,138
-2024,4,Jalisco,1
-2024,4,Michoacán,0
-2024,4,Morelos,175
-2024,4,México,1078
-2024,4,Nayarit,44
-2024,4,Nuevo León,931
-2024,4,Oaxaca,1553
-2024,4,Puebla,572
-2024,4,Querétaro,409
-2024,4,Quintana Roo,726
-2024,4,San Luis Potosí,99
-2024,4,Sinaloa,35
-2024,4,Sonora,912
-2024,4,Tabasco,53291
-2024,4,Tamaulipas,276
-2024,4,Tlaxcala,373
-2024,4,Veracruz,3103
-2024,4,Yucatán,122
-2024,4,Zacatecas,158
-2024,5,Aguascalientes,200
-2024,5,Baja California,5838
-2024,5,Baja California Sur,102
-2024,5,Campeche,538
-2024,5,Chiapas,46038
-2024,5,Chihuahua,1790
-2024,5,Ciudad de México,716
-2024,5,Coahuila,883
-2024,5,Colima,2
-2024,5,Durango,158
-2024,5,Guanajuato,17
-2024,5,Guerrero,263
-2024,5,Hidalgo,508
-2024,5,Jalisco,0
-2024,5,Michoacán,0
-2024,5,Morelos,269
-2024,5,México,889
-2024,5,Nayarit,11
-2024,5,Nuevo León,1275
-2024,5,Oaxaca,1366
-2024,5,Puebla,996
-2024,5,Querétaro,445
-2024,5,Quintana Roo,584
-2024,5,San Luis Potosí,499
-2024,5,Sinaloa,113
-2024,5,Sonora,1050
-2024,5,Tabasco,56848
-2024,5,Tamaulipas,308
-2024,5,Tlaxcala,329
-2024,5,Veracruz,3177
-2024,5,Yucatán,253
-2024,5,Zacatecas,34
-2024,6,Aguascalientes,34
-2024,6,Baja California,4482
-2024,6,Baja California Sur,103
-2024,6,Campeche,249
-2024,6,Chiapas,49221
-2024,6,Chihuahua,250
-2024,6,Ciudad de México,767
-2024,6,Coahuila,839
-2024,6,Colima,0
-2024,6,Durango,42
-2024,6,Guanajuato,0
-2024,6,Guerrero,278
-2024,6,Hidalgo,344
-2024,6,Jalisco,22
-2024,6,Michoacán,8
-2024,6,Morelos,83
-2024,6,México,745
-2024,6,Nayarit,6
-2024,6,Nuevo León,756
-2024,6,Oaxaca,1216
-2024,6,Puebla,77
-2024,6,Querétaro,248
-2024,6,Quintana Roo,615
-2024,6,San Luis Potosí,0
-2024,6,Sinaloa,71
-2024,6,Sonora,584
-2024,6,Tabasco,57102
-2024,6,Tamaulipas,344
-2024,6,Tlaxcala,179
-2024,6,Veracruz,2713
-2024,6,Yucatán,156
-2024,6,Zacatecas,55
-2024,7,Aguascalientes,90
-2024,7,Baja California,2957
-2024,7,Baja California Sur,86
-2024,7,Campeche,147
-2024,7,Chiapas,44648
-2024,7,Chihuahua,20
-2024,7,Ciudad de México,845
-2024,7,Coahuila,830
-2024,7,Colima,2
-2024,7,Durango,81
-2024,7,Guanajuato,0
-2024,7,Guerrero,202
-2024,7,Hidalgo,330
-2024,7,Jalisco,8
-2024,7,Michoacán,7
-2024,7,Morelos,154
-2024,7,México,789
-2024,7,Nayarit,2
-2024,7,Nuevo León,750
-2024,7,Oaxaca,828
-2024,7,Puebla,1387
-2024,7,Querétaro,172
-2024,7,Quintana Roo,466
-2024,7,San Luis Potosí,112
-2024,7,Sinaloa,354
-2024,7,Sonora,891
-2024,7,Tabasco,56501
-2024,7,Tamaulipas,200
-2024,7,Tlaxcala,64
-2024,7,Veracruz,2941
-2024,7,Yucatán,259
-2024,7,Zacatecas,120
-2024,8,Aguascalientes,7
-2024,8,Baja California,2812
-2024,8,Baja California Sur,29
-2024,8,Campeche,165
-2024,8,Chiapas,30742
-2024,8,Chihuahua,58
-2024,8,Ciudad de México,853
-2024,8,Coahuila,977
-2024,8,Colima,1
-2024,8,Durango,34
-2024,8,Guanajuato,19
-2024,8,Guerrero,118
-2024,8,Hidalgo,161
-2024,8,Jalisco,1
-2024,8,Michoacán,17
-2024,8,Morelos,111
-2024,8,México,428
-2024,8,Nayarit,5
-2024,8,Nuevo León,590
-2024,8,Oaxaca,1080
-2024,8,Puebla,1335
-2024,8,Querétaro,76
-2024,8,Quintana Roo,482
-2024,8,San Luis Potosí,137
-2024,8,Sinaloa,100
-2024,8,Sonora,470
-2024,8,Tabasco,52040
-2024,8,Tamaulipas,86
-2024,8,Tlaxcala,264
-2024,8,Veracruz,2842
-2024,8,Yucatán,315
-2024,8,Zacatecas,208
-2024,9,Aguascalientes,3
-2024,9,Baja California,2041
-2024,9,Baja California Sur,22
-2024,9,Campeche,141
-2024,9,Chiapas,23072
-2024,9,Chihuahua,134
-2024,9,Ciudad de México,1193
-2024,9,Coahuila,897
-2024,9,Colima,0
-2024,9,Durango,35
-2024,9,Guanajuato,209
-2024,9,Guerrero,40
-2024,9,Hidalgo,152
-2024,9,Jalisco,8
-2024,9,Michoacán,1
-2024,9,Morelos,34
-2024,9,México,385
-2024,9,Nayarit,0
-2024,9,Nuevo León,447
-2024,9,Oaxaca,386
-2024,9,Puebla,325
-2024,9,Querétaro,15
-2024,9,Quintana Roo,245
-2024,9,San Luis Potosí,25
-2024,9,Sinaloa,67
-2024,9,Sonora,688
-2024,9,Tabasco,47733
-2024,9,Tamaulipas,189
-2024,9,Tlaxcala,264
-2024,9,Veracruz,1333
-2024,9,Yucatán,107
-2024,9,Zacatecas,44
-2024,10,Aguascalientes,15
-2024,10,Baja California,909
-2024,10,Baja California Sur,27
-2024,10,Campeche,122
-2024,10,Chiapas,25684
-2024,10,Chihuahua,131
-2024,10,Ciudad de México,1169
-2024,10,Coahuila,916
-2024,10,Colima,3
-2024,10,Durango,45
-2024,10,Guanajuato,0
-2024,10,Guerrero,7
-2024,10,Hidalgo,94
-2024,10,Jalisco,0
-2024,10,Michoacán,6
-2024,10,Morelos,26
-2024,10,México,168
-2024,10,Nayarit,2
-2024,10,Nuevo León,727
-2024,10,Oaxaca,314
-2024,10,Puebla,541
-2024,10,Querétaro,0
-2024,10,Quintana Roo,275
-2024,10,San Luis Potosí,115
-2024,10,Sinaloa,66
-2024,10,Sonora,842
-2024,10,Tabasco,48510
-2024,10,Tamaulipas,99
-2024,10,Tlaxcala,134
-2024,10,Veracruz,1249
-2024,10,Yucatán,230
-2024,10,Zacatecas,69
-2024,11,Aguascalientes,5
-2024,11,Baja California,282
-2024,11,Baja California Sur,7
-2024,11,Campeche,271
-2024,11,Chiapas,20522
-2024,11,Chihuahua,125
-2024,11,Ciudad de México,2621
-2024,11,Coahuila,1074
-2024,11,Colima,0
-2024,11,Durango,19
-2024,11,Guanajuato,36
-2024,11,Guerrero,92
-2024,11,Hidalgo,124
-2024,11,Jalisco,3
-2024,11,Michoacán,590
-2024,11,Morelos,4
-2024,11,México,269
-2024,11,Nayarit,19
-2024,11,Nuevo León,745
-2024,11,Oaxaca,468
-2024,11,Puebla,854
-2024,11,Querétaro,8
-2024,11,Quintana Roo,185
-2024,11,San Luis Potosí,105
-2024,11,Sinaloa,31
-2024,11,Sonora,533
-2024,11,Tabasco,47644
-2024,11,Tamaulipas,116
-2024,11,Tlaxcala,128
-2024,11,Veracruz,804
-2024,11,Yucatán,229
-2024,11,Zacatecas,59
-2024,12,Aguascalientes,13
-2024,12,Baja California,365
-2024,12,Baja California Sur,35
-2024,12,Campeche,203
-2024,12,Chiapas,16983
-2024,12,Chihuahua,52
-2024,12,Ciudad de México,933
-2024,12,Coahuila,1905
-2024,12,Colima,14
-2024,12,Durango,26
-2024,12,Guanajuato,72
-2024,12,Guerrero,24
-2024,12,Hidalgo,241
-2024,12,Jalisco,5
-2024,12,Michoacán,10
-2024,12,Morelos,6
-2024,12,México,310
-2024,12,Nayarit,2
-2024,12,Nuevo León,878
-2024,12,Oaxaca,284
-2024,12,Puebla,419
-2024,12,Querétaro,0
-2024,12,Quintana Roo,177
-2024,12,San Luis Potosí,40
-2024,12,Sinaloa,5
-2024,12,Sonora,638
-2024,12,Tabasco,41937
-2024,12,Tamaulipas,391
-2024,12,Tlaxcala,15
-2024,12,Veracruz,2882
-2024,12,Yucatán,44
-2024,12,Zacatecas,2
-2025,1,Aguascalientes,15
-2025,1,Baja California,276
-2025,1,Baja California Sur,1
-2025,1,Campeche,165
-2025,1,Chiapas,20072
-2025,1,Chihuahua,96
-2025,1,Ciudad de México,745
-2025,1,Coahuila,1228
-2025,1,Colima,1
-2025,1,Durango,30
-2025,1,Guanajuato,47
-2025,1,Guerrero,34
-2025,1,Hidalgo,204
-2025,1,Jalisco,13
-2025,1,Michoacán,13
-2025,1,Morelos,9
-2025,1,México,331
-2025,1,Nayarit,2
-2025,1,Nuevo León,536
-2025,1,Oaxaca,258
-2025,1,Puebla,363
-2025,1,Querétaro,0
-2025,1,Quintana Roo,139
-2025,1,San Luis Potosí,38
-2025,1,Sinaloa,21
-2025,1,Sonora,650
-2025,1,Tabasco,41536
-2025,1,Tamaulipas,495
-2025,1,Tlaxcala,199
-2025,1,Veracruz,2273
-2025,1,Yucatán,58
-2025,1,Zacatecas,8
-2025,2,Aguascalientes,15
-2025,2,Baja California,198
-2025,2,Baja California Sur,11
-2025,2,Campeche,148
-2025,2,Chiapas,4576
-2025,2,Chihuahua,44
-2025,2,Ciudad de México,367
-2025,2,Coahuila,419
-2025,2,Colima,1
-2025,2,Durango,16
-2025,2,Guanajuato,18
-2025,2,Guerrero,21
-2025,2,Hidalgo,80
-2025,2,Jalisco,12
-2025,2,Michoacán,12
-2025,2,Morelos,2
-2025,2,México,143
-2025,2,Nayarit,0
-2025,2,Nuevo León,193
-2025,2,Oaxaca,261
-2025,2,Puebla,114
-2025,2,Querétaro,1
-2025,2,Quintana Roo,97
-2025,2,San Luis Potosí,20
-2025,2,Sinaloa,2
-2025,2,Sonora,748
-2025,2,Tabasco,15125
-2025,2,Tamaulipas,211
-2025,2,Tlaxcala,285
-2025,2,Veracruz,1230
-2025,2,Yucatán,50
-2025,2,Zacatecas,3
-2025,3,Aguascalientes,0
-2025,3,Baja California,439
-2025,3,Baja California Sur,2
-2025,3,Campeche,76
-2025,3,Chiapas,3474
-2025,3,Chihuahua,115
-2025,3,Ciudad de México,281
-2025,3,Coahuila,173
-2025,3,Colima,3
-2025,3,Durango,8
-2025,3,Guanajuato,15
-2025,3,Guerrero,12
-2025,3,Hidalgo,46
-2025,3,Jalisco,8
-2025,3,Michoacán,6
-2025,3,Morelos,5
-2025,3,México,34
-2025,3,Nayarit,1
-2025,3,Nuevo León,141
-2025,3,Oaxaca,63
-2025,3,Puebla,114
-2025,3,Querétaro,0
-2025,3,Quintana Roo,47
-2025,3,San Luis Potosí,21
-2025,3,Sinaloa,7
-2025,3,Sonora,630
-2025,3,Tabasco,8459
-2025,3,Tamaulipas,90
-2025,3,Tlaxcala,148
-2025,3,Veracruz,335
-2025,3,Yucatán,12
-2025,3,Zacatecas,10
-2025,4,Aguascalientes,1
-2025,4,Baja California,216
-2025,4,Baja California Sur,12
-2025,4,Campeche,85
-2025,4,Chiapas,1993
-2025,4,Chihuahua,13
-2025,4,Ciudad de México,128
-2025,4,Coahuila,119
-2025,4,Colima,1
-2025,4,Durango,19
-2025,4,Guanajuato,33
-2025,4,Guerrero,13
-2025,4,Hidalgo,32
-2025,4,Jalisco,3
-2025,4,Michoacán,2
-2025,4,Morelos,6
-2025,4,México,28
-2025,4,Nayarit,2
-2025,4,Nuevo León,186
-2025,4,Oaxaca,110
-2025,4,Puebla,50
-2025,4,Querétaro,2
-2025,4,Quintana Roo,34
-2025,4,San Luis Potosí,29
-2025,4,Sinaloa,0
-2025,4,Sonora,79
-2025,4,Tabasco,2190
-2025,4,Tamaulipas,76
-2025,4,Tlaxcala,63
-2025,4,Veracruz,312
-2025,4,Yucatán,6
-2025,4,Zacatecas,14
-2025,5,Aguascalientes,1
-2025,5,Baja California,225
-2025,5,Baja California Sur,2
-2025,5,Campeche,31
-2025,5,Chiapas,2020
-2025,5,Chihuahua,68
-2025,5,Ciudad de México,185
-2025,5,Coahuila,88
-2025,5,Colima,0
-2025,5,Durango,10
-2025,5,Guanajuato,64
-2025,5,Guerrero,15
-2025,5,Hidalgo,52
-2025,5,Jalisco,6
-2025,5,Michoacán,8
-2025,5,Morelos,11
-2025,5,México,23
-2025,5,Nayarit,0
-2025,5,Nuevo León,189
-2025,5,Oaxaca,168
-2025,5,Puebla,40
-2025,5,Querétaro,13
-2025,5,Quintana Roo,50
-2025,5,San Luis Potosí,22
-2025,5,Sinaloa,0
-2025,5,Sonora,112
-2025,5,Tabasco,1770
-2025,5,Tamaulipas,65
-2025,5,Tlaxcala,44
-2025,5,Veracruz,90
-2025,5,Yucatán,51
-2025,5,Zacatecas,4
-2025,6,Aguascalientes,1
-2025,6,Baja California,215
-2025,6,Baja California Sur,6
-2025,6,Campeche,18
-2025,6,Chiapas,1571
-2025,6,Chihuahua,134
-2025,6,Ciudad de México,265
-2025,6,Coahuila,73
-2025,6,Colima,3
-2025,6,Durango,7
-2025,6,Guanajuato,55
-2025,6,Guerrero,13
-2025,6,Hidalgo,47
-2025,6,Jalisco,21
-2025,6,Michoacán,8
-2025,6,Morelos,8
-2025,6,México,81
-2025,6,Nayarit,1
-2025,6,Nuevo León,161
-2025,6,Oaxaca,111
-2025,6,Puebla,42
-2025,6,Querétaro,21
-2025,6,Quintana Roo,53
-2025,6,San Luis Potosí,39
-2025,6,Sinaloa,5
-2025,6,Sonora,261
-2025,6,Tabasco,2316
-2025,6,Tamaulipas,44
-2025,6,Tlaxcala,54
-2025,6,Veracruz,129
-2025,6,Yucatán,28
-2025,6,Zacatecas,18
-2025,7,Aguascalientes,6
-2025,7,Baja California,206
-2025,7,Baja California Sur,9
-2025,7,Campeche,27
-2025,7,Chiapas,1243
-2025,7,Chihuahua,110
-2025,7,Ciudad de México,259
-2025,7,Coahuila,122
-2025,7,Colima,1
-2025,7,Durango,2
-2025,7,Guanajuato,19
-2025,7,Guerrero,5
-2025,7,Hidalgo,39
-2025,7,Jalisco,11
-2025,7,Michoacán,16
-2025,7,Morelos,17
-2025,7,México,38
-2025,7,Nayarit,2
-2025,7,Nuevo León,130
-2025,7,Oaxaca,130
-2025,7,Puebla,39
-2025,7,Querétaro,51
-2025,7,Quintana Roo,84
-2025,7,San Luis Potosí,81
-2025,7,Sinaloa,3
-2025,7,Sonora,252
-2025,7,Tabasco,2092
-2025,7,Tamaulipas,73
-2025,7,Tlaxcala,44
-2025,7,Veracruz,127
-2025,7,Yucatán,24
-2025,7,Zacatecas,2
-2025,8,Aguascalientes,1
-2025,8,Baja California,134
-2025,8,Baja California Sur,1
-2025,8,Campeche,30
-2025,8,Chiapas,1368
-2025,8,Chihuahua,150
-2025,8,Ciudad de México,218
-2025,8,Coahuila,98
-2025,8,Colima,3
-2025,8,Durango,11
-2025,8,Guanajuato,66
-2025,8,Guerrero,6
-2025,8,Hidalgo,31
-2025,8,Jalisco,19
-2025,8,Michoacán,11
-2025,8,Morelos,8
-2025,8,México,34
-2025,8,Nayarit,1
-2025,8,Nuevo León,130
-2025,8,Oaxaca,119
-2025,8,Puebla,53
-2025,8,Querétaro,39
-2025,8,Quintana Roo,67
-2025,8,San Luis Potosí,90
-2025,8,Sinaloa,6
-2025,8,Sonora,403
-2025,8,Tabasco,1764
-2025,8,Tamaulipas,29
-2025,8,Tlaxcala,67
-2025,8,Veracruz,105
-2025,8,Yucatán,53
-2025,8,Zacatecas,5
-2025,9,Aguascalientes,1
-2025,9,Baja California,80
-2025,9,Baja California Sur,4
-2025,9,Campeche,88
-2025,9,Chiapas,1526
-2025,9,Chihuahua,257
-2025,9,Ciudad de México,210
-2025,9,Coahuila,213
-2025,9,Colima,0
-2025,9,Durango,20
-2025,9,Guanajuato,39
-2025,9,Guerrero,22
-2025,9,Hidalgo,44
-2025,9,Jalisco,13
-2025,9,Michoacán,9
-2025,9,Morelos,18
-2025,9,México,54
-2025,9,Nayarit,2
-2025,9,Nuevo León,106
-2025,9,Oaxaca,82
-2025,9,Puebla,52
-2025,9,Querétaro,39
-2025,9,Quintana Roo,90
-2025,9,San Luis Potosí,105
-2025,9,Sinaloa,5
-2025,9,Sonora,540
-2025,9,Tabasco,813
-2025,9,Tamaulipas,66
-2025,9,Tlaxcala,58
-2025,9,Veracruz,140
-2025,9,Yucatán,90
-2025,9,Zacatecas,8
-2025,10,Aguascalientes,1
-2025,10,Baja California,97
-2025,10,Baja California Sur,15
-2025,10,Campeche,17
-2025,10,Chiapas,2593
-2025,10,Chihuahua,190
-2025,10,Ciudad de México,192
-2025,10,Coahuila,106
-2025,10,Colima,6
-2025,10,Durango,10
-2025,10,Guanajuato,65
-2025,10,Guerrero,11
-2025,10,Hidalgo,16
-2025,10,Jalisco,6
-2025,10,Michoacán,2
-2025,10,Morelos,11
-2025,10,México,58
-2025,10,Nayarit,1
-2025,10,Nuevo León,155
-2025,10,Oaxaca,222
-2025,10,Puebla,59
-2025,10,Querétaro,36
-2025,10,Quintana Roo,85
-2025,10,San Luis Potosí,133
-2025,10,Sinaloa,3
-2025,10,Sonora,563
-2025,10,Tabasco,850
-2025,10,Tamaulipas,38
-2025,10,Tlaxcala,67
-2025,10,Veracruz,255
-2025,10,Yucatán,43
-2025,10,Zacatecas,15
-2025,11,Aguascalientes,1
-2025,11,Baja California,132
-2025,11,Baja California Sur,38
-2025,11,Campeche,16
-2025,11,Chiapas,1774
-2025,11,Chihuahua,152
-2025,11,Ciudad de México,140
-2025,11,Coahuila,71
-2025,11,Colima,1
-2025,11,Durango,10
-2025,11,Guanajuato,43
-2025,11,Guerrero,10
-2025,11,Hidalgo,10
-2025,11,Jalisco,2
-2025,11,Michoacán,10
-2025,11,Morelos,9
-2025,11,México,76
-2025,11,Nayarit,1
-2025,11,Nuevo León,121
-2025,11,Oaxaca,92
-2025,11,Puebla,40
-2025,11,Querétaro,14
-2025,11,Quintana Roo,86
-2025,11,San Luis Potosí,144
-2025,11,Sinaloa,5
-2025,11,Sonora,375
-2025,11,Tabasco,799
-2025,11,Tamaulipas,51
-2025,11,Tlaxcala,86
-2025,11,Veracruz,120
-2025,11,Yucatán,81
-2025,11,Zacatecas,9
-2025,12,Aguascalientes,1
-2025,12,Baja California,130
-2025,12,Baja California Sur,7
-2025,12,Campeche,6
-2025,12,Chiapas,1548
-2025,12,Chihuahua,305
-2025,12,Ciudad de México,116
-2025,12,Coahuila,64
-2025,12,Colima,3
-2025,12,Durango,0
-2025,12,Guanajuato,37
-2025,12,Guerrero,3
-2025,12,Hidalgo,28
-2025,12,Jalisco,3
-2025,12,Michoacán,1
-2025,12,Morelos,8
-2025,12,México,33
-2025,12,Nayarit,0
-2025,12,Nuevo León,88
-2025,12,Oaxaca,67
-2025,12,Puebla,41
-2025,12,Querétaro,17
-2025,12,Quintana Roo,78
-2025,12,San Luis Potosí,69
-2025,12,Sinaloa,3
-2025,12,Sonora,465
-2025,12,Tabasco,597
-2025,12,Tamaulipas,34
-2025,12,Tlaxcala,75
-2025,12,Veracruz,70
-2025,12,Yucatán,54
-2025,12,Zacatecas,14
+anio,mes,sexo,eventos,entidad
+2025,1,Hombre,14,Aguascalientes
+2025,1,Mujer,1,Aguascalientes
+2025,2,Hombre,11,Aguascalientes
+2025,2,Mujer,4,Aguascalientes
+2025,3,Hombre,0,Aguascalientes
+2025,3,Mujer,0,Aguascalientes
+2025,4,Hombre,1,Aguascalientes
+2025,4,Mujer,0,Aguascalientes
+2025,5,Hombre,1,Aguascalientes
+2025,5,Mujer,0,Aguascalientes
+2025,6,Hombre,1,Aguascalientes
+2025,6,Mujer,0,Aguascalientes
+2025,7,Hombre,6,Aguascalientes
+2025,7,Mujer,0,Aguascalientes
+2025,8,Hombre,1,Aguascalientes
+2025,8,Mujer,0,Aguascalientes
+2025,9,Hombre,1,Aguascalientes
+2025,9,Mujer,0,Aguascalientes
+2025,10,Hombre,1,Aguascalientes
+2025,10,Mujer,0,Aguascalientes
+2025,11,Hombre,1,Aguascalientes
+2025,11,Mujer,0,Aguascalientes
+2025,12,Hombre,1,Aguascalientes
+2025,12,Mujer,0,Aguascalientes
+2025,1,Hombre,168,Baja California
+2025,1,Mujer,108,Baja California
+2025,2,Hombre,143,Baja California
+2025,2,Mujer,55,Baja California
+2025,3,Hombre,287,Baja California
+2025,3,Mujer,152,Baja California
+2025,4,Hombre,130,Baja California
+2025,4,Mujer,86,Baja California
+2025,5,Hombre,161,Baja California
+2025,5,Mujer,64,Baja California
+2025,6,Hombre,148,Baja California
+2025,6,Mujer,67,Baja California
+2025,7,Hombre,153,Baja California
+2025,7,Mujer,53,Baja California
+2025,8,Hombre,86,Baja California
+2025,8,Mujer,48,Baja California
+2025,9,Hombre,57,Baja California
+2025,9,Mujer,23,Baja California
+2025,10,Hombre,65,Baja California
+2025,10,Mujer,32,Baja California
+2025,11,Hombre,92,Baja California
+2025,11,Mujer,40,Baja California
+2025,12,Hombre,77,Baja California
+2025,12,Mujer,53,Baja California
+2025,1,Hombre,1,Baja California Sur
+2025,1,Mujer,0,Baja California Sur
+2025,2,Hombre,9,Baja California Sur
+2025,2,Mujer,2,Baja California Sur
+2025,3,Hombre,2,Baja California Sur
+2025,3,Mujer,0,Baja California Sur
+2025,4,Hombre,9,Baja California Sur
+2025,4,Mujer,3,Baja California Sur
+2025,5,Hombre,1,Baja California Sur
+2025,5,Mujer,1,Baja California Sur
+2025,6,Hombre,4,Baja California Sur
+2025,6,Mujer,2,Baja California Sur
+2025,7,Hombre,7,Baja California Sur
+2025,7,Mujer,2,Baja California Sur
+2025,8,Hombre,0,Baja California Sur
+2025,8,Mujer,1,Baja California Sur
+2025,9,Hombre,2,Baja California Sur
+2025,9,Mujer,2,Baja California Sur
+2025,10,Hombre,9,Baja California Sur
+2025,10,Mujer,6,Baja California Sur
+2025,11,Hombre,27,Baja California Sur
+2025,11,Mujer,11,Baja California Sur
+2025,12,Hombre,5,Baja California Sur
+2025,12,Mujer,2,Baja California Sur
+2025,1,Hombre,103,Campeche
+2025,1,Mujer,62,Campeche
+2025,2,Hombre,105,Campeche
+2025,2,Mujer,43,Campeche
+2025,3,Hombre,47,Campeche
+2025,3,Mujer,29,Campeche
+2025,4,Hombre,55,Campeche
+2025,4,Mujer,30,Campeche
+2025,5,Hombre,21,Campeche
+2025,5,Mujer,10,Campeche
+2025,6,Hombre,13,Campeche
+2025,6,Mujer,5,Campeche
+2025,7,Hombre,18,Campeche
+2025,7,Mujer,9,Campeche
+2025,8,Hombre,22,Campeche
+2025,8,Mujer,8,Campeche
+2025,9,Hombre,71,Campeche
+2025,9,Mujer,17,Campeche
+2025,10,Hombre,16,Campeche
+2025,10,Mujer,1,Campeche
+2025,11,Hombre,13,Campeche
+2025,11,Mujer,3,Campeche
+2025,12,Hombre,6,Campeche
+2025,12,Mujer,0,Campeche
+2025,1,Hombre,11808,Chiapas
+2025,1,Mujer,8264,Chiapas
+2025,2,Hombre,2358,Chiapas
+2025,2,Mujer,2218,Chiapas
+2025,3,Hombre,2114,Chiapas
+2025,3,Mujer,1360,Chiapas
+2025,4,Hombre,1247,Chiapas
+2025,4,Mujer,746,Chiapas
+2025,5,Hombre,1361,Chiapas
+2025,5,Mujer,659,Chiapas
+2025,6,Hombre,1102,Chiapas
+2025,6,Mujer,469,Chiapas
+2025,7,Hombre,825,Chiapas
+2025,7,Mujer,418,Chiapas
+2025,8,Hombre,913,Chiapas
+2025,8,Mujer,455,Chiapas
+2025,9,Hombre,1015,Chiapas
+2025,9,Mujer,511,Chiapas
+2025,10,Hombre,1772,Chiapas
+2025,10,Mujer,821,Chiapas
+2025,11,Hombre,1183,Chiapas
+2025,11,Mujer,591,Chiapas
+2025,12,Hombre,988,Chiapas
+2025,12,Mujer,560,Chiapas
+2025,1,Hombre,70,Chihuahua
+2025,1,Mujer,26,Chihuahua
+2025,2,Hombre,31,Chihuahua
+2025,2,Mujer,13,Chihuahua
+2025,3,Hombre,85,Chihuahua
+2025,3,Mujer,30,Chihuahua
+2025,4,Hombre,6,Chihuahua
+2025,4,Mujer,7,Chihuahua
+2025,5,Hombre,44,Chihuahua
+2025,5,Mujer,24,Chihuahua
+2025,6,Hombre,95,Chihuahua
+2025,6,Mujer,39,Chihuahua
+2025,7,Hombre,93,Chihuahua
+2025,7,Mujer,17,Chihuahua
+2025,8,Hombre,135,Chihuahua
+2025,8,Mujer,15,Chihuahua
+2025,9,Hombre,207,Chihuahua
+2025,9,Mujer,50,Chihuahua
+2025,10,Hombre,154,Chihuahua
+2025,10,Mujer,36,Chihuahua
+2025,11,Hombre,132,Chihuahua
+2025,11,Mujer,20,Chihuahua
+2025,12,Hombre,239,Chihuahua
+2025,12,Mujer,66,Chihuahua
+2025,1,Hombre,521,Ciudad de México
+2025,1,Mujer,224,Ciudad de México
+2025,2,Hombre,234,Ciudad de México
+2025,2,Mujer,75,Ciudad de México
+2025,3,Hombre,164,Ciudad de México
+2025,3,Mujer,64,Ciudad de México
+2025,4,Hombre,74,Ciudad de México
+2025,4,Mujer,14,Ciudad de México
+2025,5,Hombre,106,Ciudad de México
+2025,5,Mujer,21,Ciudad de México
+2025,6,Hombre,129,Ciudad de México
+2025,6,Mujer,27,Ciudad de México
+2025,7,Hombre,137,Ciudad de México
+2025,7,Mujer,39,Ciudad de México
+2025,8,Hombre,134,Ciudad de México
+2025,8,Mujer,32,Ciudad de México
+2025,9,Hombre,127,Ciudad de México
+2025,9,Mujer,24,Ciudad de México
+2025,10,Hombre,121,Ciudad de México
+2025,10,Mujer,37,Ciudad de México
+2025,11,Hombre,86,Ciudad de México
+2025,11,Mujer,34,Ciudad de México
+2025,12,Hombre,79,Ciudad de México
+2025,12,Mujer,21,Ciudad de México
+2025,1,Hombre,780,Coahuila
+2025,1,Mujer,448,Coahuila
+2025,2,Hombre,391,Coahuila
+2025,2,Mujer,86,Coahuila
+2025,3,Hombre,171,Coahuila
+2025,3,Mujer,55,Coahuila
+2025,4,Hombre,98,Coahuila
+2025,4,Mujer,61,Coahuila
+2025,5,Hombre,92,Coahuila
+2025,5,Mujer,54,Coahuila
+2025,6,Hombre,106,Coahuila
+2025,6,Mujer,76,Coahuila
+2025,7,Hombre,148,Coahuila
+2025,7,Mujer,57,Coahuila
+2025,8,Hombre,96,Coahuila
+2025,8,Mujer,54,Coahuila
+2025,9,Hombre,198,Coahuila
+2025,9,Mujer,74,Coahuila
+2025,10,Hombre,95,Coahuila
+2025,10,Mujer,45,Coahuila
+2025,11,Hombre,63,Coahuila
+2025,11,Mujer,28,Coahuila
+2025,12,Hombre,59,Coahuila
+2025,12,Mujer,21,Coahuila
+2025,1,Hombre,1,Colima
+2025,1,Mujer,0,Colima
+2025,2,Hombre,1,Colima
+2025,2,Mujer,0,Colima
+2025,3,Hombre,3,Colima
+2025,3,Mujer,0,Colima
+2025,4,Hombre,1,Colima
+2025,4,Mujer,0,Colima
+2025,5,Hombre,0,Colima
+2025,5,Mujer,0,Colima
+2025,6,Hombre,3,Colima
+2025,6,Mujer,0,Colima
+2025,7,Hombre,1,Colima
+2025,7,Mujer,0,Colima
+2025,8,Hombre,3,Colima
+2025,8,Mujer,0,Colima
+2025,9,Hombre,0,Colima
+2025,9,Mujer,0,Colima
+2025,10,Hombre,5,Colima
+2025,10,Mujer,1,Colima
+2025,11,Hombre,1,Colima
+2025,11,Mujer,0,Colima
+2025,12,Hombre,3,Colima
+2025,12,Mujer,0,Colima
+2025,1,Hombre,20,Durango
+2025,1,Mujer,10,Durango
+2025,2,Hombre,12,Durango
+2025,2,Mujer,4,Durango
+2025,3,Hombre,6,Durango
+2025,3,Mujer,2,Durango
+2025,4,Hombre,18,Durango
+2025,4,Mujer,1,Durango
+2025,5,Hombre,7,Durango
+2025,5,Mujer,3,Durango
+2025,6,Hombre,6,Durango
+2025,6,Mujer,1,Durango
+2025,7,Hombre,2,Durango
+2025,7,Mujer,0,Durango
+2025,8,Hombre,7,Durango
+2025,8,Mujer,4,Durango
+2025,9,Hombre,11,Durango
+2025,9,Mujer,9,Durango
+2025,10,Hombre,7,Durango
+2025,10,Mujer,3,Durango
+2025,11,Hombre,6,Durango
+2025,11,Mujer,4,Durango
+2025,12,Hombre,0,Durango
+2025,12,Mujer,0,Durango
+2025,1,Hombre,193,México
+2025,1,Mujer,138,México
+2025,2,Hombre,90,México
+2025,2,Mujer,53,México
+2025,3,Hombre,27,México
+2025,3,Mujer,7,México
+2025,4,Hombre,24,México
+2025,4,Mujer,4,México
+2025,5,Hombre,21,México
+2025,5,Mujer,2,México
+2025,6,Hombre,46,México
+2025,6,Mujer,35,México
+2025,7,Hombre,25,México
+2025,7,Mujer,13,México
+2025,8,Hombre,26,México
+2025,8,Mujer,8,México
+2025,9,Hombre,41,México
+2025,9,Mujer,13,México
+2025,10,Hombre,45,México
+2025,10,Mujer,13,México
+2025,11,Hombre,57,México
+2025,11,Mujer,19,México
+2025,12,Hombre,29,México
+2025,12,Mujer,4,México
+2025,1,Hombre,33,Guanajuato
+2025,1,Mujer,14,Guanajuato
+2025,2,Hombre,12,Guanajuato
+2025,2,Mujer,6,Guanajuato
+2025,3,Hombre,12,Guanajuato
+2025,3,Mujer,3,Guanajuato
+2025,4,Hombre,25,Guanajuato
+2025,4,Mujer,8,Guanajuato
+2025,5,Hombre,53,Guanajuato
+2025,5,Mujer,11,Guanajuato
+2025,6,Hombre,43,Guanajuato
+2025,6,Mujer,12,Guanajuato
+2025,7,Hombre,17,Guanajuato
+2025,7,Mujer,2,Guanajuato
+2025,8,Hombre,51,Guanajuato
+2025,8,Mujer,15,Guanajuato
+2025,9,Hombre,34,Guanajuato
+2025,9,Mujer,5,Guanajuato
+2025,10,Hombre,53,Guanajuato
+2025,10,Mujer,12,Guanajuato
+2025,11,Hombre,32,Guanajuato
+2025,11,Mujer,11,Guanajuato
+2025,12,Hombre,30,Guanajuato
+2025,12,Mujer,7,Guanajuato
+2025,1,Hombre,24,Guerrero
+2025,1,Mujer,10,Guerrero
+2025,2,Hombre,15,Guerrero
+2025,2,Mujer,6,Guerrero
+2025,3,Hombre,8,Guerrero
+2025,3,Mujer,4,Guerrero
+2025,4,Hombre,11,Guerrero
+2025,4,Mujer,2,Guerrero
+2025,5,Hombre,12,Guerrero
+2025,5,Mujer,3,Guerrero
+2025,6,Hombre,8,Guerrero
+2025,6,Mujer,5,Guerrero
+2025,7,Hombre,4,Guerrero
+2025,7,Mujer,1,Guerrero
+2025,8,Hombre,2,Guerrero
+2025,8,Mujer,4,Guerrero
+2025,9,Hombre,19,Guerrero
+2025,9,Mujer,3,Guerrero
+2025,10,Hombre,9,Guerrero
+2025,10,Mujer,2,Guerrero
+2025,11,Hombre,8,Guerrero
+2025,11,Mujer,2,Guerrero
+2025,12,Hombre,3,Guerrero
+2025,12,Mujer,0,Guerrero
+2025,1,Hombre,144,Hidalgo
+2025,1,Mujer,60,Hidalgo
+2025,2,Hombre,51,Hidalgo
+2025,2,Mujer,29,Hidalgo
+2025,3,Hombre,35,Hidalgo
+2025,3,Mujer,11,Hidalgo
+2025,4,Hombre,26,Hidalgo
+2025,4,Mujer,6,Hidalgo
+2025,5,Hombre,34,Hidalgo
+2025,5,Mujer,18,Hidalgo
+2025,6,Hombre,35,Hidalgo
+2025,6,Mujer,12,Hidalgo
+2025,7,Hombre,33,Hidalgo
+2025,7,Mujer,6,Hidalgo
+2025,8,Hombre,25,Hidalgo
+2025,8,Mujer,6,Hidalgo
+2025,9,Hombre,38,Hidalgo
+2025,9,Mujer,6,Hidalgo
+2025,10,Hombre,13,Hidalgo
+2025,10,Mujer,3,Hidalgo
+2025,11,Hombre,8,Hidalgo
+2025,11,Mujer,2,Hidalgo
+2025,12,Hombre,24,Hidalgo
+2025,12,Mujer,4,Hidalgo
+2025,1,Hombre,6,Jalisco
+2025,1,Mujer,7,Jalisco
+2025,2,Hombre,8,Jalisco
+2025,2,Mujer,4,Jalisco
+2025,3,Hombre,7,Jalisco
+2025,3,Mujer,1,Jalisco
+2025,4,Hombre,1,Jalisco
+2025,4,Mujer,2,Jalisco
+2025,5,Hombre,5,Jalisco
+2025,5,Mujer,1,Jalisco
+2025,6,Hombre,11,Jalisco
+2025,6,Mujer,10,Jalisco
+2025,7,Hombre,6,Jalisco
+2025,7,Mujer,5,Jalisco
+2025,8,Hombre,14,Jalisco
+2025,8,Mujer,5,Jalisco
+2025,9,Hombre,11,Jalisco
+2025,9,Mujer,2,Jalisco
+2025,10,Hombre,5,Jalisco
+2025,10,Mujer,1,Jalisco
+2025,11,Hombre,1,Jalisco
+2025,11,Mujer,1,Jalisco
+2025,12,Hombre,3,Jalisco
+2025,12,Mujer,0,Jalisco
+2025,1,Hombre,13,Michoacán
+2025,1,Mujer,0,Michoacán
+2025,2,Hombre,10,Michoacán
+2025,2,Mujer,2,Michoacán
+2025,3,Hombre,5,Michoacán
+2025,3,Mujer,1,Michoacán
+2025,4,Hombre,1,Michoacán
+2025,4,Mujer,1,Michoacán
+2025,5,Hombre,7,Michoacán
+2025,5,Mujer,1,Michoacán
+2025,6,Hombre,8,Michoacán
+2025,6,Mujer,0,Michoacán
+2025,7,Hombre,13,Michoacán
+2025,7,Mujer,3,Michoacán
+2025,8,Hombre,6,Michoacán
+2025,8,Mujer,5,Michoacán
+2025,9,Hombre,8,Michoacán
+2025,9,Mujer,1,Michoacán
+2025,10,Hombre,2,Michoacán
+2025,10,Mujer,0,Michoacán
+2025,11,Hombre,9,Michoacán
+2025,11,Mujer,1,Michoacán
+2025,12,Hombre,1,Michoacán
+2025,12,Mujer,0,Michoacán
+2025,1,Hombre,8,Morelos
+2025,1,Mujer,1,Morelos
+2025,2,Hombre,2,Morelos
+2025,2,Mujer,0,Morelos
+2025,3,Hombre,1,Morelos
+2025,3,Mujer,4,Morelos
+2025,4,Hombre,6,Morelos
+2025,4,Mujer,0,Morelos
+2025,5,Hombre,10,Morelos
+2025,5,Mujer,1,Morelos
+2025,6,Hombre,8,Morelos
+2025,6,Mujer,0,Morelos
+2025,7,Hombre,12,Morelos
+2025,7,Mujer,5,Morelos
+2025,8,Hombre,8,Morelos
+2025,8,Mujer,0,Morelos
+2025,9,Hombre,14,Morelos
+2025,9,Mujer,4,Morelos
+2025,10,Hombre,11,Morelos
+2025,10,Mujer,0,Morelos
+2025,11,Hombre,7,Morelos
+2025,11,Mujer,2,Morelos
+2025,12,Hombre,7,Morelos
+2025,12,Mujer,1,Morelos
+2025,1,Hombre,2,Nayarit
+2025,1,Mujer,0,Nayarit
+2025,2,Hombre,0,Nayarit
+2025,2,Mujer,0,Nayarit
+2025,3,Hombre,1,Nayarit
+2025,3,Mujer,0,Nayarit
+2025,4,Hombre,0,Nayarit
+2025,4,Mujer,2,Nayarit
+2025,5,Hombre,0,Nayarit
+2025,5,Mujer,0,Nayarit
+2025,6,Hombre,1,Nayarit
+2025,6,Mujer,0,Nayarit
+2025,7,Hombre,2,Nayarit
+2025,7,Mujer,0,Nayarit
+2025,8,Hombre,1,Nayarit
+2025,8,Mujer,0,Nayarit
+2025,9,Hombre,2,Nayarit
+2025,9,Mujer,0,Nayarit
+2025,10,Hombre,1,Nayarit
+2025,10,Mujer,0,Nayarit
+2025,11,Hombre,1,Nayarit
+2025,11,Mujer,0,Nayarit
+2025,12,Hombre,0,Nayarit
+2025,12,Mujer,0,Nayarit
+2025,1,Hombre,321,Nuevo León
+2025,1,Mujer,215,Nuevo León
+2025,2,Hombre,133,Nuevo León
+2025,2,Mujer,60,Nuevo León
+2025,3,Hombre,95,Nuevo León
+2025,3,Mujer,46,Nuevo León
+2025,4,Hombre,135,Nuevo León
+2025,4,Mujer,51,Nuevo León
+2025,5,Hombre,130,Nuevo León
+2025,5,Mujer,59,Nuevo León
+2025,6,Hombre,111,Nuevo León
+2025,6,Mujer,50,Nuevo León
+2025,7,Hombre,99,Nuevo León
+2025,7,Mujer,31,Nuevo León
+2025,8,Hombre,101,Nuevo León
+2025,8,Mujer,29,Nuevo León
+2025,9,Hombre,83,Nuevo León
+2025,9,Mujer,23,Nuevo León
+2025,10,Hombre,125,Nuevo León
+2025,10,Mujer,30,Nuevo León
+2025,11,Hombre,103,Nuevo León
+2025,11,Mujer,18,Nuevo León
+2025,12,Hombre,66,Nuevo León
+2025,12,Mujer,22,Nuevo León
+2025,1,Hombre,157,Oaxaca
+2025,1,Mujer,101,Oaxaca
+2025,2,Hombre,170,Oaxaca
+2025,2,Mujer,91,Oaxaca
+2025,3,Hombre,48,Oaxaca
+2025,3,Mujer,15,Oaxaca
+2025,4,Hombre,80,Oaxaca
+2025,4,Mujer,30,Oaxaca
+2025,5,Hombre,117,Oaxaca
+2025,5,Mujer,51,Oaxaca
+2025,6,Hombre,76,Oaxaca
+2025,6,Mujer,35,Oaxaca
+2025,7,Hombre,86,Oaxaca
+2025,7,Mujer,44,Oaxaca
+2025,8,Hombre,85,Oaxaca
+2025,8,Mujer,34,Oaxaca
+2025,9,Hombre,64,Oaxaca
+2025,9,Mujer,18,Oaxaca
+2025,10,Hombre,180,Oaxaca
+2025,10,Mujer,42,Oaxaca
+2025,11,Hombre,57,Oaxaca
+2025,11,Mujer,35,Oaxaca
+2025,12,Hombre,50,Oaxaca
+2025,12,Mujer,17,Oaxaca
+2025,1,Hombre,245,Puebla
+2025,1,Mujer,118,Puebla
+2025,2,Hombre,87,Puebla
+2025,2,Mujer,27,Puebla
+2025,3,Hombre,91,Puebla
+2025,3,Mujer,23,Puebla
+2025,4,Hombre,42,Puebla
+2025,4,Mujer,8,Puebla
+2025,5,Hombre,31,Puebla
+2025,5,Mujer,9,Puebla
+2025,6,Hombre,29,Puebla
+2025,6,Mujer,13,Puebla
+2025,7,Hombre,33,Puebla
+2025,7,Mujer,6,Puebla
+2025,8,Hombre,39,Puebla
+2025,8,Mujer,14,Puebla
+2025,9,Hombre,40,Puebla
+2025,9,Mujer,12,Puebla
+2025,10,Hombre,48,Puebla
+2025,10,Mujer,11,Puebla
+2025,11,Hombre,35,Puebla
+2025,11,Mujer,5,Puebla
+2025,12,Hombre,33,Puebla
+2025,12,Mujer,8,Puebla
+2025,1,Hombre,0,Querétaro
+2025,1,Mujer,0,Querétaro
+2025,2,Hombre,1,Querétaro
+2025,2,Mujer,0,Querétaro
+2025,3,Hombre,0,Querétaro
+2025,3,Mujer,0,Querétaro
+2025,4,Hombre,1,Querétaro
+2025,4,Mujer,1,Querétaro
+2025,5,Hombre,10,Querétaro
+2025,5,Mujer,3,Querétaro
+2025,6,Hombre,20,Querétaro
+2025,6,Mujer,1,Querétaro
+2025,7,Hombre,44,Querétaro
+2025,7,Mujer,7,Querétaro
+2025,8,Hombre,34,Querétaro
+2025,8,Mujer,5,Querétaro
+2025,9,Hombre,32,Querétaro
+2025,9,Mujer,7,Querétaro
+2025,10,Hombre,28,Querétaro
+2025,10,Mujer,8,Querétaro
+2025,11,Hombre,11,Querétaro
+2025,11,Mujer,3,Querétaro
+2025,12,Hombre,17,Querétaro
+2025,12,Mujer,0,Querétaro
+2025,1,Hombre,102,Quintana Roo
+2025,1,Mujer,37,Quintana Roo
+2025,2,Hombre,57,Quintana Roo
+2025,2,Mujer,40,Quintana Roo
+2025,3,Hombre,30,Quintana Roo
+2025,3,Mujer,17,Quintana Roo
+2025,4,Hombre,22,Quintana Roo
+2025,4,Mujer,12,Quintana Roo
+2025,5,Hombre,30,Quintana Roo
+2025,5,Mujer,20,Quintana Roo
+2025,6,Hombre,34,Quintana Roo
+2025,6,Mujer,19,Quintana Roo
+2025,7,Hombre,56,Quintana Roo
+2025,7,Mujer,28,Quintana Roo
+2025,8,Hombre,43,Quintana Roo
+2025,8,Mujer,24,Quintana Roo
+2025,9,Hombre,68,Quintana Roo
+2025,9,Mujer,22,Quintana Roo
+2025,10,Hombre,58,Quintana Roo
+2025,10,Mujer,27,Quintana Roo
+2025,11,Hombre,59,Quintana Roo
+2025,11,Mujer,27,Quintana Roo
+2025,12,Hombre,57,Quintana Roo
+2025,12,Mujer,21,Quintana Roo
+2025,1,Hombre,29,San Luis Potosí
+2025,1,Mujer,9,San Luis Potosí
+2025,2,Hombre,15,San Luis Potosí
+2025,2,Mujer,5,San Luis Potosí
+2025,3,Hombre,12,San Luis Potosí
+2025,3,Mujer,9,San Luis Potosí
+2025,4,Hombre,22,San Luis Potosí
+2025,4,Mujer,7,San Luis Potosí
+2025,5,Hombre,16,San Luis Potosí
+2025,5,Mujer,6,San Luis Potosí
+2025,6,Hombre,29,San Luis Potosí
+2025,6,Mujer,10,San Luis Potosí
+2025,7,Hombre,62,San Luis Potosí
+2025,7,Mujer,19,San Luis Potosí
+2025,8,Hombre,76,San Luis Potosí
+2025,8,Mujer,14,San Luis Potosí
+2025,9,Hombre,75,San Luis Potosí
+2025,9,Mujer,30,San Luis Potosí
+2025,10,Hombre,94,San Luis Potosí
+2025,10,Mujer,39,San Luis Potosí
+2025,11,Hombre,108,San Luis Potosí
+2025,11,Mujer,36,San Luis Potosí
+2025,12,Hombre,59,San Luis Potosí
+2025,12,Mujer,10,San Luis Potosí
+2025,1,Hombre,11,Sinaloa
+2025,1,Mujer,10,Sinaloa
+2025,2,Hombre,2,Sinaloa
+2025,2,Mujer,0,Sinaloa
+2025,3,Hombre,7,Sinaloa
+2025,3,Mujer,0,Sinaloa
+2025,4,Hombre,0,Sinaloa
+2025,4,Mujer,0,Sinaloa
+2025,5,Hombre,0,Sinaloa
+2025,5,Mujer,0,Sinaloa
+2025,6,Hombre,3,Sinaloa
+2025,6,Mujer,2,Sinaloa
+2025,7,Hombre,3,Sinaloa
+2025,7,Mujer,0,Sinaloa
+2025,8,Hombre,4,Sinaloa
+2025,8,Mujer,2,Sinaloa
+2025,9,Hombre,4,Sinaloa
+2025,9,Mujer,1,Sinaloa
+2025,10,Hombre,1,Sinaloa
+2025,10,Mujer,2,Sinaloa
+2025,11,Hombre,4,Sinaloa
+2025,11,Mujer,1,Sinaloa
+2025,12,Hombre,3,Sinaloa
+2025,12,Mujer,0,Sinaloa
+2025,1,Hombre,405,Sonora
+2025,1,Mujer,245,Sonora
+2025,2,Hombre,448,Sonora
+2025,2,Mujer,300,Sonora
+2025,3,Hombre,536,Sonora
+2025,3,Mujer,94,Sonora
+2025,4,Hombre,54,Sonora
+2025,4,Mujer,25,Sonora
+2025,5,Hombre,88,Sonora
+2025,5,Mujer,24,Sonora
+2025,6,Hombre,216,Sonora
+2025,6,Mujer,45,Sonora
+2025,7,Hombre,201,Sonora
+2025,7,Mujer,51,Sonora
+2025,8,Hombre,324,Sonora
+2025,8,Mujer,79,Sonora
+2025,9,Hombre,468,Sonora
+2025,9,Mujer,72,Sonora
+2025,10,Hombre,485,Sonora
+2025,10,Mujer,78,Sonora
+2025,11,Hombre,310,Sonora
+2025,11,Mujer,65,Sonora
+2025,12,Hombre,404,Sonora
+2025,12,Mujer,61,Sonora
+2025,1,Hombre,30473,Tabasco
+2025,1,Mujer,11063,Tabasco
+2025,2,Hombre,10963,Tabasco
+2025,2,Mujer,4162,Tabasco
+2025,3,Hombre,6389,Tabasco
+2025,3,Mujer,2070,Tabasco
+2025,4,Hombre,1582,Tabasco
+2025,4,Mujer,608,Tabasco
+2025,5,Hombre,1276,Tabasco
+2025,5,Mujer,494,Tabasco
+2025,6,Hombre,1597,Tabasco
+2025,6,Mujer,719,Tabasco
+2025,7,Hombre,1356,Tabasco
+2025,7,Mujer,736,Tabasco
+2025,8,Hombre,1175,Tabasco
+2025,8,Mujer,589,Tabasco
+2025,9,Hombre,663,Tabasco
+2025,9,Mujer,150,Tabasco
+2025,10,Hombre,648,Tabasco
+2025,10,Mujer,202,Tabasco
+2025,11,Hombre,576,Tabasco
+2025,11,Mujer,223,Tabasco
+2025,12,Hombre,425,Tabasco
+2025,12,Mujer,172,Tabasco
+2025,1,Hombre,251,Tamaulipas
+2025,1,Mujer,244,Tamaulipas
+2025,2,Hombre,125,Tamaulipas
+2025,2,Mujer,86,Tamaulipas
+2025,3,Hombre,55,Tamaulipas
+2025,3,Mujer,35,Tamaulipas
+2025,4,Hombre,44,Tamaulipas
+2025,4,Mujer,32,Tamaulipas
+2025,5,Hombre,49,Tamaulipas
+2025,5,Mujer,16,Tamaulipas
+2025,6,Hombre,36,Tamaulipas
+2025,6,Mujer,8,Tamaulipas
+2025,7,Hombre,43,Tamaulipas
+2025,7,Mujer,30,Tamaulipas
+2025,8,Hombre,23,Tamaulipas
+2025,8,Mujer,6,Tamaulipas
+2025,9,Hombre,49,Tamaulipas
+2025,9,Mujer,17,Tamaulipas
+2025,10,Hombre,32,Tamaulipas
+2025,10,Mujer,6,Tamaulipas
+2025,11,Hombre,38,Tamaulipas
+2025,11,Mujer,13,Tamaulipas
+2025,12,Hombre,22,Tamaulipas
+2025,12,Mujer,12,Tamaulipas
+2025,1,Hombre,99,Tlaxcala
+2025,1,Mujer,100,Tlaxcala
+2025,2,Hombre,220,Tlaxcala
+2025,2,Mujer,65,Tlaxcala
+2025,3,Hombre,96,Tlaxcala
+2025,3,Mujer,52,Tlaxcala
+2025,4,Hombre,52,Tlaxcala
+2025,4,Mujer,11,Tlaxcala
+2025,5,Hombre,37,Tlaxcala
+2025,5,Mujer,7,Tlaxcala
+2025,6,Hombre,46,Tlaxcala
+2025,6,Mujer,8,Tlaxcala
+2025,7,Hombre,32,Tlaxcala
+2025,7,Mujer,12,Tlaxcala
+2025,8,Hombre,47,Tlaxcala
+2025,8,Mujer,20,Tlaxcala
+2025,9,Hombre,42,Tlaxcala
+2025,9,Mujer,16,Tlaxcala
+2025,10,Hombre,47,Tlaxcala
+2025,10,Mujer,20,Tlaxcala
+2025,11,Hombre,61,Tlaxcala
+2025,11,Mujer,25,Tlaxcala
+2025,12,Hombre,51,Tlaxcala
+2025,12,Mujer,24,Tlaxcala
+2025,1,Hombre,1302,Veracruz
+2025,1,Mujer,971,Veracruz
+2025,2,Hombre,784,Veracruz
+2025,2,Mujer,446,Veracruz
+2025,3,Hombre,238,Veracruz
+2025,3,Mujer,97,Veracruz
+2025,4,Hombre,234,Veracruz
+2025,4,Mujer,78,Veracruz
+2025,5,Hombre,66,Veracruz
+2025,5,Mujer,24,Veracruz
+2025,6,Hombre,110,Veracruz
+2025,6,Mujer,19,Veracruz
+2025,7,Hombre,97,Veracruz
+2025,7,Mujer,30,Veracruz
+2025,8,Hombre,91,Veracruz
+2025,8,Mujer,14,Veracruz
+2025,9,Hombre,98,Veracruz
+2025,9,Mujer,42,Veracruz
+2025,10,Hombre,198,Veracruz
+2025,10,Mujer,57,Veracruz
+2025,11,Hombre,106,Veracruz
+2025,11,Mujer,14,Veracruz
+2025,12,Hombre,61,Veracruz
+2025,12,Mujer,9,Veracruz
+2025,1,Hombre,45,Yucatán
+2025,1,Mujer,13,Yucatán
+2025,2,Hombre,33,Yucatán
+2025,2,Mujer,17,Yucatán
+2025,3,Hombre,10,Yucatán
+2025,3,Mujer,2,Yucatán
+2025,4,Hombre,4,Yucatán
+2025,4,Mujer,2,Yucatán
+2025,5,Hombre,40,Yucatán
+2025,5,Mujer,11,Yucatán
+2025,6,Hombre,16,Yucatán
+2025,6,Mujer,12,Yucatán
+2025,7,Hombre,12,Yucatán
+2025,7,Mujer,12,Yucatán
+2025,8,Hombre,30,Yucatán
+2025,8,Mujer,23,Yucatán
+2025,9,Hombre,75,Yucatán
+2025,9,Mujer,15,Yucatán
+2025,10,Hombre,29,Yucatán
+2025,10,Mujer,14,Yucatán
+2025,11,Hombre,61,Yucatán
+2025,11,Mujer,20,Yucatán
+2025,12,Hombre,38,Yucatán
+2025,12,Mujer,16,Yucatán
+2025,1,Hombre,6,Zacatecas
+2025,1,Mujer,2,Zacatecas
+2025,2,Hombre,3,Zacatecas
+2025,2,Mujer,0,Zacatecas
+2025,3,Hombre,6,Zacatecas
+2025,3,Mujer,4,Zacatecas
+2025,4,Hombre,8,Zacatecas
+2025,4,Mujer,6,Zacatecas
+2025,5,Hombre,3,Zacatecas
+2025,5,Mujer,1,Zacatecas
+2025,6,Hombre,12,Zacatecas
+2025,6,Mujer,6,Zacatecas
+2025,7,Hombre,1,Zacatecas
+2025,7,Mujer,1,Zacatecas
+2025,8,Hombre,5,Zacatecas
+2025,8,Mujer,0,Zacatecas
+2025,9,Hombre,5,Zacatecas
+2025,9,Mujer,3,Zacatecas
+2025,10,Hombre,9,Zacatecas
+2025,10,Mujer,6,Zacatecas
+2025,11,Hombre,9,Zacatecas
+2025,11,Mujer,0,Zacatecas
+2025,12,Hombre,10,Zacatecas
+2025,12,Mujer,4,Zacatecas
+2024,1,Hombre,19,Aguascalientes
+2024,1,Mujer,19,Aguascalientes
+2024,2,Hombre,5,Aguascalientes
+2024,2,Mujer,3,Aguascalientes
+2024,3,Hombre,10,Aguascalientes
+2024,3,Mujer,7,Aguascalientes
+2024,4,Hombre,13,Aguascalientes
+2024,4,Mujer,8,Aguascalientes
+2024,5,Hombre,115,Aguascalientes
+2024,5,Mujer,85,Aguascalientes
+2024,6,Hombre,13,Aguascalientes
+2024,6,Mujer,21,Aguascalientes
+2024,7,Hombre,69,Aguascalientes
+2024,7,Mujer,21,Aguascalientes
+2024,8,Hombre,3,Aguascalientes
+2024,8,Mujer,4,Aguascalientes
+2024,9,Hombre,3,Aguascalientes
+2024,9,Mujer,0,Aguascalientes
+2024,10,Hombre,14,Aguascalientes
+2024,10,Mujer,1,Aguascalientes
+2024,11,Hombre,2,Aguascalientes
+2024,11,Mujer,3,Aguascalientes
+2024,12,Hombre,11,Aguascalientes
+2024,12,Mujer,2,Aguascalientes
+2024,1,Hombre,2770,Baja California
+2024,1,Mujer,1408,Baja California
+2024,2,Hombre,3272,Baja California
+2024,2,Mujer,2080,Baja California
+2024,3,Hombre,1030,Baja California
+2024,3,Mujer,5277,Baja California
+2024,4,Hombre,3402,Baja California
+2024,4,Mujer,1901,Baja California
+2024,5,Hombre,3709,Baja California
+2024,5,Mujer,2129,Baja California
+2024,6,Hombre,3007,Baja California
+2024,6,Mujer,1475,Baja California
+2024,7,Hombre,1859,Baja California
+2024,7,Mujer,1098,Baja California
+2024,8,Hombre,1686,Baja California
+2024,8,Mujer,1126,Baja California
+2024,9,Hombre,1272,Baja California
+2024,9,Mujer,769,Baja California
+2024,10,Hombre,621,Baja California
+2024,10,Mujer,288,Baja California
+2024,11,Hombre,157,Baja California
+2024,11,Mujer,125,Baja California
+2024,12,Hombre,177,Baja California
+2024,12,Mujer,188,Baja California
+2024,1,Hombre,147,Baja California Sur
+2024,1,Mujer,24,Baja California Sur
+2024,2,Hombre,82,Baja California Sur
+2024,2,Mujer,14,Baja California Sur
+2024,3,Hombre,10,Baja California Sur
+2024,3,Mujer,0,Baja California Sur
+2024,4,Hombre,1,Baja California Sur
+2024,4,Mujer,0,Baja California Sur
+2024,5,Hombre,84,Baja California Sur
+2024,5,Mujer,18,Baja California Sur
+2024,6,Hombre,85,Baja California Sur
+2024,6,Mujer,18,Baja California Sur
+2024,7,Hombre,77,Baja California Sur
+2024,7,Mujer,9,Baja California Sur
+2024,8,Hombre,26,Baja California Sur
+2024,8,Mujer,3,Baja California Sur
+2024,9,Hombre,18,Baja California Sur
+2024,9,Mujer,4,Baja California Sur
+2024,10,Hombre,24,Baja California Sur
+2024,10,Mujer,3,Baja California Sur
+2024,11,Hombre,7,Baja California Sur
+2024,11,Mujer,0,Baja California Sur
+2024,12,Hombre,29,Baja California Sur
+2024,12,Mujer,6,Baja California Sur
+2024,1,Hombre,189,Campeche
+2024,1,Mujer,112,Campeche
+2024,2,Hombre,277,Campeche
+2024,2,Mujer,110,Campeche
+2024,3,Hombre,446,Campeche
+2024,3,Mujer,200,Campeche
+2024,4,Hombre,456,Campeche
+2024,4,Mujer,219,Campeche
+2024,5,Hombre,372,Campeche
+2024,5,Mujer,166,Campeche
+2024,6,Hombre,158,Campeche
+2024,6,Mujer,91,Campeche
+2024,7,Hombre,103,Campeche
+2024,7,Mujer,44,Campeche
+2024,8,Hombre,130,Campeche
+2024,8,Mujer,35,Campeche
+2024,9,Hombre,97,Campeche
+2024,9,Mujer,44,Campeche
+2024,10,Hombre,79,Campeche
+2024,10,Mujer,43,Campeche
+2024,11,Hombre,170,Campeche
+2024,11,Mujer,101,Campeche
+2024,12,Hombre,134,Campeche
+2024,12,Mujer,69,Campeche
+2024,1,Hombre,15302,Chiapas
+2024,1,Mujer,10973,Chiapas
+2024,2,Hombre,23709,Chiapas
+2024,2,Mujer,15109,Chiapas
+2024,3,Hombre,23122,Chiapas
+2024,3,Mujer,16247,Chiapas
+2024,4,Hombre,28865,Chiapas
+2024,4,Mujer,11911,Chiapas
+2024,5,Hombre,28516,Chiapas
+2024,5,Mujer,17522,Chiapas
+2024,6,Hombre,30349,Chiapas
+2024,6,Mujer,18872,Chiapas
+2024,7,Hombre,27579,Chiapas
+2024,7,Mujer,17069,Chiapas
+2024,8,Hombre,18650,Chiapas
+2024,8,Mujer,12092,Chiapas
+2024,9,Hombre,14299,Chiapas
+2024,9,Mujer,8773,Chiapas
+2024,10,Hombre,15795,Chiapas
+2024,10,Mujer,9889,Chiapas
+2024,11,Hombre,12330,Chiapas
+2024,11,Mujer,8192,Chiapas
+2024,12,Hombre,10245,Chiapas
+2024,12,Mujer,6738,Chiapas
+2024,1,Hombre,231,Chihuahua
+2024,1,Mujer,112,Chihuahua
+2024,2,Hombre,911,Chihuahua
+2024,2,Mujer,656,Chihuahua
+2024,3,Hombre,219,Chihuahua
+2024,3,Mujer,155,Chihuahua
+2024,4,Hombre,633,Chihuahua
+2024,4,Mujer,203,Chihuahua
+2024,5,Hombre,1313,Chihuahua
+2024,5,Mujer,477,Chihuahua
+2024,6,Hombre,126,Chihuahua
+2024,6,Mujer,124,Chihuahua
+2024,7,Hombre,11,Chihuahua
+2024,7,Mujer,9,Chihuahua
+2024,8,Hombre,37,Chihuahua
+2024,8,Mujer,21,Chihuahua
+2024,9,Hombre,97,Chihuahua
+2024,9,Mujer,37,Chihuahua
+2024,10,Hombre,113,Chihuahua
+2024,10,Mujer,18,Chihuahua
+2024,11,Hombre,60,Chihuahua
+2024,11,Mujer,65,Chihuahua
+2024,12,Hombre,37,Chihuahua
+2024,12,Mujer,15,Chihuahua
+2024,1,Hombre,572,Ciudad de México
+2024,1,Mujer,268,Ciudad de México
+2024,2,Hombre,702,Ciudad de México
+2024,2,Mujer,295,Ciudad de México
+2024,3,Hombre,595,Ciudad de México
+2024,3,Mujer,243,Ciudad de México
+2024,4,Hombre,549,Ciudad de México
+2024,4,Mujer,308,Ciudad de México
+2024,5,Hombre,470,Ciudad de México
+2024,5,Mujer,246,Ciudad de México
+2024,6,Hombre,563,Ciudad de México
+2024,6,Mujer,204,Ciudad de México
+2024,7,Hombre,660,Ciudad de México
+2024,7,Mujer,185,Ciudad de México
+2024,8,Hombre,698,Ciudad de México
+2024,8,Mujer,155,Ciudad de México
+2024,9,Hombre,890,Ciudad de México
+2024,9,Mujer,303,Ciudad de México
+2024,10,Hombre,881,Ciudad de México
+2024,10,Mujer,288,Ciudad de México
+2024,11,Hombre,2049,Ciudad de México
+2024,11,Mujer,572,Ciudad de México
+2024,12,Hombre,670,Ciudad de México
+2024,12,Mujer,263,Ciudad de México
+2024,1,Hombre,2362,Coahuila
+2024,1,Mujer,1441,Coahuila
+2024,2,Hombre,1439,Coahuila
+2024,2,Mujer,888,Coahuila
+2024,3,Hombre,1071,Coahuila
+2024,3,Mujer,648,Coahuila
+2024,4,Hombre,867,Coahuila
+2024,4,Mujer,568,Coahuila
+2024,5,Hombre,557,Coahuila
+2024,5,Mujer,326,Coahuila
+2024,6,Hombre,508,Coahuila
+2024,6,Mujer,331,Coahuila
+2024,7,Hombre,544,Coahuila
+2024,7,Mujer,286,Coahuila
+2024,8,Hombre,633,Coahuila
+2024,8,Mujer,344,Coahuila
+2024,9,Hombre,568,Coahuila
+2024,9,Mujer,329,Coahuila
+2024,10,Hombre,543,Coahuila
+2024,10,Mujer,373,Coahuila
+2024,11,Hombre,665,Coahuila
+2024,11,Mujer,409,Coahuila
+2024,12,Hombre,1058,Coahuila
+2024,12,Mujer,847,Coahuila
+2024,1,Hombre,0,Colima
+2024,1,Mujer,0,Colima
+2024,2,Hombre,0,Colima
+2024,2,Mujer,0,Colima
+2024,3,Hombre,0,Colima
+2024,3,Mujer,0,Colima
+2024,4,Hombre,1,Colima
+2024,4,Mujer,0,Colima
+2024,5,Hombre,2,Colima
+2024,5,Mujer,0,Colima
+2024,6,Hombre,0,Colima
+2024,6,Mujer,0,Colima
+2024,7,Hombre,2,Colima
+2024,7,Mujer,0,Colima
+2024,8,Hombre,1,Colima
+2024,8,Mujer,0,Colima
+2024,9,Hombre,0,Colima
+2024,9,Mujer,0,Colima
+2024,10,Hombre,3,Colima
+2024,10,Mujer,0,Colima
+2024,11,Hombre,0,Colima
+2024,11,Mujer,0,Colima
+2024,12,Hombre,13,Colima
+2024,12,Mujer,1,Colima
+2024,1,Hombre,124,Durango
+2024,1,Mujer,42,Durango
+2024,2,Hombre,82,Durango
+2024,2,Mujer,62,Durango
+2024,3,Hombre,59,Durango
+2024,3,Mujer,39,Durango
+2024,4,Hombre,208,Durango
+2024,4,Mujer,147,Durango
+2024,5,Hombre,98,Durango
+2024,5,Mujer,60,Durango
+2024,6,Hombre,32,Durango
+2024,6,Mujer,10,Durango
+2024,7,Hombre,70,Durango
+2024,7,Mujer,11,Durango
+2024,8,Hombre,30,Durango
+2024,8,Mujer,4,Durango
+2024,9,Hombre,31,Durango
+2024,9,Mujer,4,Durango
+2024,10,Hombre,28,Durango
+2024,10,Mujer,17,Durango
+2024,11,Hombre,25,Durango
+2024,11,Mujer,30,Durango
+2024,12,Hombre,70,Durango
+2024,12,Mujer,28,Durango
+2024,1,Hombre,1248,México
+2024,1,Mujer,740,México
+2024,2,Hombre,311,México
+2024,2,Mujer,253,México
+2024,3,Hombre,601,México
+2024,3,Mujer,470,México
+2024,4,Hombre,648,México
+2024,4,Mujer,430,México
+2024,5,Hombre,577,México
+2024,5,Mujer,312,México
+2024,6,Hombre,540,México
+2024,6,Mujer,205,México
+2024,7,Hombre,550,México
+2024,7,Mujer,239,México
+2024,8,Hombre,329,México
+2024,8,Mujer,99,México
+2024,9,Hombre,270,México
+2024,9,Mujer,115,México
+2024,10,Hombre,112,México
+2024,10,Mujer,56,México
+2024,11,Hombre,170,México
+2024,11,Mujer,99,México
+2024,12,Hombre,211,México
+2024,12,Mujer,99,México
+2024,1,Hombre,2,Guanajuato
+2024,1,Mujer,1,Guanajuato
+2024,2,Hombre,0,Guanajuato
+2024,2,Mujer,0,Guanajuato
+2024,3,Hombre,0,Guanajuato
+2024,3,Mujer,0,Guanajuato
+2024,4,Hombre,0,Guanajuato
+2024,4,Mujer,0,Guanajuato
+2024,5,Hombre,7,Guanajuato
+2024,5,Mujer,10,Guanajuato
+2024,6,Hombre,0,Guanajuato
+2024,6,Mujer,0,Guanajuato
+2024,7,Hombre,0,Guanajuato
+2024,7,Mujer,0,Guanajuato
+2024,8,Hombre,18,Guanajuato
+2024,8,Mujer,1,Guanajuato
+2024,9,Hombre,128,Guanajuato
+2024,9,Mujer,81,Guanajuato
+2024,10,Hombre,0,Guanajuato
+2024,10,Mujer,0,Guanajuato
+2024,11,Hombre,0,Guanajuato
+2024,11,Mujer,0,Guanajuato
+2024,12,Hombre,0,Guanajuato
+2024,12,Mujer,0,Guanajuato
+2024,1,Hombre,8,Guerrero
+2024,1,Mujer,7,Guerrero
+2024,2,Hombre,189,Guerrero
+2024,2,Mujer,137,Guerrero
+2024,3,Hombre,159,Guerrero
+2024,3,Mujer,77,Guerrero
+2024,4,Hombre,169,Guerrero
+2024,4,Mujer,89,Guerrero
+2024,5,Hombre,181,Guerrero
+2024,5,Mujer,82,Guerrero
+2024,6,Hombre,210,Guerrero
+2024,6,Mujer,68,Guerrero
+2024,7,Hombre,145,Guerrero
+2024,7,Mujer,57,Guerrero
+2024,8,Hombre,67,Guerrero
+2024,8,Mujer,51,Guerrero
+2024,9,Hombre,25,Guerrero
+2024,9,Mujer,15,Guerrero
+2024,10,Hombre,5,Guerrero
+2024,10,Mujer,2,Guerrero
+2024,11,Hombre,68,Guerrero
+2024,11,Mujer,24,Guerrero
+2024,12,Hombre,15,Guerrero
+2024,12,Mujer,9,Guerrero
+2024,1,Hombre,41,Hidalgo
+2024,1,Mujer,1,Hidalgo
+2024,2,Hombre,163,Hidalgo
+2024,2,Mujer,62,Hidalgo
+2024,3,Hombre,89,Hidalgo
+2024,3,Mujer,31,Hidalgo
+2024,4,Hombre,82,Hidalgo
+2024,4,Mujer,56,Hidalgo
+2024,5,Hombre,313,Hidalgo
+2024,5,Mujer,195,Hidalgo
+2024,6,Hombre,239,Hidalgo
+2024,6,Mujer,105,Hidalgo
+2024,7,Hombre,226,Hidalgo
+2024,7,Mujer,104,Hidalgo
+2024,8,Hombre,125,Hidalgo
+2024,8,Mujer,36,Hidalgo
+2024,9,Hombre,132,Hidalgo
+2024,9,Mujer,20,Hidalgo
+2024,10,Hombre,62,Hidalgo
+2024,10,Mujer,32,Hidalgo
+2024,11,Hombre,98,Hidalgo
+2024,11,Mujer,26,Hidalgo
+2024,12,Hombre,149,Hidalgo
+2024,12,Mujer,92,Hidalgo
+2024,1,Hombre,1,Jalisco
+2024,1,Mujer,0,Jalisco
+2024,2,Hombre,0,Jalisco
+2024,2,Mujer,0,Jalisco
+2024,3,Hombre,1,Jalisco
+2024,3,Mujer,0,Jalisco
+2024,4,Hombre,0,Jalisco
+2024,4,Mujer,1,Jalisco
+2024,5,Hombre,0,Jalisco
+2024,5,Mujer,0,Jalisco
+2024,6,Hombre,14,Jalisco
+2024,6,Mujer,8,Jalisco
+2024,7,Hombre,5,Jalisco
+2024,7,Mujer,3,Jalisco
+2024,8,Hombre,1,Jalisco
+2024,8,Mujer,0,Jalisco
+2024,9,Hombre,4,Jalisco
+2024,9,Mujer,4,Jalisco
+2024,10,Hombre,0,Jalisco
+2024,10,Mujer,0,Jalisco
+2024,11,Hombre,3,Jalisco
+2024,11,Mujer,0,Jalisco
+2024,12,Hombre,1,Jalisco
+2024,12,Mujer,4,Jalisco
+2024,1,Hombre,8,Michoacán
+2024,1,Mujer,0,Michoacán
+2024,2,Hombre,10,Michoacán
+2024,2,Mujer,6,Michoacán
+2024,3,Hombre,14,Michoacán
+2024,3,Mujer,6,Michoacán
+2024,4,Hombre,0,Michoacán
+2024,4,Mujer,0,Michoacán
+2024,5,Hombre,0,Michoacán
+2024,5,Mujer,0,Michoacán
+2024,6,Hombre,4,Michoacán
+2024,6,Mujer,4,Michoacán
+2024,7,Hombre,5,Michoacán
+2024,7,Mujer,2,Michoacán
+2024,8,Hombre,13,Michoacán
+2024,8,Mujer,4,Michoacán
+2024,9,Hombre,1,Michoacán
+2024,9,Mujer,0,Michoacán
+2024,10,Hombre,6,Michoacán
+2024,10,Mujer,0,Michoacán
+2024,11,Hombre,396,Michoacán
+2024,11,Mujer,194,Michoacán
+2024,12,Hombre,7,Michoacán
+2024,12,Mujer,3,Michoacán
+2024,1,Hombre,1,Morelos
+2024,1,Mujer,0,Morelos
+2024,2,Hombre,2,Morelos
+2024,2,Mujer,3,Morelos
+2024,3,Hombre,3,Morelos
+2024,3,Mujer,0,Morelos
+2024,4,Hombre,129,Morelos
+2024,4,Mujer,46,Morelos
+2024,5,Hombre,201,Morelos
+2024,5,Mujer,68,Morelos
+2024,6,Hombre,68,Morelos
+2024,6,Mujer,15,Morelos
+2024,7,Hombre,120,Morelos
+2024,7,Mujer,34,Morelos
+2024,8,Hombre,86,Morelos
+2024,8,Mujer,25,Morelos
+2024,9,Hombre,26,Morelos
+2024,9,Mujer,8,Morelos
+2024,10,Hombre,17,Morelos
+2024,10,Mujer,9,Morelos
+2024,11,Hombre,4,Morelos
+2024,11,Mujer,0,Morelos
+2024,12,Hombre,5,Morelos
+2024,12,Mujer,1,Morelos
+2024,1,Hombre,24,Nayarit
+2024,1,Mujer,2,Nayarit
+2024,2,Hombre,20,Nayarit
+2024,2,Mujer,7,Nayarit
+2024,3,Hombre,20,Nayarit
+2024,3,Mujer,20,Nayarit
+2024,4,Hombre,17,Nayarit
+2024,4,Mujer,27,Nayarit
+2024,5,Hombre,5,Nayarit
+2024,5,Mujer,6,Nayarit
+2024,6,Hombre,4,Nayarit
+2024,6,Mujer,2,Nayarit
+2024,7,Hombre,2,Nayarit
+2024,7,Mujer,0,Nayarit
+2024,8,Hombre,5,Nayarit
+2024,8,Mujer,0,Nayarit
+2024,9,Hombre,0,Nayarit
+2024,9,Mujer,0,Nayarit
+2024,10,Hombre,1,Nayarit
+2024,10,Mujer,1,Nayarit
+2024,11,Hombre,10,Nayarit
+2024,11,Mujer,9,Nayarit
+2024,12,Hombre,2,Nayarit
+2024,12,Mujer,0,Nayarit
+2024,1,Hombre,1722,Nuevo León
+2024,1,Mujer,1261,Nuevo León
+2024,2,Hombre,1331,Nuevo León
+2024,2,Mujer,835,Nuevo León
+2024,3,Hombre,1026,Nuevo León
+2024,3,Mujer,594,Nuevo León
+2024,4,Hombre,560,Nuevo León
+2024,4,Mujer,371,Nuevo León
+2024,5,Hombre,708,Nuevo León
+2024,5,Mujer,567,Nuevo León
+2024,6,Hombre,461,Nuevo León
+2024,6,Mujer,295,Nuevo León
+2024,7,Hombre,483,Nuevo León
+2024,7,Mujer,267,Nuevo León
+2024,8,Hombre,394,Nuevo León
+2024,8,Mujer,196,Nuevo León
+2024,9,Hombre,272,Nuevo León
+2024,9,Mujer,175,Nuevo León
+2024,10,Hombre,419,Nuevo León
+2024,10,Mujer,308,Nuevo León
+2024,11,Hombre,520,Nuevo León
+2024,11,Mujer,225,Nuevo León
+2024,12,Hombre,475,Nuevo León
+2024,12,Mujer,403,Nuevo León
+2024,1,Hombre,328,Oaxaca
+2024,1,Mujer,173,Oaxaca
+2024,2,Hombre,679,Oaxaca
+2024,2,Mujer,352,Oaxaca
+2024,3,Hombre,282,Oaxaca
+2024,3,Mujer,183,Oaxaca
+2024,4,Hombre,1119,Oaxaca
+2024,4,Mujer,434,Oaxaca
+2024,5,Hombre,905,Oaxaca
+2024,5,Mujer,461,Oaxaca
+2024,6,Hombre,828,Oaxaca
+2024,6,Mujer,388,Oaxaca
+2024,7,Hombre,583,Oaxaca
+2024,7,Mujer,245,Oaxaca
+2024,8,Hombre,719,Oaxaca
+2024,8,Mujer,361,Oaxaca
+2024,9,Hombre,266,Oaxaca
+2024,9,Mujer,120,Oaxaca
+2024,10,Hombre,195,Oaxaca
+2024,10,Mujer,119,Oaxaca
+2024,11,Hombre,320,Oaxaca
+2024,11,Mujer,148,Oaxaca
+2024,12,Hombre,173,Oaxaca
+2024,12,Mujer,111,Oaxaca
+2024,1,Hombre,1623,Puebla
+2024,1,Mujer,842,Puebla
+2024,2,Hombre,103,Puebla
+2024,2,Mujer,27,Puebla
+2024,3,Hombre,73,Puebla
+2024,3,Mujer,41,Puebla
+2024,4,Hombre,379,Puebla
+2024,4,Mujer,193,Puebla
+2024,5,Hombre,622,Puebla
+2024,5,Mujer,374,Puebla
+2024,6,Hombre,45,Puebla
+2024,6,Mujer,32,Puebla
+2024,7,Hombre,856,Puebla
+2024,7,Mujer,531,Puebla
+2024,8,Hombre,782,Puebla
+2024,8,Mujer,553,Puebla
+2024,9,Hombre,207,Puebla
+2024,9,Mujer,118,Puebla
+2024,10,Hombre,367,Puebla
+2024,10,Mujer,174,Puebla
+2024,11,Hombre,558,Puebla
+2024,11,Mujer,296,Puebla
+2024,12,Hombre,257,Puebla
+2024,12,Mujer,162,Puebla
+2024,1,Hombre,251,Querétaro
+2024,1,Mujer,102,Querétaro
+2024,2,Hombre,255,Querétaro
+2024,2,Mujer,103,Querétaro
+2024,3,Hombre,343,Querétaro
+2024,3,Mujer,159,Querétaro
+2024,4,Hombre,247,Querétaro
+2024,4,Mujer,162,Querétaro
+2024,5,Hombre,340,Querétaro
+2024,5,Mujer,105,Querétaro
+2024,6,Hombre,194,Querétaro
+2024,6,Mujer,54,Querétaro
+2024,7,Hombre,144,Querétaro
+2024,7,Mujer,28,Querétaro
+2024,8,Hombre,65,Querétaro
+2024,8,Mujer,11,Querétaro
+2024,9,Hombre,15,Querétaro
+2024,9,Mujer,0,Querétaro
+2024,10,Hombre,0,Querétaro
+2024,10,Mujer,0,Querétaro
+2024,11,Hombre,4,Querétaro
+2024,11,Mujer,4,Querétaro
+2024,12,Hombre,0,Querétaro
+2024,12,Mujer,0,Querétaro
+2024,1,Hombre,214,Quintana Roo
+2024,1,Mujer,72,Quintana Roo
+2024,2,Hombre,228,Quintana Roo
+2024,2,Mujer,79,Quintana Roo
+2024,3,Hombre,312,Quintana Roo
+2024,3,Mujer,115,Quintana Roo
+2024,4,Hombre,538,Quintana Roo
+2024,4,Mujer,188,Quintana Roo
+2024,5,Hombre,445,Quintana Roo
+2024,5,Mujer,139,Quintana Roo
+2024,6,Hombre,459,Quintana Roo
+2024,6,Mujer,156,Quintana Roo
+2024,7,Hombre,366,Quintana Roo
+2024,7,Mujer,100,Quintana Roo
+2024,8,Hombre,395,Quintana Roo
+2024,8,Mujer,87,Quintana Roo
+2024,9,Hombre,189,Quintana Roo
+2024,9,Mujer,56,Quintana Roo
+2024,10,Hombre,217,Quintana Roo
+2024,10,Mujer,58,Quintana Roo
+2024,11,Hombre,136,Quintana Roo
+2024,11,Mujer,49,Quintana Roo
+2024,12,Hombre,133,Quintana Roo
+2024,12,Mujer,44,Quintana Roo
+2024,1,Hombre,701,San Luis Potosí
+2024,1,Mujer,194,San Luis Potosí
+2024,2,Hombre,278,San Luis Potosí
+2024,2,Mujer,122,San Luis Potosí
+2024,3,Hombre,159,San Luis Potosí
+2024,3,Mujer,65,San Luis Potosí
+2024,4,Hombre,72,San Luis Potosí
+2024,4,Mujer,27,San Luis Potosí
+2024,5,Hombre,385,San Luis Potosí
+2024,5,Mujer,114,San Luis Potosí
+2024,6,Hombre,0,San Luis Potosí
+2024,6,Mujer,0,San Luis Potosí
+2024,7,Hombre,91,San Luis Potosí
+2024,7,Mujer,21,San Luis Potosí
+2024,8,Hombre,124,San Luis Potosí
+2024,8,Mujer,13,San Luis Potosí
+2024,9,Hombre,18,San Luis Potosí
+2024,9,Mujer,7,San Luis Potosí
+2024,10,Hombre,88,San Luis Potosí
+2024,10,Mujer,27,San Luis Potosí
+2024,11,Hombre,81,San Luis Potosí
+2024,11,Mujer,24,San Luis Potosí
+2024,12,Hombre,34,San Luis Potosí
+2024,12,Mujer,6,San Luis Potosí
+2024,1,Hombre,1,Sinaloa
+2024,1,Mujer,0,Sinaloa
+2024,2,Hombre,330,Sinaloa
+2024,2,Mujer,134,Sinaloa
+2024,3,Hombre,123,Sinaloa
+2024,3,Mujer,70,Sinaloa
+2024,4,Hombre,21,Sinaloa
+2024,4,Mujer,14,Sinaloa
+2024,5,Hombre,82,Sinaloa
+2024,5,Mujer,31,Sinaloa
+2024,6,Hombre,54,Sinaloa
+2024,6,Mujer,17,Sinaloa
+2024,7,Hombre,287,Sinaloa
+2024,7,Mujer,67,Sinaloa
+2024,8,Hombre,78,Sinaloa
+2024,8,Mujer,22,Sinaloa
+2024,9,Hombre,61,Sinaloa
+2024,9,Mujer,6,Sinaloa
+2024,10,Hombre,53,Sinaloa
+2024,10,Mujer,13,Sinaloa
+2024,11,Hombre,23,Sinaloa
+2024,11,Mujer,8,Sinaloa
+2024,12,Hombre,2,Sinaloa
+2024,12,Mujer,3,Sinaloa
+2024,1,Hombre,4174,Sonora
+2024,1,Mujer,1443,Sonora
+2024,2,Hombre,2881,Sonora
+2024,2,Mujer,1305,Sonora
+2024,3,Hombre,1251,Sonora
+2024,3,Mujer,722,Sonora
+2024,4,Hombre,582,Sonora
+2024,4,Mujer,330,Sonora
+2024,5,Hombre,731,Sonora
+2024,5,Mujer,319,Sonora
+2024,6,Hombre,399,Sonora
+2024,6,Mujer,185,Sonora
+2024,7,Hombre,674,Sonora
+2024,7,Mujer,217,Sonora
+2024,8,Hombre,347,Sonora
+2024,8,Mujer,123,Sonora
+2024,9,Hombre,540,Sonora
+2024,9,Mujer,148,Sonora
+2024,10,Hombre,589,Sonora
+2024,10,Mujer,253,Sonora
+2024,11,Hombre,371,Sonora
+2024,11,Mujer,162,Sonora
+2024,12,Hombre,416,Sonora
+2024,12,Mujer,222,Sonora
+2024,1,Hombre,42066,Tabasco
+2024,1,Mujer,13544,Tabasco
+2024,2,Hombre,40755,Tabasco
+2024,2,Mujer,12992,Tabasco
+2024,3,Hombre,39154,Tabasco
+2024,3,Mujer,18072,Tabasco
+2024,4,Hombre,40137,Tabasco
+2024,4,Mujer,13154,Tabasco
+2024,5,Hombre,43037,Tabasco
+2024,5,Mujer,13811,Tabasco
+2024,6,Hombre,42549,Tabasco
+2024,6,Mujer,14553,Tabasco
+2024,7,Hombre,42435,Tabasco
+2024,7,Mujer,14066,Tabasco
+2024,8,Hombre,38252,Tabasco
+2024,8,Mujer,13788,Tabasco
+2024,9,Hombre,35908,Tabasco
+2024,9,Mujer,11825,Tabasco
+2024,10,Hombre,37274,Tabasco
+2024,10,Mujer,11236,Tabasco
+2024,11,Hombre,35629,Tabasco
+2024,11,Mujer,12015,Tabasco
+2024,12,Hombre,31704,Tabasco
+2024,12,Mujer,10233,Tabasco
+2024,1,Hombre,1046,Tamaulipas
+2024,1,Mujer,730,Tamaulipas
+2024,2,Hombre,457,Tamaulipas
+2024,2,Mujer,491,Tamaulipas
+2024,3,Hombre,246,Tamaulipas
+2024,3,Mujer,358,Tamaulipas
+2024,4,Hombre,148,Tamaulipas
+2024,4,Mujer,128,Tamaulipas
+2024,5,Hombre,173,Tamaulipas
+2024,5,Mujer,135,Tamaulipas
+2024,6,Hombre,196,Tamaulipas
+2024,6,Mujer,148,Tamaulipas
+2024,7,Hombre,114,Tamaulipas
+2024,7,Mujer,86,Tamaulipas
+2024,8,Hombre,51,Tamaulipas
+2024,8,Mujer,35,Tamaulipas
+2024,9,Hombre,112,Tamaulipas
+2024,9,Mujer,77,Tamaulipas
+2024,10,Hombre,64,Tamaulipas
+2024,10,Mujer,35,Tamaulipas
+2024,11,Hombre,52,Tamaulipas
+2024,11,Mujer,64,Tamaulipas
+2024,12,Hombre,213,Tamaulipas
+2024,12,Mujer,178,Tamaulipas
+2024,1,Hombre,949,Tlaxcala
+2024,1,Mujer,328,Tlaxcala
+2024,2,Hombre,248,Tlaxcala
+2024,2,Mujer,52,Tlaxcala
+2024,3,Hombre,195,Tlaxcala
+2024,3,Mujer,24,Tlaxcala
+2024,4,Hombre,295,Tlaxcala
+2024,4,Mujer,78,Tlaxcala
+2024,5,Hombre,268,Tlaxcala
+2024,5,Mujer,61,Tlaxcala
+2024,6,Hombre,119,Tlaxcala
+2024,6,Mujer,60,Tlaxcala
+2024,7,Hombre,35,Tlaxcala
+2024,7,Mujer,29,Tlaxcala
+2024,8,Hombre,220,Tlaxcala
+2024,8,Mujer,44,Tlaxcala
+2024,9,Hombre,211,Tlaxcala
+2024,9,Mujer,53,Tlaxcala
+2024,10,Hombre,117,Tlaxcala
+2024,10,Mujer,17,Tlaxcala
+2024,11,Hombre,106,Tlaxcala
+2024,11,Mujer,22,Tlaxcala
+2024,12,Hombre,8,Tlaxcala
+2024,12,Mujer,7,Tlaxcala
+2024,1,Hombre,2315,Veracruz
+2024,1,Mujer,1286,Veracruz
+2024,2,Hombre,2424,Veracruz
+2024,2,Mujer,1325,Veracruz
+2024,3,Hombre,2166,Veracruz
+2024,3,Mujer,1282,Veracruz
+2024,4,Hombre,1976,Veracruz
+2024,4,Mujer,1127,Veracruz
+2024,5,Hombre,1935,Veracruz
+2024,5,Mujer,1242,Veracruz
+2024,6,Hombre,1642,Veracruz
+2024,6,Mujer,1071,Veracruz
+2024,7,Hombre,1876,Veracruz
+2024,7,Mujer,1065,Veracruz
+2024,8,Hombre,1809,Veracruz
+2024,8,Mujer,1033,Veracruz
+2024,9,Hombre,895,Veracruz
+2024,9,Mujer,438,Veracruz
+2024,10,Hombre,841,Veracruz
+2024,10,Mujer,408,Veracruz
+2024,11,Hombre,350,Veracruz
+2024,11,Mujer,454,Veracruz
+2024,12,Hombre,1698,Veracruz
+2024,12,Mujer,1184,Veracruz
+2024,1,Hombre,27,Yucatán
+2024,1,Mujer,18,Yucatán
+2024,2,Hombre,81,Yucatán
+2024,2,Mujer,31,Yucatán
+2024,3,Hombre,60,Yucatán
+2024,3,Mujer,28,Yucatán
+2024,4,Hombre,90,Yucatán
+2024,4,Mujer,32,Yucatán
+2024,5,Hombre,184,Yucatán
+2024,5,Mujer,69,Yucatán
+2024,6,Hombre,113,Yucatán
+2024,6,Mujer,43,Yucatán
+2024,7,Hombre,199,Yucatán
+2024,7,Mujer,60,Yucatán
+2024,8,Hombre,252,Yucatán
+2024,8,Mujer,63,Yucatán
+2024,9,Hombre,78,Yucatán
+2024,9,Mujer,29,Yucatán
+2024,10,Hombre,167,Yucatán
+2024,10,Mujer,63,Yucatán
+2024,11,Hombre,139,Yucatán
+2024,11,Mujer,90,Yucatán
+2024,12,Hombre,28,Yucatán
+2024,12,Mujer,16,Yucatán
+2024,1,Hombre,142,Zacatecas
+2024,1,Mujer,88,Zacatecas
+2024,2,Hombre,70,Zacatecas
+2024,2,Mujer,38,Zacatecas
+2024,3,Hombre,0,Zacatecas
+2024,3,Mujer,1,Zacatecas
+2024,4,Hombre,108,Zacatecas
+2024,4,Mujer,50,Zacatecas
+2024,5,Hombre,25,Zacatecas
+2024,5,Mujer,9,Zacatecas
+2024,6,Hombre,31,Zacatecas
+2024,6,Mujer,24,Zacatecas
+2024,7,Hombre,86,Zacatecas
+2024,7,Mujer,34,Zacatecas
+2024,8,Hombre,157,Zacatecas
+2024,8,Mujer,51,Zacatecas
+2024,9,Hombre,28,Zacatecas
+2024,9,Mujer,16,Zacatecas
+2024,10,Hombre,31,Zacatecas
+2024,10,Mujer,38,Zacatecas
+2024,11,Hombre,43,Zacatecas
+2024,11,Mujer,16,Zacatecas
+2024,12,Hombre,2,Zacatecas
+2024,12,Mujer,0,Zacatecas
+2026,1,Hombre,0,Aguascalientes
+2026,1,Mujer,0,Aguascalientes
+2026,2,Hombre,0,Aguascalientes
+2026,2,Mujer,0,Aguascalientes
+2026,3,Hombre,5,Aguascalientes
+2026,3,Mujer,1,Aguascalientes
+2026,4,Hombre,0,Aguascalientes
+2026,4,Mujer,1,Aguascalientes
+2026,5,Hombre,1,Aguascalientes
+2026,5,Mujer,1,Aguascalientes
+2026,6,Hombre,1,Aguascalientes
+2026,6,Mujer,0,Aguascalientes
+2026,7,Hombre,0,Aguascalientes
+2026,7,Mujer,0,Aguascalientes
+2026,8,Hombre,0,Aguascalientes
+2026,8,Mujer,0,Aguascalientes
+2026,9,Hombre,3,Aguascalientes
+2026,9,Mujer,0,Aguascalientes
+2026,1,Hombre,65,Baja California
+2026,1,Mujer,22,Baja California
+2026,2,Hombre,55,Baja California
+2026,2,Mujer,16,Baja California
+2026,3,Hombre,55,Baja California
+2026,3,Mujer,39,Baja California
+2026,4,Hombre,47,Baja California
+2026,4,Mujer,33,Baja California
+2026,5,Hombre,81,Baja California
+2026,5,Mujer,37,Baja California
+2026,6,Hombre,73,Baja California
+2026,6,Mujer,33,Baja California
+2026,7,Hombre,81,Baja California
+2026,7,Mujer,28,Baja California
+2026,8,Hombre,60,Baja California
+2026,8,Mujer,37,Baja California
+2026,9,Hombre,100,Baja California
+2026,9,Mujer,21,Baja California
+2026,1,Hombre,4,Baja California Sur
+2026,1,Mujer,2,Baja California Sur
+2026,2,Hombre,4,Baja California Sur
+2026,2,Mujer,1,Baja California Sur
+2026,3,Hombre,5,Baja California Sur
+2026,3,Mujer,1,Baja California Sur
+2026,4,Hombre,4,Baja California Sur
+2026,4,Mujer,1,Baja California Sur
+2026,5,Hombre,4,Baja California Sur
+2026,5,Mujer,3,Baja California Sur
+2026,6,Hombre,7,Baja California Sur
+2026,6,Mujer,2,Baja California Sur
+2026,7,Hombre,4,Baja California Sur
+2026,7,Mujer,1,Baja California Sur
+2026,8,Hombre,7,Baja California Sur
+2026,8,Mujer,1,Baja California Sur
+2026,9,Hombre,32,Baja California Sur
+2026,9,Mujer,16,Baja California Sur
+2026,1,Hombre,16,Campeche
+2026,1,Mujer,4,Campeche
+2026,2,Hombre,10,Campeche
+2026,2,Mujer,4,Campeche
+2026,3,Hombre,9,Campeche
+2026,3,Mujer,6,Campeche
+2026,4,Hombre,14,Campeche
+2026,4,Mujer,7,Campeche
+2026,5,Hombre,6,Campeche
+2026,5,Mujer,3,Campeche
+2026,6,Hombre,4,Campeche
+2026,6,Mujer,3,Campeche
+2026,7,Hombre,4,Campeche
+2026,7,Mujer,1,Campeche
+2026,8,Hombre,6,Campeche
+2026,8,Mujer,6,Campeche
+2026,9,Hombre,13,Campeche
+2026,9,Mujer,7,Campeche
+2026,1,Hombre,722,Chiapas
+2026,1,Mujer,412,Chiapas
+2026,2,Hombre,876,Chiapas
+2026,2,Mujer,472,Chiapas
+2026,3,Hombre,864,Chiapas
+2026,3,Mujer,384,Chiapas
+2026,4,Hombre,1109,Chiapas
+2026,4,Mujer,438,Chiapas
+2026,5,Hombre,1346,Chiapas
+2026,5,Mujer,483,Chiapas
+2026,6,Hombre,892,Chiapas
+2026,6,Mujer,467,Chiapas
+2026,7,Hombre,788,Chiapas
+2026,7,Mujer,311,Chiapas
+2026,8,Hombre,739,Chiapas
+2026,8,Mujer,367,Chiapas
+2026,9,Hombre,1162,Chiapas
+2026,9,Mujer,551,Chiapas
+2026,1,Hombre,525,Chihuahua
+2026,1,Mujer,95,Chihuahua
+2026,2,Hombre,248,Chihuahua
+2026,2,Mujer,36,Chihuahua
+2026,3,Hombre,215,Chihuahua
+2026,3,Mujer,78,Chihuahua
+2026,4,Hombre,156,Chihuahua
+2026,4,Mujer,60,Chihuahua
+2026,5,Hombre,208,Chihuahua
+2026,5,Mujer,65,Chihuahua
+2026,6,Hombre,149,Chihuahua
+2026,6,Mujer,35,Chihuahua
+2026,7,Hombre,508,Chihuahua
+2026,7,Mujer,124,Chihuahua
+2026,8,Hombre,200,Chihuahua
+2026,8,Mujer,67,Chihuahua
+2026,9,Hombre,174,Chihuahua
+2026,9,Mujer,17,Chihuahua
+2026,1,Hombre,122,Ciudad de México
+2026,1,Mujer,36,Ciudad de México
+2026,2,Hombre,72,Ciudad de México
+2026,2,Mujer,34,Ciudad de México
+2026,3,Hombre,113,Ciudad de México
+2026,3,Mujer,48,Ciudad de México
+2026,4,Hombre,95,Ciudad de México
+2026,4,Mujer,35,Ciudad de México
+2026,5,Hombre,55,Ciudad de México
+2026,5,Mujer,29,Ciudad de México
+2026,6,Hombre,86,Ciudad de México
+2026,6,Mujer,33,Ciudad de México
+2026,7,Hombre,107,Ciudad de México
+2026,7,Mujer,26,Ciudad de México
+2026,8,Hombre,74,Ciudad de México
+2026,8,Mujer,29,Ciudad de México
+2026,9,Hombre,78,Ciudad de México
+2026,9,Mujer,21,Ciudad de México
+2026,1,Hombre,108,Coahuila
+2026,1,Mujer,48,Coahuila
+2026,2,Hombre,38,Coahuila
+2026,2,Mujer,15,Coahuila
+2026,3,Hombre,32,Coahuila
+2026,3,Mujer,8,Coahuila
+2026,4,Hombre,52,Coahuila
+2026,4,Mujer,14,Coahuila
+2026,5,Hombre,49,Coahuila
+2026,5,Mujer,16,Coahuila
+2026,6,Hombre,44,Coahuila
+2026,6,Mujer,19,Coahuila
+2026,7,Hombre,85,Coahuila
+2026,7,Mujer,15,Coahuila
+2026,8,Hombre,58,Coahuila
+2026,8,Mujer,13,Coahuila
+2026,9,Hombre,69,Coahuila
+2026,9,Mujer,20,Coahuila
+2026,1,Hombre,0,Colima
+2026,1,Mujer,1,Colima
+2026,2,Hombre,1,Colima
+2026,2,Mujer,0,Colima
+2026,3,Hombre,1,Colima
+2026,3,Mujer,0,Colima
+2026,4,Hombre,0,Colima
+2026,4,Mujer,0,Colima
+2026,5,Hombre,15,Colima
+2026,5,Mujer,0,Colima
+2026,6,Hombre,2,Colima
+2026,6,Mujer,0,Colima
+2026,7,Hombre,1,Colima
+2026,7,Mujer,0,Colima
+2026,8,Hombre,0,Colima
+2026,8,Mujer,0,Colima
+2026,9,Hombre,4,Colima
+2026,9,Mujer,0,Colima
+2026,1,Hombre,2,Durango
+2026,1,Mujer,1,Durango
+2026,2,Hombre,2,Durango
+2026,2,Mujer,0,Durango
+2026,3,Hombre,3,Durango
+2026,3,Mujer,2,Durango
+2026,4,Hombre,0,Durango
+2026,4,Mujer,0,Durango
+2026,5,Hombre,0,Durango
+2026,5,Mujer,0,Durango
+2026,6,Hombre,0,Durango
+2026,6,Mujer,0,Durango
+2026,7,Hombre,14,Durango
+2026,7,Mujer,5,Durango
+2026,8,Hombre,15,Durango
+2026,8,Mujer,2,Durango
+2026,9,Hombre,6,Durango
+2026,9,Mujer,2,Durango
+2026,1,Hombre,28,México
+2026,1,Mujer,2,México
+2026,2,Hombre,25,México
+2026,2,Mujer,5,México
+2026,3,Hombre,75,México
+2026,3,Mujer,10,México
+2026,4,Hombre,34,México
+2026,4,Mujer,8,México
+2026,5,Hombre,20,México
+2026,5,Mujer,4,México
+2026,6,Hombre,21,México
+2026,6,Mujer,3,México
+2026,7,Hombre,45,México
+2026,7,Mujer,17,México
+2026,8,Hombre,47,México
+2026,8,Mujer,12,México
+2026,9,Hombre,39,México
+2026,9,Mujer,6,México
+2026,1,Hombre,14,Guanajuato
+2026,1,Mujer,1,Guanajuato
+2026,2,Hombre,23,Guanajuato
+2026,2,Mujer,9,Guanajuato
+2026,3,Hombre,27,Guanajuato
+2026,3,Mujer,9,Guanajuato
+2026,4,Hombre,47,Guanajuato
+2026,4,Mujer,7,Guanajuato
+2026,5,Hombre,29,Guanajuato
+2026,5,Mujer,9,Guanajuato
+2026,6,Hombre,14,Guanajuato
+2026,6,Mujer,8,Guanajuato
+2026,7,Hombre,28,Guanajuato
+2026,7,Mujer,6,Guanajuato
+2026,8,Hombre,25,Guanajuato
+2026,8,Mujer,3,Guanajuato
+2026,9,Hombre,16,Guanajuato
+2026,9,Mujer,5,Guanajuato
+2026,1,Hombre,2,Guerrero
+2026,1,Mujer,0,Guerrero
+2026,2,Hombre,4,Guerrero
+2026,2,Mujer,3,Guerrero
+2026,3,Hombre,4,Guerrero
+2026,3,Mujer,0,Guerrero
+2026,4,Hombre,4,Guerrero
+2026,4,Mujer,8,Guerrero
+2026,5,Hombre,5,Guerrero
+2026,5,Mujer,2,Guerrero
+2026,6,Hombre,2,Guerrero
+2026,6,Mujer,0,Guerrero
+2026,7,Hombre,2,Guerrero
+2026,7,Mujer,1,Guerrero
+2026,8,Hombre,8,Guerrero
+2026,8,Mujer,4,Guerrero
+2026,9,Hombre,3,Guerrero
+2026,9,Mujer,0,Guerrero
+2026,1,Hombre,23,Hidalgo
+2026,1,Mujer,6,Hidalgo
+2026,2,Hombre,29,Hidalgo
+2026,2,Mujer,3,Hidalgo
+2026,3,Hombre,19,Hidalgo
+2026,3,Mujer,6,Hidalgo
+2026,4,Hombre,15,Hidalgo
+2026,4,Mujer,1,Hidalgo
+2026,5,Hombre,7,Hidalgo
+2026,5,Mujer,5,Hidalgo
+2026,6,Hombre,9,Hidalgo
+2026,6,Mujer,2,Hidalgo
+2026,7,Hombre,13,Hidalgo
+2026,7,Mujer,12,Hidalgo
+2026,8,Hombre,13,Hidalgo
+2026,8,Mujer,5,Hidalgo
+2026,9,Hombre,10,Hidalgo
+2026,9,Mujer,4,Hidalgo
+2026,1,Hombre,22,Jalisco
+2026,1,Mujer,3,Jalisco
+2026,2,Hombre,12,Jalisco
+2026,2,Mujer,4,Jalisco
+2026,3,Hombre,10,Jalisco
+2026,3,Mujer,2,Jalisco
+2026,4,Hombre,1,Jalisco
+2026,4,Mujer,2,Jalisco
+2026,5,Hombre,5,Jalisco
+2026,5,Mujer,1,Jalisco
+2026,6,Hombre,6,Jalisco
+2026,6,Mujer,2,Jalisco
+2026,7,Hombre,11,Jalisco
+2026,7,Mujer,3,Jalisco
+2026,8,Hombre,10,Jalisco
+2026,8,Mujer,4,Jalisco
+2026,9,Hombre,18,Jalisco
+2026,9,Mujer,4,Jalisco
+2026,1,Hombre,9,Michoacán
+2026,1,Mujer,0,Michoacán
+2026,2,Hombre,6,Michoacán
+2026,2,Mujer,2,Michoacán
+2026,3,Hombre,4,Michoacán
+2026,3,Mujer,0,Michoacán
+2026,4,Hombre,2,Michoacán
+2026,4,Mujer,1,Michoacán
+2026,5,Hombre,3,Michoacán
+2026,5,Mujer,3,Michoacán
+2026,6,Hombre,2,Michoacán
+2026,6,Mujer,0,Michoacán
+2026,7,Hombre,3,Michoacán
+2026,7,Mujer,1,Michoacán
+2026,8,Hombre,5,Michoacán
+2026,8,Mujer,5,Michoacán
+2026,9,Hombre,15,Michoacán
+2026,9,Mujer,0,Michoacán
+2026,1,Hombre,11,Morelos
+2026,1,Mujer,1,Morelos
+2026,2,Hombre,9,Morelos
+2026,2,Mujer,3,Morelos
+2026,3,Hombre,8,Morelos
+2026,3,Mujer,2,Morelos
+2026,4,Hombre,10,Morelos
+2026,4,Mujer,2,Morelos
+2026,5,Hombre,3,Morelos
+2026,5,Mujer,3,Morelos
+2026,6,Hombre,7,Morelos
+2026,6,Mujer,2,Morelos
+2026,7,Hombre,7,Morelos
+2026,7,Mujer,0,Morelos
+2026,8,Hombre,2,Morelos
+2026,8,Mujer,3,Morelos
+2026,9,Hombre,7,Morelos
+2026,9,Mujer,0,Morelos
+2026,1,Hombre,1,Nayarit
+2026,1,Mujer,0,Nayarit
+2026,2,Hombre,1,Nayarit
+2026,2,Mujer,0,Nayarit
+2026,3,Hombre,0,Nayarit
+2026,3,Mujer,0,Nayarit
+2026,4,Hombre,1,Nayarit
+2026,4,Mujer,0,Nayarit
+2026,5,Hombre,3,Nayarit
+2026,5,Mujer,0,Nayarit
+2026,6,Hombre,4,Nayarit
+2026,6,Mujer,0,Nayarit
+2026,7,Hombre,1,Nayarit
+2026,7,Mujer,0,Nayarit
+2026,8,Hombre,0,Nayarit
+2026,8,Mujer,0,Nayarit
+2026,9,Hombre,1,Nayarit
+2026,9,Mujer,0,Nayarit
+2026,1,Hombre,64,Nuevo León
+2026,1,Mujer,12,Nuevo León
+2026,2,Hombre,57,Nuevo León
+2026,2,Mujer,7,Nuevo León
+2026,3,Hombre,87,Nuevo León
+2026,3,Mujer,27,Nuevo León
+2026,4,Hombre,52,Nuevo León
+2026,4,Mujer,12,Nuevo León
+2026,5,Hombre,61,Nuevo León
+2026,5,Mujer,23,Nuevo León
+2026,6,Hombre,58,Nuevo León
+2026,6,Mujer,11,Nuevo León
+2026,7,Hombre,69,Nuevo León
+2026,7,Mujer,7,Nuevo León
+2026,8,Hombre,64,Nuevo León
+2026,8,Mujer,20,Nuevo León
+2026,9,Hombre,80,Nuevo León
+2026,9,Mujer,24,Nuevo León
+2026,1,Hombre,55,Oaxaca
+2026,1,Mujer,11,Oaxaca
+2026,2,Hombre,65,Oaxaca
+2026,2,Mujer,18,Oaxaca
+2026,3,Hombre,101,Oaxaca
+2026,3,Mujer,34,Oaxaca
+2026,4,Hombre,110,Oaxaca
+2026,4,Mujer,9,Oaxaca
+2026,5,Hombre,53,Oaxaca
+2026,5,Mujer,20,Oaxaca
+2026,6,Hombre,75,Oaxaca
+2026,6,Mujer,20,Oaxaca
+2026,7,Hombre,102,Oaxaca
+2026,7,Mujer,12,Oaxaca
+2026,8,Hombre,66,Oaxaca
+2026,8,Mujer,16,Oaxaca
+2026,9,Hombre,67,Oaxaca
+2026,9,Mujer,20,Oaxaca
+2026,1,Hombre,28,Puebla
+2026,1,Mujer,6,Puebla
+2026,2,Hombre,29,Puebla
+2026,2,Mujer,2,Puebla
+2026,3,Hombre,26,Puebla
+2026,3,Mujer,3,Puebla
+2026,4,Hombre,20,Puebla
+2026,4,Mujer,9,Puebla
+2026,5,Hombre,17,Puebla
+2026,5,Mujer,1,Puebla
+2026,6,Hombre,38,Puebla
+2026,6,Mujer,11,Puebla
+2026,7,Hombre,57,Puebla
+2026,7,Mujer,7,Puebla
+2026,8,Hombre,11,Puebla
+2026,8,Mujer,1,Puebla
+2026,9,Hombre,25,Puebla
+2026,9,Mujer,2,Puebla
+2026,1,Hombre,8,Querétaro
+2026,1,Mujer,2,Querétaro
+2026,2,Hombre,21,Querétaro
+2026,2,Mujer,2,Querétaro
+2026,3,Hombre,11,Querétaro
+2026,3,Mujer,6,Querétaro
+2026,4,Hombre,9,Querétaro
+2026,4,Mujer,6,Querétaro
+2026,5,Hombre,9,Querétaro
+2026,5,Mujer,5,Querétaro
+2026,6,Hombre,22,Querétaro
+2026,6,Mujer,1,Querétaro
+2026,7,Hombre,26,Querétaro
+2026,7,Mujer,5,Querétaro
+2026,8,Hombre,21,Querétaro
+2026,8,Mujer,3,Querétaro
+2026,9,Hombre,16,Querétaro
+2026,9,Mujer,5,Querétaro
+2026,1,Hombre,38,Quintana Roo
+2026,1,Mujer,28,Quintana Roo
+2026,2,Hombre,43,Quintana Roo
+2026,2,Mujer,14,Quintana Roo
+2026,3,Hombre,48,Quintana Roo
+2026,3,Mujer,8,Quintana Roo
+2026,4,Hombre,65,Quintana Roo
+2026,4,Mujer,20,Quintana Roo
+2026,5,Hombre,21,Quintana Roo
+2026,5,Mujer,15,Quintana Roo
+2026,6,Hombre,70,Quintana Roo
+2026,6,Mujer,17,Quintana Roo
+2026,7,Hombre,31,Quintana Roo
+2026,7,Mujer,12,Quintana Roo
+2026,8,Hombre,42,Quintana Roo
+2026,8,Mujer,24,Quintana Roo
+2026,9,Hombre,70,Quintana Roo
+2026,9,Mujer,16,Quintana Roo
+2026,1,Hombre,41,San Luis Potosí
+2026,1,Mujer,10,San Luis Potosí
+2026,2,Hombre,30,San Luis Potosí
+2026,2,Mujer,13,San Luis Potosí
+2026,3,Hombre,60,San Luis Potosí
+2026,3,Mujer,33,San Luis Potosí
+2026,4,Hombre,29,San Luis Potosí
+2026,4,Mujer,23,San Luis Potosí
+2026,5,Hombre,30,San Luis Potosí
+2026,5,Mujer,11,San Luis Potosí
+2026,6,Hombre,25,San Luis Potosí
+2026,6,Mujer,5,San Luis Potosí
+2026,7,Hombre,30,San Luis Potosí
+2026,7,Mujer,11,San Luis Potosí
+2026,8,Hombre,29,San Luis Potosí
+2026,8,Mujer,25,San Luis Potosí
+2026,9,Hombre,20,San Luis Potosí
+2026,9,Mujer,1,San Luis Potosí
+2026,1,Hombre,4,Sinaloa
+2026,1,Mujer,1,Sinaloa
+2026,2,Hombre,5,Sinaloa
+2026,2,Mujer,2,Sinaloa
+2026,3,Hombre,7,Sinaloa
+2026,3,Mujer,1,Sinaloa
+2026,4,Hombre,1,Sinaloa
+2026,4,Mujer,0,Sinaloa
+2026,5,Hombre,3,Sinaloa
+2026,5,Mujer,0,Sinaloa
+2026,6,Hombre,14,Sinaloa
+2026,6,Mujer,2,Sinaloa
+2026,7,Hombre,27,Sinaloa
+2026,7,Mujer,2,Sinaloa
+2026,8,Hombre,8,Sinaloa
+2026,8,Mujer,0,Sinaloa
+2026,9,Hombre,8,Sinaloa
+2026,9,Mujer,0,Sinaloa
+2026,1,Hombre,520,Sonora
+2026,1,Mujer,65,Sonora
+2026,2,Hombre,202,Sonora
+2026,2,Mujer,25,Sonora
+2026,3,Hombre,191,Sonora
+2026,3,Mujer,28,Sonora
+2026,4,Hombre,94,Sonora
+2026,4,Mujer,19,Sonora
+2026,5,Hombre,91,Sonora
+2026,5,Mujer,21,Sonora
+2026,6,Hombre,69,Sonora
+2026,6,Mujer,12,Sonora
+2026,7,Hombre,127,Sonora
+2026,7,Mujer,24,Sonora
+2026,8,Hombre,173,Sonora
+2026,8,Mujer,36,Sonora
+2026,9,Hombre,90,Sonora
+2026,9,Mujer,22,Sonora
+2026,1,Hombre,440,Tabasco
+2026,1,Mujer,157,Tabasco
+2026,2,Hombre,369,Tabasco
+2026,2,Mujer,72,Tabasco
+2026,3,Hombre,384,Tabasco
+2026,3,Mujer,118,Tabasco
+2026,4,Hombre,292,Tabasco
+2026,4,Mujer,92,Tabasco
+2026,5,Hombre,334,Tabasco
+2026,5,Mujer,80,Tabasco
+2026,6,Hombre,393,Tabasco
+2026,6,Mujer,116,Tabasco
+2026,7,Hombre,267,Tabasco
+2026,7,Mujer,70,Tabasco
+2026,8,Hombre,282,Tabasco
+2026,8,Mujer,65,Tabasco
+2026,9,Hombre,295,Tabasco
+2026,9,Mujer,58,Tabasco
+2026,1,Hombre,63,Tamaulipas
+2026,1,Mujer,32,Tamaulipas
+2026,2,Hombre,17,Tamaulipas
+2026,2,Mujer,7,Tamaulipas
+2026,3,Hombre,47,Tamaulipas
+2026,3,Mujer,10,Tamaulipas
+2026,4,Hombre,50,Tamaulipas
+2026,4,Mujer,30,Tamaulipas
+2026,5,Hombre,49,Tamaulipas
+2026,5,Mujer,13,Tamaulipas
+2026,6,Hombre,24,Tamaulipas
+2026,6,Mujer,15,Tamaulipas
+2026,7,Hombre,98,Tamaulipas
+2026,7,Mujer,38,Tamaulipas
+2026,8,Hombre,61,Tamaulipas
+2026,8,Mujer,32,Tamaulipas
+2026,9,Hombre,195,Tamaulipas
+2026,9,Mujer,64,Tamaulipas
+2026,1,Hombre,24,Tlaxcala
+2026,1,Mujer,1,Tlaxcala
+2026,2,Hombre,22,Tlaxcala
+2026,2,Mujer,5,Tlaxcala
+2026,3,Hombre,44,Tlaxcala
+2026,3,Mujer,6,Tlaxcala
+2026,4,Hombre,50,Tlaxcala
+2026,4,Mujer,2,Tlaxcala
+2026,5,Hombre,58,Tlaxcala
+2026,5,Mujer,3,Tlaxcala
+2026,6,Hombre,49,Tlaxcala
+2026,6,Mujer,3,Tlaxcala
+2026,7,Hombre,30,Tlaxcala
+2026,7,Mujer,4,Tlaxcala
+2026,8,Hombre,15,Tlaxcala
+2026,8,Mujer,3,Tlaxcala
+2026,9,Hombre,18,Tlaxcala
+2026,9,Mujer,0,Tlaxcala
+2026,1,Hombre,55,Veracruz
+2026,1,Mujer,8,Veracruz
+2026,2,Hombre,76,Veracruz
+2026,2,Mujer,16,Veracruz
+2026,3,Hombre,245,Veracruz
+2026,3,Mujer,67,Veracruz
+2026,4,Hombre,105,Veracruz
+2026,4,Mujer,15,Veracruz
+2026,5,Hombre,83,Veracruz
+2026,5,Mujer,15,Veracruz
+2026,6,Hombre,95,Veracruz
+2026,6,Mujer,12,Veracruz
+2026,7,Hombre,50,Veracruz
+2026,7,Mujer,17,Veracruz
+2026,8,Hombre,109,Veracruz
+2026,8,Mujer,27,Veracruz
+2026,9,Hombre,119,Veracruz
+2026,9,Mujer,9,Veracruz
+2026,1,Hombre,30,Yucatán
+2026,1,Mujer,6,Yucatán
+2026,2,Hombre,8,Yucatán
+2026,2,Mujer,3,Yucatán
+2026,3,Hombre,34,Yucatán
+2026,3,Mujer,18,Yucatán
+2026,4,Hombre,43,Yucatán
+2026,4,Mujer,11,Yucatán
+2026,5,Hombre,26,Yucatán
+2026,5,Mujer,0,Yucatán
+2026,6,Hombre,14,Yucatán
+2026,6,Mujer,5,Yucatán
+2026,7,Hombre,26,Yucatán
+2026,7,Mujer,14,Yucatán
+2026,8,Hombre,41,Yucatán
+2026,8,Mujer,19,Yucatán
+2026,9,Hombre,32,Yucatán
+2026,9,Mujer,11,Yucatán
+2026,1,Hombre,4,Zacatecas
+2026,1,Mujer,1,Zacatecas
+2026,2,Hombre,2,Zacatecas
+2026,2,Mujer,5,Zacatecas
+2026,3,Hombre,8,Zacatecas
+2026,3,Mujer,5,Zacatecas
+2026,4,Hombre,3,Zacatecas
+2026,4,Mujer,2,Zacatecas
+2026,5,Hombre,4,Zacatecas
+2026,5,Mujer,0,Zacatecas
+2026,6,Hombre,5,Zacatecas
+2026,6,Mujer,0,Zacatecas
+2026,7,Hombre,7,Zacatecas
+2026,7,Mujer,0,Zacatecas
+2026,8,Hombre,5,Zacatecas
+2026,8,Mujer,2,Zacatecas
+2026,9,Hombre,6,Zacatecas
+2026,9,Mujer,2,Zacatecas

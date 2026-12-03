@@ -1,7 +1,7 @@
 """Esquemas Pydantic: validan lo que entra y sale de la API."""
 from typing import Dict, List, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, FiniteFloat
 
 
 class AsignacionOut(BaseModel):
@@ -27,7 +27,7 @@ class MetricaOut(BaseModel):
 
 
 class PredictIn(BaseModel):
-    features: Dict[str, float] = Field(
+    features: Dict[str, FiniteFloat] = Field(
         ..., description="Valores de los atributos del modelo (ver GET /resumen -> columnas_modelo)")
 
 

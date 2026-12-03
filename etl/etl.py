@@ -200,9 +200,17 @@ def main():
     args = ap.parse_args()
 
     PROCESADO.mkdir(parents=True, exist_ok=True)
+    municipios = None
     if args.synthetic:
         print("[ETL] ATENCIÓN: usando datos SINTÉTICOS (no oficiales).")
         df, no_rec, origen = generar_sintetico(), pd.Series(dtype=int), "sintetico"
+    elif (Path(args.input) / "cuadro32").is_dir() or Path(args.input).name == "cuadro32":
+        from etl.cuadro32 import leer_directorio
+        carpeta = Path(args.input)
+        if carpeta.name != "cuadro32":
+            carpeta = carpeta / "cuadro32"
+        df, municipios = leer_directorio(carpeta)
+        no_rec, origen = pd.Series(dtype=int), "real"
     else:
         ruta = Path(args.input)
         archivos = [ruta] if ruta.is_file() else sorted(
@@ -216,11 +224,18 @@ def main():
 
     validar(df, no_rec)
     df.to_csv(PROCESADO / "eventos.csv", index=False)
+    ruta_municipal = PROCESADO / "municipios.csv"
+    if municipios is None:
+        ruta_municipal.unlink(missing_ok=True)
+    else:
+        municipios.to_csv(ruta_municipal, index=False)
     (PROCESADO / "ORIGEN.txt").write_text(origen)
     print(f"\n[ETL] listo -> {PROCESADO / 'eventos.csv'} (origen: {origen})")
 
     if args.s3_bucket:
         from etl.s3_utils import subir_directorio
+        if not args.synthetic and Path(args.input).is_dir():
+            subir_directorio(args.s3_bucket, str(Path(args.input)), "raw")
         subir_directorio(args.s3_bucket, str(PROCESADO), "processed")
 
 

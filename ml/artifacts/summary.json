@@ -1,17 +1,33 @@
 {
+  "meses_comparables": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "silueta_validacion_3_pliegues": [
+    -0.03529176956801962,
+    -0.06301167602534834,
+    0.2857068887838696
+  ],
   "origen_datos": "real",
   "k": 8,
   "train_end": 2024,
   "n_entrenamiento": 31,
-  "n_prueba": 30,
+  "n_prueba": 59,
   "n_componentes_pca": 8,
-  "varianza_pca": 0.9240521081299297,
-  "silhouette": 0.2142301659535037,
-  "davies_bouldin": 0.9222421235782314,
-  "calinski_harabasz": 9.091448779422759,
-  "estabilidad": 0.605167248094151,
-  "eta2_tamano": 0.6038563842090936,
-  "ari_sin_tamano": 0.5554189715222291,
+  "varianza_pca": 0.9463499367518957,
+  "silhouette": 0.20659129196588497,
+  "davies_bouldin": 0.8589019178244025,
+  "calinski_harabasz": 7.3800604455328305,
+  "estabilidad": 0.5459836875130342,
+  "eta2_tamano": 0.7503241734884883,
+  "ari_sin_tamano": 0.26371095436879227,
   "columnas_modelo": [
     "log_share_nacional",
     "mes_01",
@@ -23,8 +39,6 @@
     "mes_07",
     "mes_08",
     "mes_09",
-    "mes_10",
-    "mes_11",
-    "mes_12"
+    "share_mujeres"
   ]
 }

@@ -32,10 +32,14 @@ if [ ! -f .env ]; then
 fi
 
 echo "== 5. Pipeline: ETL -> modelo -> base de datos =="
+chmod 600 .env
 set -a; source .env; set +a
-# Cambia --synthetic por --input data/raw cuando tengas los datos reales en esa carpeta
-./venv/bin/python -m etl.etl --synthetic
-./venv/bin/python -m ml.train --train-end 2023
+if [[ "${DATABASE_URL:-}" != postgresql* ]]; then
+  echo "Configura DATABASE_URL para PostgreSQL en el .env de EC2 antes de cargar los datos." >&2
+  exit 1
+fi
+./venv/bin/python -m etl.etl --input data/raw
+./venv/bin/python -m ml.train --train-end 2024
 ./venv/bin/python -m api.load_data
 
 echo "== 6. Servicios systemd =="
