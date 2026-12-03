@@ -28,7 +28,7 @@ echo "== 4. Archivo .env =="
 if [ ! -f .env ]; then
   cp .env.example .env
   sed -i "s|CAMBIA_ESTA_CLAVE|${DB_PASS}|" .env
-  echo "Se creó .env. Edítalo para agregar ANTHROPIC_API_KEY y S3_BUCKET si los usarás."
+  echo "Se creó .env. Edítalo para configurar GEMINI_API_KEY y S3_BUCKET."
 fi
 
 echo "== 5. Pipeline: ETL -> modelo -> base de datos =="

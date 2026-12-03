@@ -123,6 +123,8 @@ streamlit run app/streamlit_app.py     # terminal 2  -> http://localhost:8501
 
 ## Despliegue en AWS (EC2)
 
+La [guía para el laboratorio AWS](docs/despliegue_aws.md) explica cómo configurar Google Gemini, subir los cuadros y el modelo a S3, cargar PostgreSQL y verificar FastAPI y Streamlit en EC2.
+
 1. EC2 Ubuntu **t3.small** o mayor. Security Group: 22 (solo tu IP), 8000 y 8501.
 2. Sube el repo (git clone o scp) a `/home/ubuntu/migra-clusters`.
 3. `bash deploy/setup_ec2.sh` (instala PostgreSQL, crea el entorno, corre el pipeline y activa los servicios).

@@ -173,7 +173,7 @@ with t5:
             try:
                 out = post("/explain", {"cluster": int(g)})
                 st.write(out["explicacion"])
-                st.caption("Generada con IA a partir del perfil del grupo." if out["fuente"] == "llm"
+                st.caption("Generada con Google Gemini a partir del perfil del grupo." if out["fuente"] == "llm"
                            else "Explicación de plantilla. El servicio de IA no produjo esta respuesta.")
             except Exception as e:
                 st.error(f"No se pudo generar la explicación: {e}")

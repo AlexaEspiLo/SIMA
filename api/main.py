@@ -11,6 +11,7 @@ from typing import List, Optional
 
 import joblib
 import pandas as pd
+import requests
 from fastapi import Depends, FastAPI, HTTPException, Request
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -192,20 +193,26 @@ def _plantilla(cluster: int, perfil: dict, entidades: list) -> str:
 
 
 def _explicar_con_llm(cluster: int, perfil: dict, entidades: list) -> Optional[str]:
-    llave = os.getenv("ANTHROPIC_API_KEY")
+    llave = os.getenv("GEMINI_API_KEY")
     if not llave:
         return None
     try:
-        import anthropic
-        cliente = anthropic.Anthropic(api_key=llave)
+        modelo = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
         datos = json.dumps({"grupo": cluster, "perfil": perfil, "entidades_ejemplo": entidades[:10]},
                            ensure_ascii=False)
-        msg = cliente.messages.create(
-            model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"), max_tokens=500, system=SISTEMA_LLM,
-            messages=[{"role": "user", "content": f"Explica este grupo con sus estadísticas:\n{datos}"}],
+        respuesta = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+            headers={"x-goog-api-key": llave}, timeout=(4, 35), allow_redirects=False,
+            json={"systemInstruction": {"parts": [{"text": SISTEMA_LLM}]},
+                  "contents": [{"role": "user", "parts": [{"text": datos}]}]},
         )
-        return "".join(b.text for b in msg.content if b.type == "text").strip() or None
-    except Exception:
+        respuesta.raise_for_status()
+        candidatos = respuesta.json().get("candidates", [])
+        if not candidatos or candidatos[0].get("finishReason") != "STOP":
+            return None
+        partes = candidatos[0].get("content", {}).get("parts", [])
+        return " ".join(p.get("text", "") for p in partes if not p.get("thought")).strip() or None
+    except (requests.RequestException, ValueError):
         return None
 
 
