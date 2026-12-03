@@ -3,6 +3,7 @@ import os
 import socket
 import threading
 import time
+from pathlib import Path
 
 import requests
 import uvicorn
@@ -56,7 +57,8 @@ def main():
             respuesta = requests.post(url + "/predict", json={"features": entrada}, timeout=20)
             respuesta.raise_for_status()
             assert respuesta.json()["cluster"] == referencia["cluster"]
-            interfaz = AppTest.from_file("app/streamlit_app.py", default_timeout=600).run()
+            tablero = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
+            interfaz = AppTest.from_file(str(tablero), default_timeout=600).run()
             assert not interfaz.exception and not interfaz.error, (list(interfaz.exception), list(interfaz.error))
             assert any(control.label == "Municipio de registro" for control in interfaz.selectbox)
             print("API, OpenAPI, inferencia, conciliación de Puebla y tablero verificados.")
