@@ -116,8 +116,16 @@ with t2:
                     " → ".join(f"{int(r.anio)}: grupo {int(r.cluster)}" for r in ya.itertuples()))
     else:
         st.caption(f"{entidad_foco} no tiene registros suficientes en el periodo.")
-    st.dataframe(d[["entidad", "cluster", "split", "eventos_anio"]].sort_values(["cluster", "entidad"]),
-                 use_container_width=True, hide_index=True)
+    asignaciones_visibles = d[["entidad", "cluster", "split", "eventos_anio"]].sort_values(["cluster", "entidad"])
+    asignaciones_visibles = asignaciones_visibles.assign(
+        split=asignaciones_visibles["split"].replace({
+            "entrenamiento": "Formación de grupos", "prueba": "Comparación posterior",
+        }),
+    ).rename(columns={
+        "entidad": "Entidad federativa", "cluster": "Grupo asignado",
+        "split": "Uso del año", "eventos_anio": "Eventos registrados",
+    })
+    st.dataframe(asignaciones_visibles, use_container_width=True, hide_index=True)
 
 with t3:
     st.subheader("Perfil de cada grupo")
@@ -135,7 +143,10 @@ with t3:
     if not tabla.empty:
         st.subheader(f"Eventos por municipio y sexo en {entidad_foco}, {anio}")
         st.caption("Municipio donde se registró el procedimiento. Periodo común: " + ", ".join(MESES[m-1] for m in comunes))
-        st.dataframe(tabla)
+        st.dataframe(tabla.rename_axis("Municipio de registro").rename(columns={
+            "Hombre": "Eventos de hombres", "Mujer": "Eventos de mujeres",
+            "Total": "Total de eventos", "% mujeres": "% de eventos de mujeres",
+        }))
         municipio = st.selectbox("Municipio de registro", tabla.index)
         st.bar_chart(tabla.loc[municipio, ["Hombre", "Mujer"]])
     if eq:
@@ -154,9 +165,21 @@ with t3:
     c4.metric("η² tamaño", f"{resumen['eta2_tamano']:.2f}")
     st.caption(f"ARI al entrenar sin la variable de tamaño: {resumen['ari_sin_tamano']:.2f} "
                "(cerca de 1: los grupos se mantienen aunque se quite el tamaño; cerca de 0: dependían de él).")
-    with st.expander("Comparación de algoritmos y valores de k"):
-        st.dataframe(pd.DataFrame(get("/metrics")).drop(columns=["es_final"]).round(3),
-                     use_container_width=True, hide_index=True)
+    with st.expander("Comparación de métodos y número de grupos"):
+        metricas = pd.DataFrame(get("/metrics")).drop(columns=["es_final"]).round(3)
+        metricas["algoritmo"] = metricas["algoritmo"].replace({
+            "kmeans": "K-Means", "ward": "Método de Ward", "gmm": "Mezcla gaussiana",
+        })
+        st.dataframe(metricas.rename(columns={
+            "algoritmo": "Método de agrupación", "k": "Número de grupos",
+            "silhouette": "Separación entre grupos",
+            "davies_bouldin": "Similitud entre grupos vecinos",
+            "calinski_harabasz": "Separación respecto a la dispersión interna",
+            "estabilidad": "Estabilidad al repetir el análisis",
+        }), use_container_width=True, hide_index=True)
+        st.caption("Las medidas de separación son Silueta y Calinski-Harabasz. Valores más altos indican "
+                   "mayor separación. Para la similitud entre grupos vecinos se usa Davies-Bouldin, "
+                   "donde un valor más bajo es preferible. La estabilidad se mide con el índice ARI.")
 
 with t4:
     st.subheader("¿Cambió la geografía después del año de corte?")
@@ -165,8 +188,16 @@ with t4:
     denominador = historico.groupby("anio").eventos.transform("sum")
     historico["Porcentaje del periodo"] = 100 * historico.eventos / denominador.replace(0, np.nan)
     historico["Año"] = historico.anio.astype(str)
-    st.plotly_chart(px.line(historico, x="mes", y="Porcentaje del periodo", color="Año", markers=True,
-                            title=f"Distribución mensual de los eventos en {entidad_foco}"))
+    comparacion_mensual = px.line(
+        historico, x="mes", y="Porcentaje del periodo", color="Año", line_dash="Año", markers=True,
+        color_discrete_sequence=["#0072B2", "#C65D00", "#007A5E", "#70459C"],
+        line_dash_sequence=["solid", "dash", "dot", "dashdot"],
+        labels={"mes": "Mes"},
+        title=f"Distribución mensual de los eventos en {entidad_foco}",
+    )
+    comparacion_mensual.update_xaxes(tickvals=comunes, ticktext=[MESES[m - 1] for m in comunes])
+    comparacion_mensual.update_traces(line_width=3)
+    st.plotly_chart(comparacion_mensual)
     st.caption(f"El modelo se entrenó con datos hasta {resumen['train_end']}. Los años posteriores se asignan "
                "a los grupos ya aprendidos y se compara con el último año de entrenamiento de cada entidad.")
     cam = pd.DataFrame(get("/cambios"))
@@ -175,7 +206,15 @@ with t4:
         pct["% de entidades que cambian de grupo"] = (pct["cambio"] * 100).round(1)
         st.plotly_chart(px.bar(pct, x="anio", y="% de entidades que cambian de grupo"), use_container_width=True)
         solo = st.checkbox("Mostrar solo entidades que cambiaron", value=True)
-        st.dataframe(cam[cam["cambio"] == 1] if solo else cam, use_container_width=True, hide_index=True)
+        cambios_visibles = cam.loc[cam["cambio"] == 1] if solo else cam
+        cambios_visibles = cambios_visibles.assign(
+            cambio=cambios_visibles["cambio"].map({0: "No", 1: "Sí"}),
+        )[["entidad", "anio_ref", "cluster_ref", "anio", "cluster", "cambio"]].rename(columns={
+            "entidad": "Entidad federativa", "anio_ref": "Año de referencia",
+            "cluster_ref": "Grupo de referencia", "anio": "Año comparado",
+            "cluster": "Grupo del año comparado", "cambio": "¿Cambió de grupo?",
+        })
+        st.dataframe(cambios_visibles, use_container_width=True, hide_index=True)
     else:
         st.info("No hay años de prueba posteriores al corte.")
 
@@ -196,7 +235,7 @@ with t5:
 
 
 with caso:
-    st.subheader("Puebla para la toma de decisiones")
+    st.subheader(f"Puebla para la toma de decisiones · {anio}")
     st.caption("Selecciona el año en la barra lateral. El caso usa siempre Puebla.")
     datos_puebla = asign_all.loc[asign_all["entidad"] == "Puebla"].set_index("anio")
     if anio not in datos_puebla.index:
@@ -218,14 +257,18 @@ with caso:
         grupo_col.metric("Grupo territorial", str(grupo))
         st.caption(f"{int(pico['eventos']):,} eventos en {mes_pico}, "
                    f"{100 * pico['eventos'] / total:.1f} % del periodo comparable.")
-        if not previo.empty:
-            referencia = previo.iloc[-1]
-            st.write(f"En {previo.index[-1]}, Puebla registró {int(referencia['eventos_anio']):,} eventos "
-                     f"y quedó en el grupo {int(referencia['cluster'])}. "
-                     "El grupo resume similitudes del perfil y ayuda a decidir qué meses revisar.")
         st.plotly_chart(px.bar(mensual, x="mes", y="eventos",
-                               labels={"mes": "Mes", "eventos": "Eventos registrados"}),
+                               labels={"mes": "Mes", "eventos": "Eventos registrados"},
+                               title=f"Eventos registrados en Puebla en {anio}"),
                         use_container_width=True)
+        if not previo.empty:
+            anio_ref = previo.index[-1]
+            referencia = previo.iloc[-1]
+            st.markdown(f"**Comparación con {anio_ref}, año anterior con datos.** "
+                        f"Puebla registró {total:,} eventos en {anio} y "
+                        f"{int(referencia['eventos_anio']):,} en {anio_ref}. "
+                        f"Se ubicó en el grupo {grupo} en {anio} y "
+                        f"en el grupo {int(referencia['cluster'])} en {anio_ref}.")
 
         st.markdown("#### 2. Revisa la sede y el desglose por sexo")
         sedes = tabla_municipal("Puebla", anio)

@@ -89,7 +89,33 @@ def main():
             assert any(control.label == "Municipio para revisar" for control in interfaz.selectbox)
             assert any("Volver a resultados" in bloque.value for bloque in interfaz.markdown)
             assert any("Puebla para la toma de decisiones" in titulo.value for titulo in interfaz.subheader)
-            print("API, OpenAPI, inferencia, control de conciliación y navegación del tablero verificados.")
+            tablas = [tabla.value for tabla in interfaz.dataframe]
+            assert list(tablas[0].columns) == [
+                "Entidad federativa", "Grupo asignado", "Uso del año", "Eventos registrados",
+            ]
+            assert tablas[1].index.name == "Municipio de registro"
+            assert "% de eventos de mujeres" in tablas[1].columns
+            assert "Método de agrupación" in tablas[2].columns
+            assert list(tablas[3].columns) == [
+                "Entidad federativa", "Año de referencia", "Grupo de referencia",
+                "Año comparado", "Grupo del año comparado", "¿Cambió de grupo?",
+            ]
+            assert set(tablas[3]["¿Cambió de grupo?"]) == {"Sí"}
+            interfaz.checkbox[0].uncheck().run()
+            assert set(interfaz.dataframe[3].value["¿Cambió de grupo?"]) == {"Sí", "No"}
+            for anio, actual, anio_ref, previo in [
+                (2026, "293", 2025, "867"), (2025, "867", 2024, "7,401"),
+            ]:
+                interfaz.select_slider[0].set_value(anio).run()
+                assert not interfaz.exception and not interfaz.error
+                assert any(f"Puebla para la toma de decisiones · {anio}" == titulo.value
+                           for titulo in interfaz.subheader)
+                assert any(
+                    f"**Comparación con {anio_ref}, año anterior con datos.**" in bloque.value
+                    and f"{actual} eventos en {anio} y {previo} en {anio_ref}" in bloque.value
+                    for bloque in interfaz.markdown
+                )
+            print("API, inferencia, conciliación, tablas y comparación de años verificados.")
             print(asignaciones)
         finally:
             servidor.should_exit = True
