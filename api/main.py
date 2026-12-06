@@ -184,17 +184,19 @@ def predict(entrada: PredictIn):
     return PredictOut(cluster=cluster, atributos_usados=m["feature_cols"])
 
 
+NOMBRES_MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
+                 "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+
 def _plantilla(cluster: int, perfil: dict, entidades: list) -> str:
     meses = {k: v for k, v in perfil.items() if k.startswith("mes_")}
-    nombres = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
-               "septiembre", "octubre", "noviembre", "diciembre"]
     texto = f"El grupo {cluster} reúne a {perfil.get('n_filas', '?'):.0f} registros entidad-año"
     if "share_nacional" in perfil:
         texto += f", con un peso nacional promedio de {perfil['share_nacional'] * 100:.1f}% de los eventos"
     texto += "."
     if meses:
         pico = max(meses, key=meses.get)
-        texto += f" Su mes de mayor concentración es {nombres[int(pico[-2:]) - 1]} ({meses[pico] * 100:.1f}% del periodo comparable)."
+        texto += f" Su mes de mayor concentración es {NOMBRES_MESES[int(pico[-2:]) - 1]} ({meses[pico] * 100:.1f}% del periodo comparable)."
     if entidades:
         texto += f" Ejemplos recientes: {', '.join(entidades[:6])}."
     return texto + " Son eventos registrados por la autoridad, no una medición del flujo real."
@@ -244,11 +246,14 @@ SISTEMA_ANALISIS_PUEBLA = (
     "Redacta en español claro un análisis de Puebla de 160 a 220 palabras, en tres párrafos "
     "de texto plano: resultados observados, contexto gubernamental documentado y cómo "
     "investigar la relación. Usa únicamente el JSON suministrado. En la primera oración, "
-    "nombra explícitamente la ventana de meses comunes de cada año. Todos los conteos "
+    "copia el texto de ventana_comparable para decir qué meses se comparan. Menciona "
+    "el total y el grupo de cada año de asignaciones_puebla, incluido el cambio "
+    "más reciente. Usa nombres de meses en vez de números. Todos los conteos "
     "dados corresponden a esa ventana; evita las expresiones volumen anual y total anual. "
     "Escribe los conteos como enteros sin decimales. Compara volumen y "
     "asignaciones de K-Means, explica la silueta y respalda la lectura con al menos un "
-    "dato mensual de Puebla o de los perfiles de entrenamiento. Distingue esos dos tipos "
+    "pico mensual observado del estado de Puebla. Los perfiles promedio sirven de contexto "
+    "y se expresan como proporciones, nunca como conteos observados. Distingue esos dos tipos "
     "de datos y aclara que los números de grupo son etiquetas. Menciona las fuentes como "
     "[1] y [2] al usar su contexto. Una acción oficial documentada ofrece contexto, pero "
     "no está enlazada con los eventos individuales del cuadro ni demuestra causalidad. "
@@ -296,10 +301,15 @@ def analisis_puebla(db: Session = Depends(get_db)):
              if clave.startswith("mes_") and int(clave[-2:]) in meses and valor is not None}}
         for perfil in perfiles(db)["perfiles"] if perfil["cluster"] in ids
     ]
-    serie = [{"anio": fila["anio"], "mes": fila["mes"], "eventos": int(fila["eventos"])}
+    serie = [{"anio": fila["anio"], "mes": NOMBRES_MESES[fila["mes"] - 1],
+              "eventos": int(fila["eventos"])}
              for fila in estacionalidad("Puebla", db)["serie"] if fila["mes"] in meses]
+    nombres_meses = [NOMBRES_MESES[mes - 1] for mes in meses]
+    ventana = ", ".join(nombres_meses)
+    if len(meses) > 1 and meses == list(range(meses[0], meses[-1] + 1)):
+        ventana = f"de {nombres_meses[0]} a {nombres_meses[-1]} de cada año"
     datos = json.dumps({
-        "meses_comparables": meses,
+        "ventana_comparable": ventana,
         "entrenado_hasta": resumen_modelo.get("train_end"),
         "grupos": resumen_modelo.get("k"),
         "silueta": resumen_modelo.get("silhouette"),
