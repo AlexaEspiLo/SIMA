@@ -28,7 +28,7 @@ etl/etl.py            Lee, limpia, valida y guarda (o genera datos sintéticos d
 ml/features.py        Atributos normalizados (proporciones) por entidad-año
 ml/train.py           PCA, K-Means/Ward/GMM, métricas, estabilidad, split temporal, chequeo de sesgo
 api/                  FastAPI + SQLAlchemy + Pydantic (db.py, models.py, schemas.py, main.py, load_data.py)
-app/streamlit_app.py  Tablero de 5 secciones
+app/streamlit_app.py  Tablero con vistas nacionales y un caso interactivo de Puebla
 deploy/               setup_ec2.sh y servicios systemd
 docs/                 Arquitectura y guion de demo
 ```
@@ -45,6 +45,8 @@ En Windows, desde la raíz del proyecto, usa un entorno con las dependencias de 
 ```
 
 En otra terminal ejecuta `.\venv\Scripts\python.exe -m streamlit run app/streamlit_app.py`. En `http://localhost:8000/docs` prueba `GET /clusters/Puebla` y `GET /municipios/Puebla?anio=2026`. El tablero abre en `http://localhost:8501`.
+
+La página web de resultados de Puebla está en `http://localhost:8000/resultados`. En EC2, abre `http://IP_PUBLICA:8000/resultados`.
 
 ### Fuentes y cobertura
 
@@ -115,7 +117,10 @@ streamlit run app/streamlit_app.py     # terminal 2  -> http://localhost:8501
 | η² y ARI sin variable de tamaño | Chequeo de si los grupos son solo tamaño |
 
 ## Gobernanza y ética
-- Solo datos agregados, sin información personal.
+
+- SIMA usa los cuadros estadísticos agregados publicados por SEGOB. La [ficha de la UPMRIP](https://portales.segob.gob.mx/es/PoliticaMigratoria/EvPerMigrIrreg) explica su origen administrativo y los resguardos en la publicación. Para una entidad pública, la [Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf) es la referencia si se llegaran a tratar datos personales. SIMA trabaja con los cuadros públicos agregados y no incorpora expedientes ni identificadores individuales.
+- Gemini recibe cifras agregadas y contexto público. Los secretos se guardan fuera de Git. En EC2, el archivo de configuración tiene permisos 600 y el acceso a S3 se realiza con el rol de instancia.
+- El control de sesgo compara los grupos con y sin peso nacional. Su ARI de 0.522 indica que esta variable sigue influyendo. La medición describe sensibilidad del agrupamiento, y no evalúa discriminación ni igualdad de acceso.
 - Lenguaje: "eventos registrados", sin asociar migración con delito.
 - La IA recibe únicamente estadísticas de grupo; su instrucción prohíbe inferir sobre personas o causas.
 - La interfaz muestra limitaciones y distingue datos sintéticos de reales.
@@ -126,7 +131,7 @@ streamlit run app/streamlit_app.py     # terminal 2  -> http://localhost:8501
 La [guía para el laboratorio AWS](docs/despliegue_aws.md) explica cómo configurar Google Gemini, subir los cuadros y el modelo a S3, cargar PostgreSQL y verificar FastAPI y Streamlit en EC2.
 
 1. EC2 Ubuntu **t3.small** o mayor. Security Group: 22 (solo tu IP), 8000 y 8501.
-2. Sube el repo (git clone o scp) a `/home/ubuntu/migra-clusters`.
+2. Sube el repo (git clone o scp) a `/home/ubuntu/SIMA`.
 3. `bash deploy/setup_ec2.sh` (instala PostgreSQL, crea el entorno, corre el pipeline y activa los servicios).
 4. Opcional: bucket S3 con rol IAM en la instancia y `S3_BUCKET` en `.env` para guardar `raw/`, `processed/` y `models/`.
 5. Verifica: `http://<IP>:8000/docs` y `http://<IP>:8501`.

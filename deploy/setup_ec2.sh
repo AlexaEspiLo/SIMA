@@ -3,7 +3,7 @@
 # Uso (desde la carpeta del repo en la instancia):  bash deploy/setup_ec2.sh
 set -euo pipefail
 
-REPO_DIR="$HOME/migra-clusters"
+REPO_DIR="$HOME/SIMA"
 DB_NAME="migra"
 DB_USER="migra"
 

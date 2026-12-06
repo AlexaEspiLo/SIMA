@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resultados de SIMA sobre los registros de eventos migratorios en Puebla.">
+  <title>Resultados de Puebla | SIMA</title>
+  <style>
+    :root { color-scheme: light; --ink: #192d28; --green: #184638; --muted: #4b625a; --line: #dce5de; --paper: #f4f6ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #c17732; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    header { background: var(--green); color: #f6faef; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid #fff4; }
+    nav strong { letter-spacing: .18em; }
+    nav a { font-size: .9rem; }
+    .hero { padding-block: clamp(2.3rem, 7vw, 5.4rem) clamp(2.6rem, 6vw, 4.6rem); }
+    .source { margin: 0 0 .6rem; color: #d0e5d2; font-size: .9rem; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 1rem; font: 500 clamp(2.6rem, 7vw, 5rem)/1.02 Georgia, serif; letter-spacing: -.045em; }
+    h2 { margin-bottom: .45rem; font: 500 clamp(1.55rem, 3vw, 2.25rem)/1.15 Georgia, serif; }
+    .lead { max-width: 57ch; margin: 0; color: #e1efe2; }
+    main { padding-block: 1.8rem 3.5rem; }
+    .panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.8rem); }
+    .highlights, .overview { display: grid; gap: 1rem; margin-bottom: 1rem; }
+    .highlights { grid-template-columns: repeat(3, 1fr); }
+    .overview { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+    .metric { margin: 0; color: var(--muted); font-size: .9rem; }
+    .value { display: block; color: var(--green); font: 500 clamp(1.9rem, 4vw, 3rem)/1.25 Georgia, serif; font-variant-numeric: tabular-nums; }
+    .detail { margin-bottom: 1.1rem; color: var(--muted); font-size: .91rem; }
+    .chart { list-style: none; margin: 0; padding: 0; }
+    .chart li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 4.1rem; align-items: center; gap: .65rem; margin: .85rem 0; }
+    .track { height: 1.05rem; background: #edf2eb; border-radius: 4px; }
+    .bar { display: block; height: 100%; background: #34725b; border-radius: 4px; }
+    .chart li:last-child .bar { background: #916034; }
+    .number { text-align: right; font-variant-numeric: tabular-nums; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { padding: .6rem .45rem; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); }
+    thead th { white-space: nowrap; }
+    th:first-child, td:first-child { padding-left: 0; }
+    th:last-child, td:last-child { padding-right: 0; }
+    .section-head { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+    select { margin-left: .35rem; border: 1px solid #80958a; border-radius: .35rem; padding: .35rem .55rem; background: #fff; color: var(--ink); font: inherit; }
+    .analysis { margin-top: 1rem; }
+    .references { padding-left: 1.25rem; }
+    button { border: 0; border-radius: .4rem; padding: .6rem .9rem; background: var(--green); color: white; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .7; cursor: wait; }
+    #analysis-status:not([hidden]), #analysis-output:not([hidden]) { margin: 1rem 0 0; }
+    #analysis-text { white-space: pre-line; }
+    footer { margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
+    #status { margin-bottom: 1rem; }
+    [role="alert"]:not([hidden]) { padding: .8rem 1rem; background: #fff1d8; color: #673b14; border-radius: .5rem; }
+    @media (max-width: 730px) { .overview { grid-template-columns: 1fr; } }
+    @media (max-width: 430px) { .highlights { grid-template-columns: 1fr; } .highlights .panel { padding-block: .65rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Navegación principal">
+        <strong>SIMA</strong>
+        <a id="dashboard" href="http://localhost:8501/">Tablero interactivo</a>
+      </nav>
+      <div class="hero">
+        <p class="source" id="source">Registros administrativos</p>
+        <h1>Resultados de Puebla</h1>
+        <p class="lead">Eventos migratorios registrados, cambios de grupo territorial y composición por sexo en los municipios de registro.</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="status" role="status">Cargando los resultados…</p>
+    <p id="warning" role="alert" hidden></p>
+    <div id="results" hidden>
+      <section class="highlights" aria-label="Indicadores del año más reciente">
+        <div class="panel"><p class="metric" id="latest-label">Eventos del último año comparable</p><strong class="value" id="latest"></strong></div>
+        <div class="panel"><p class="metric">Grupo territorial más reciente</p><strong class="value" id="cluster"></strong></div>
+        <div class="panel"><p class="metric">Mujeres en los registros del último año</p><strong class="value" id="women"></strong></div>
+      </section>
+      <div class="overview">
+        <section class="panel" aria-labelledby="volume-title">
+          <h2 id="volume-title">Eventos en el tiempo</h2>
+          <p class="detail" id="period"></p>
+          <ul class="chart" id="chart"></ul>
+          <p class="detail">La longitud de las barras muestra cuánto cambió el volumen registrado en la misma ventana de meses.</p>
+        </section>
+        <section class="panel" aria-labelledby="groups-title">
+          <h2 id="groups-title">Grupos por año</h2>
+          <p class="detail" id="model"></p>
+          <p>K-Means agrupa perfiles parecidos según cómo se distribuyen sus eventos entre meses, su proporción de mujeres y su peso en el total nacional. Sirve para encontrar periodos con perfiles similares y detectar cuáles merecen una comparación más detallada.</p>
+          <p class="detail" id="model-help"></p>
+          <p class="detail" id="group-example" hidden></p>
+          <div class="scroll">
+            <table aria-labelledby="groups-title">
+              <thead><tr><th scope="col">Año</th><th scope="col">Grupo</th><th scope="col">Uso en el modelo</th></tr></thead>
+              <tbody id="assignments"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="local-title">
+        <div class="section-head">
+          <div>
+            <h2 id="local-title">Municipios de registro</h2>
+            <p class="detail">Eventos por sexo registrado, ordenados por total.</p>
+          </div>
+          <label for="year">Año <select id="year"></select></label>
+        </div>
+        <p class="detail" id="municipal-coverage" hidden></p>
+        <p id="municipal-status" role="status" hidden></p>
+        <div class="scroll" id="municipal-table" hidden>
+          <table aria-labelledby="local-title">
+            <thead><tr><th scope="col">Municipio</th><th scope="col" class="number">Hombres</th><th scope="col" class="number">Mujeres</th><th scope="col" class="number">Total</th><th scope="col" class="number">% mujeres</th></tr></thead>
+            <tbody id="municipalities"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">Resultados y política migratoria</h2>
+        <p>Los conteos reflejan procedimientos registrados por la autoridad. La cobertura de las verificaciones, las sedes de trámite y los criterios de registro pueden influir en lo que vemos. Para evaluar su relación con una medida específica, harían falta registros de esa medida por fecha, lugar y población atendida.</p>
+        <p class="detail">El INM documentó una verificación coordinada con la policía municipal en Ciudad Serdán en marzo de 2024. El informe federal del Pacto Mundial 2024–2025 también documenta acciones de alojamiento y asesoría legal. Cada fuente describe una actividad distinta y el cuadro 3.2 no permite vincularlas con los cambios de Puebla.</p>
+        <ul class="references">
+          <li><a href="https://www.gob.mx/inm/prensa/rescate-humanitario-de-221-personas-migrantes-en-una-casa-en-el-estado-de-puebla?idiom=es-MX">[1] Comunicado del INM sobre Ciudad Serdán</a></li>
+          <li><a href="https://portales.segob.gob.mx/work/models/PoliticaMigratoria/Documentos/Informe_PMM_2025.pdf#page=40">[2] Informe Ejecutivo del Pacto Mundial 2024–2025</a></li>
+        </ul>
+        <button id="generate-analysis" type="button">Generar análisis con Gemini</button>
+        <p id="analysis-status" role="status" hidden></p>
+        <div id="analysis-output" hidden>
+          <h3>Análisis generado por Google Gemini</h3>
+          <p id="analysis-text"></p>
+          <p class="detail">Contrasta la interpretación con las cifras y las fuentes de esta página.</p>
+        </div>
+      </section>
+
+      <footer>
+        Los registros corresponden a eventos administrativos y pueden incluir varios eventos de una misma persona. El municipio indica dónde se registró el procedimiento. Los grupos describen similitudes de perfil. Las cifras de un año con cobertura parcial pueden actualizarse.
+      </footer>
+    </div>
+  </main>
+  <script>
+    const element = (id) => document.getElementById(id);
+    const number = new Intl.NumberFormat('es-MX');
+    const percent = new Intl.NumberFormat('es-MX', {style: 'percent', maximumFractionDigits: 1});
+    const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+    const dashboard = new URL(window.location.href);
+    dashboard.port = '8501';
+    dashboard.pathname = '/';
+    dashboard.search = '';
+    element('dashboard').href = dashboard.href;
+
+    async function data(path) {
+      const response = await fetch(path, {signal: AbortSignal.timeout(12000)});
+      if (!response.ok) throw new Error('La consulta devolvió HTTP ' + response.status);
+      return response.json();
+    }
+
+    function appendRow(body, values, numericColumns = false) {
+      const row = body.insertRow();
+      values.forEach((value, index) => {
+        const cell = document.createElement(index === 0 ? 'th' : 'td');
+        if (index === 0) cell.scope = 'row';
+        if (index > 0 && numericColumns) cell.className = 'number';
+        cell.textContent = value;
+        row.append(cell);
+      });
+    }
+
+    let requestId = 0;
+    async function showMunicipalities(year, latestYear) {
+      const current = ++requestId;
+      const notice = element('municipal-status');
+      const coverage = element('municipal-coverage');
+      coverage.hidden = true;
+      const table = element('municipal-table');
+      table.hidden = true;
+      notice.hidden = false;
+      notice.textContent = 'Cargando municipios…';
+      try {
+        const result = await data('/municipios/Puebla?anio=' + encodeURIComponent(year));
+        const totals = new Map();
+        for (const {municipio, sexo, eventos} of result.registros) {
+          const row = totals.get(municipio) || {municipio, women: 0, men: 0, total: 0};
+          row.total += eventos;
+          if (sexo === 'Mujer') row.women += eventos;
+          if (sexo === 'Hombre') row.men += eventos;
+          totals.set(municipio, row);
+        }
+        const rows = [...totals.values()].sort((a, b) => b.total - a.total || a.municipio.localeCompare(b.municipio, 'es'));
+        if (year === latestYear) {
+          const all = rows.reduce((sum, row) => sum + row.total, 0);
+          const women = rows.reduce((sum, row) => sum + row.women, 0);
+          element('women').textContent = all ? percent.format(women / all) : 'Sin datos';
+        }
+        if (current !== requestId) return;
+        element('municipalities').replaceChildren();
+        for (const row of rows) {
+          appendRow(element('municipalities'), [row.municipio, number.format(row.men), number.format(row.women),
+            number.format(row.total), row.total ? percent.format(row.women / row.total) : '—'], true);
+        }
+        if (year === 2023 && rows.length === 1 && rows[0].municipio === 'Puebla, Pue.' && rows[0].total === 4611) {
+          const source = document.createElement('a');
+          source.href = 'https://portales.segob.gob.mx/es/PoliticaMigratoria/Cuadros_MyH?Anual=2023&Secc=3';
+          source.textContent = 'Consultar el cuadro 3.2 de 2023';
+          coverage.replaceChildren('La fuente concentra los 4,611 eventos de enero a septiembre de 2023 en el municipio de Puebla, donde se registró el procedimiento. La tabla no informa por dónde transitaron las personas. ', source);
+          coverage.hidden = false;
+        }
+        table.hidden = rows.length === 0;
+        notice.hidden = rows.length > 0;
+        if (!rows.length) notice.textContent = 'No hay desglose municipal para este año.';
+      } catch {
+        if (year === latestYear) element('women').textContent = 'Sin datos';
+        if (current !== requestId) return;
+        notice.textContent = 'No se pudo consultar el desglose municipal. Selecciona otro año o vuelve a cargar la página.';
+
+      }
+    }
+
+    async function showResults() {
+      const [summary, assignments] = await Promise.all([data('/resumen'), data('/clusters/Puebla')]);
+      if (!assignments.length) throw new Error('Sin asignaciones');
+      if (summary.origen_datos === 'real') {
+        element('source').textContent = 'Unidad de Política Migratoria · Cuadro 3.2';
+      } else {
+        element('warning').hidden = false;
+        element('warning').textContent = 'Esta página muestra datos de prueba. Usa los registros oficiales para la presentación.';
+      }
+      const latest = assignments[assignments.length - 1];
+      const comparable = summary.meses_comparables || months.map((_, index) => index + 1);
+      const period = comparable.every((month, index) => index === 0 || month === comparable[index - 1] + 1)
+        ? months[comparable[0] - 1] + ' a ' + months[comparable[comparable.length - 1] - 1]
+        : comparable.map((month) => months[month - 1]).join(', ');
+      element('period').textContent = 'Periodo comparable: ' + period + ' de cada año.';
+      element('latest-label').textContent = 'Eventos de ' + latest.anio;
+      element('latest').textContent = latest.eventos_anio === null ? 'Sin datos' : number.format(latest.eventos_anio);
+      element('cluster').textContent = 'Grupo ' + latest.cluster;
+      element('women').textContent = '…';
+      const model = ['agrupamiento K-Means'];
+      if (Number.isInteger(summary.k)) model.push(summary.k + ' grupos');
+      if (Number.isFinite(summary.silhouette)) model.push('silueta ' + summary.silhouette.toFixed(3));
+      element('model').textContent = model.join(' · ') + '.';
+      const help = ['Los años de entrenamiento sirven para definir los grupos. Los años de comparación se asignan a esos mismos perfiles. Los números de grupo son identificadores.'];
+      if (Number.isFinite(summary.silhouette)) {
+        help.push('La silueta mide cuán separados están los grupos. Los valores cercanos a cero indican que varios perfiles se parecen a grupos vecinos.');
+      }
+      element('model-help').textContent = help.join(' ');
+      const sameGroup = assignments.slice(1).map((row, index) => [assignments[index], row])
+        .find(([a, b]) => a.cluster === b.cluster && b.anio === a.anio + 1 &&
+          a.eventos_anio > 0 && b.eventos_anio !== null && b.eventos_anio < a.eventos_anio);
+      if (sameGroup) {
+        const [a, b] = sameGroup;
+        const note = element('group-example');
+        note.textContent = 'De ' + a.anio + ' a ' + b.anio + ', Puebla pasó de ' +
+          number.format(a.eventos_anio) + ' a ' + number.format(b.eventos_anio) +
+          ' eventos y conservó el grupo ' + b.cluster +
+          '. Esto muestra que un cambio de volumen puede coexistir con un perfil parecido.';
+        note.hidden = false;
+      }
+      const max = Math.max(1, ...assignments.map((row) => row.eventos_anio || 0));
+
+      for (const row of assignments) {
+        const item = document.createElement('li');
+        const label = document.createElement('span');
+        const track = document.createElement('span');
+        const bar = document.createElement('span');
+        const value = document.createElement('span');
+        label.textContent = row.anio;
+        track.className = 'track';
+        track.setAttribute('aria-hidden', 'true');
+        bar.className = 'bar';
+        bar.style.width = 100 * (row.eventos_anio || 0) / max + '%';
+        track.append(bar);
+        value.className = 'number';
+        value.textContent = row.eventos_anio === null ? '—' : number.format(row.eventos_anio);
+        item.append(label, track, value);
+        element('chart').append(item);
+        appendRow(element('assignments'), [row.anio, 'Grupo ' + row.cluster,
+          row.split === 'entrenamiento' ? 'Entrenamiento' : 'Comparación']);
+        element('year').add(new Option(row.anio, row.anio));
+      }
+
+      element('year').value = latest.anio;
+      element('year').addEventListener('change', (event) => showMunicipalities(Number(event.target.value), latest.anio));
+      element('results').hidden = false;
+      element('status').hidden = true;
+      await showMunicipalities(latest.anio, latest.anio);
+    }
+
+
+    element('generate-analysis').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      const status = element('analysis-status');
+      button.disabled = true;
+      status.hidden = false;
+      status.textContent = 'Consultando a Gemini…';
+      try {
+        const response = await fetch('/resultados/analisis', {
+          method: 'POST', signal: AbortSignal.timeout(50000),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          status.textContent = result.detail || 'El análisis no está disponible.';
+          return;
+        }
+        element('analysis-text').textContent = result.analisis;
+        element('analysis-output').hidden = false;
+        status.textContent = 'Análisis disponible.';
+        button.hidden = true;
+      } catch {
+        status.textContent = 'No se pudo consultar a Gemini. Vuelve a intentarlo en unos momentos.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    showResults().catch(() => {
+      element('status').textContent = 'No se pudieron cargar los resultados de Puebla. Vuelve a cargar la página en unos momentos.';
+    });
+  </script>
+</body>
+</html>

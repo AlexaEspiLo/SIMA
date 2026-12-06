@@ -6,13 +6,16 @@ Documentación interactiva automática: http://localhost:8000/docs
 import json
 import os
 from contextlib import asynccontextmanager
+from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import List, Optional
 
 import joblib
 import pandas as pd
 import requests
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -68,6 +71,11 @@ async def bitacora(request: Request, call_next):
 def _resumen() -> dict:
     ruta = ARTEFACTOS / "summary.json"
     return json.loads(ruta.read_text()) if ruta.exists() else {}
+
+
+@app.get("/resultados", response_class=FileResponse, include_in_schema=False)
+def pagina_resultados():
+    return FileResponse(Path(__file__).with_name("resultados.html"), media_type="text/html")
 
 
 @app.get("/health")
@@ -192,18 +200,15 @@ def _plantilla(cluster: int, perfil: dict, entidades: list) -> str:
     return texto + " Son eventos registrados por la autoridad, no una medición del flujo real."
 
 
-def _explicar_con_llm(cluster: int, perfil: dict, entidades: list) -> Optional[str]:
+def _generar_con_gemini(sistema: str, datos: str, modelo: str) -> Optional[str]:
     llave = os.getenv("GEMINI_API_KEY")
     if not llave:
         return None
     try:
-        modelo = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
-        datos = json.dumps({"grupo": cluster, "perfil": perfil, "entidades_ejemplo": entidades[:10]},
-                           ensure_ascii=False)
         respuesta = requests.post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
             headers={"x-goog-api-key": llave}, timeout=(4, 35), allow_redirects=False,
-            json={"systemInstruction": {"parts": [{"text": SISTEMA_LLM}]},
+            json={"systemInstruction": {"parts": [{"text": sistema}]},
                   "contents": [{"role": "user", "parts": [{"text": datos}]}]},
         )
         respuesta.raise_for_status()
@@ -225,8 +230,86 @@ def explicar(entrada: ExplainIn, db: Session = Depends(get_db)):
     ultimo = db.execute(select(Asignacion.anio).order_by(Asignacion.anio.desc()).limit(1)).scalar()
     ents = db.execute(select(Asignacion.entidad).where(
         Asignacion.cluster == entrada.cluster, Asignacion.anio == ultimo)).scalars().all()
-    texto = _explicar_con_llm(entrada.cluster, perfil, ents)
+    datos = json.dumps({"grupo": entrada.cluster, "perfil": perfil, "entidades_ejemplo": ents[:10]},
+                       ensure_ascii=False)
+    modelo = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+    texto = _generar_con_gemini(SISTEMA_LLM, datos, modelo)
     if texto:
         return ExplainOut(cluster=entrada.cluster, explicacion=texto, fuente="llm")
     return ExplainOut(cluster=entrada.cluster, explicacion=_plantilla(entrada.cluster, perfil, ents),
                       fuente="plantilla")
+
+
+SISTEMA_ANALISIS_PUEBLA = (
+    "Redacta en español claro un análisis de Puebla de 160 a 220 palabras, en tres párrafos "
+    "de texto plano: resultados observados, contexto gubernamental documentado y cómo "
+    "investigar la relación. Usa únicamente el JSON suministrado. En la primera oración, "
+    "nombra explícitamente la ventana de meses comunes de cada año. Todos los conteos "
+    "dados corresponden a esa ventana; evita las expresiones volumen anual y total anual. "
+    "Escribe los conteos como enteros sin decimales. Compara volumen y "
+    "asignaciones de K-Means, explica la silueta y respalda la lectura con al menos un "
+    "dato mensual de Puebla o de los perfiles de entrenamiento. Distingue esos dos tipos "
+    "de datos y aclara que los números de grupo son etiquetas. Menciona las fuentes como "
+    "[1] y [2] al usar su contexto. Una acción oficial documentada ofrece contexto, pero "
+    "no está enlazada con los eventos individuales del cuadro ni demuestra causalidad. "
+    "No atribuyas cambios a partidos, funcionarios, programas u operativos. No presupongas "
+    "qué municipio detectó a las personas, no inventes fechas, causas ni cifras, y no "
+    "interpretes estos conteos como personas únicas, flujo real ni medición del éxito de una política. "
+    "Indica qué datos de operativos y de sedes de registro permitirían contrastar una hipótesis."
+)
+
+CONTEXTO_PUEBLA = [
+    {"referencia": "[1] INM, comunicado del 12 de marzo de 2024",
+     "hecho": "El INM informó una acción de verificación coordinada con la policía municipal de Ciudad Serdán, Puebla."},
+    {"referencia": "[2] UPMRIP, Informe Ejecutivo del Pacto Mundial 2024–2025",
+     "hecho": "El informe reúne acciones de distintos ámbitos, entre ellas servicios básicos, "
+              "alojamiento y asesoría legal. Sus acciones son una unidad distinta de los "
+              "procedimientos migratorios que cuenta el cuadro 3.2."},
+]
+BLOQUEO_ANALISIS = Lock()
+
+
+@lru_cache(maxsize=1)
+def _analisis_puebla_en_cache(datos: str, modelo: str) -> str:
+    texto = _generar_con_gemini(SISTEMA_ANALISIS_PUEBLA, datos, modelo)
+    if not texto:
+        raise HTTPException(503, "Gemini no pudo generar el análisis. Intenta de nuevo más tarde.")
+    return texto
+
+
+@app.post("/resultados/analisis")
+def analisis_puebla(db: Session = Depends(get_db)):
+    if not os.getenv("GEMINI_API_KEY"):
+        raise HTTPException(503, "Gemini está pendiente de configuración en el servidor.")
+    resumen_modelo = _resumen()
+    if resumen_modelo.get("origen_datos") != "real":
+        raise HTTPException(409, "El análisis gubernamental requiere resultados con datos oficiales.")
+    meses = resumen_modelo.get("meses_comparables", list(range(1, 13)))
+    asignaciones = [AsignacionOut.model_validate(f).model_dump(exclude={"eventos_anio"})
+                    | {"eventos_periodo_comparable": int(f.eventos_anio)}
+                    for f in cluster_de_entidad("Puebla", db) if f.eventos_anio is not None]
+    ids = sorted({fila["cluster"] for fila in asignaciones})
+    perfiles_modelo = [
+        {"grupo": perfil["cluster"],
+         "proporciones_mensuales_entrenamiento": {
+             clave: valor for clave, valor in perfil.items()
+             if clave.startswith("mes_") and int(clave[-2:]) in meses and valor is not None}}
+        for perfil in perfiles(db)["perfiles"] if perfil["cluster"] in ids
+    ]
+    serie = [{"anio": fila["anio"], "mes": fila["mes"], "eventos": int(fila["eventos"])}
+             for fila in estacionalidad("Puebla", db)["serie"] if fila["mes"] in meses]
+    datos = json.dumps({
+        "meses_comparables": meses,
+        "entrenado_hasta": resumen_modelo.get("train_end"),
+        "grupos": resumen_modelo.get("k"),
+        "silueta": resumen_modelo.get("silhouette"),
+        "asignaciones_puebla": asignaciones,
+        "eventos_mensuales_puebla": serie,
+        "perfiles_promedio_de_entrenamiento": perfiles_modelo,
+        "contexto_documentado": CONTEXTO_PUEBLA,
+    }, ensure_ascii=False, sort_keys=True)
+    db.close()
+    modelo = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+    with BLOQUEO_ANALISIS:
+        texto = _analisis_puebla_en_cache(datos, modelo)
+    return {"fuente": "llm", "analisis": texto}

@@ -4,9 +4,9 @@ After=network.target postgresql.service
 
 [Service]
 User=ubuntu
-WorkingDirectory=/home/ubuntu/migra-clusters
-EnvironmentFile=/home/ubuntu/migra-clusters/.env
-ExecStart=/home/ubuntu/migra-clusters/venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8000
+WorkingDirectory=/home/ubuntu/SIMA
+EnvironmentFile=/home/ubuntu/SIMA/.env
+ExecStart=/home/ubuntu/SIMA/venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8000
 Restart=always
 RestartSec=3
 

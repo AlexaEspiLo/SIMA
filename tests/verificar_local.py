@@ -1,6 +1,8 @@
 """Prueba integral con SQLite ya cargada. Ejecutar desde la raíz con python -m tests.verificar_local."""
+import csv
 import os
 import socket
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -9,9 +11,29 @@ import requests
 import uvicorn
 from streamlit.testing.v1 import AppTest
 from api.main import app
+from etl.cuadro32 import leer_cuadro
+
+
+def verificar_conciliacion_invalida():
+    original = Path("data/raw/cuadro32/cuadro_3_2_2023.csv")
+    with original.open(encoding="utf-8-sig", newline="") as archivo:
+        filas = list(csv.reader(archivo))
+    puebla = next(fila for fila in filas if len(fila) > 2 and fila[1].strip() == "Puebla, Pue.")
+    puebla[2] = str(int("".join(puebla[2].split())) + 1)
+    with tempfile.TemporaryDirectory() as temporal:
+        alterado = Path(temporal) / original.name
+        with alterado.open("w", encoding="utf-8", newline="") as archivo:
+            csv.writer(archivo).writerows(filas)
+        try:
+            leer_cuadro(alterado)
+        except ValueError as exc:
+            assert "los conteos no concilian" in str(exc), str(exc)
+        else:
+            raise AssertionError("El ETL no detectó el conteo municipal alterado")
 
 
 def main():
+    verificar_conciliacion_invalida()
     # Un puerto efímero permite comprobar la aplicación sin interrumpir otra sesión.
     with socket.socket() as escucha:
         escucha.bind(("127.0.0.1", 0))
@@ -33,6 +55,9 @@ def main():
                 return respuesta.json()
 
             assert consultar("/health")["modelo_cargado"]
+            pagina = requests.get(url + "/resultados", timeout=20)
+            pagina.raise_for_status()
+            assert "Resultados de Puebla" in pagina.text
             resumen = consultar("/resumen")
             asignaciones = consultar("/clusters/Puebla")
             for fila in asignaciones:
@@ -61,7 +86,10 @@ def main():
             interfaz = AppTest.from_file(str(tablero), default_timeout=600).run()
             assert not interfaz.exception and not interfaz.error, (list(interfaz.exception), list(interfaz.error))
             assert any(control.label == "Municipio de registro" for control in interfaz.selectbox)
-            print("API, OpenAPI, inferencia, conciliación de Puebla y tablero verificados.")
+            assert any(control.label == "Municipio para revisar" for control in interfaz.selectbox)
+            assert any("Volver a resultados" in bloque.value for bloque in interfaz.markdown)
+            assert any("Puebla para la toma de decisiones" in titulo.value for titulo in interfaz.subheader)
+            print("API, OpenAPI, inferencia, control de conciliación y navegación del tablero verificados.")
             print(asignaciones)
         finally:
             servidor.should_exit = True

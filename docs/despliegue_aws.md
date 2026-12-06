@@ -22,8 +22,8 @@ A partir de aquí ejecuta los bloques en **la terminal Ubuntu de EC2**. La ruta 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git python3-venv postgresql libpq-dev
-git clone https://github.com/AlexaEspiLo/SIMA.git /home/ubuntu/migra-clusters
-cd /home/ubuntu/migra-clusters
+git clone https://github.com/AlexaEspiLo/SIMA.git /home/ubuntu/SIMA
+cd /home/ubuntu/SIMA
 python3 -m venv venv
 venv/bin/python -m pip install --upgrade pip
 venv/bin/python -m pip install -r requirements.txt
@@ -46,11 +46,12 @@ chmod 600 .env
 nano .env
 ```
 
-Completa estos valores en el editor. Sustituye la contraseña, la clave y el nombre del bucket. Usa la región real. Si la contraseña incluye caracteres reservados en una URL, codifícalos en la cadena de conexión.
+Completa estos valores en el editor. En RESULTS_URL sustituye IP_PUBLICA por la dirección que abrirá el navegador del evaluador. Autoriza el puerto 8000 desde la red de la demostración. Sustituye la contraseña, la clave y el nombre del bucket. Usa la región real. Si la contraseña incluye caracteres reservados en una URL, codifícalos en la cadena de conexión.
 
 ```dotenv
 DATABASE_URL=postgresql+psycopg2://migra:TU_PASSWORD@127.0.0.1:5432/migra
 API_URL=http://127.0.0.1:8000
+RESULTS_URL=http://IP_PUBLICA:8000/resultados
 GEMINI_API_KEY=TU_CLAVE
 GEMINI_MODEL=gemini-3.5-flash-lite
 AWS_REGION=us-east-1

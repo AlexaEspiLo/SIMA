@@ -5,6 +5,7 @@ Arranque local:  streamlit run app/streamlit_app.py
 """
 import os
 import sys
+from html import escape
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,7 @@ from ml.geo import COORDS  # noqa: E402
 
 load_dotenv()
 API = os.getenv("API_URL", "http://localhost:8000")
+RESULTADOS = os.getenv("RESULTS_URL") or "http://localhost:8000/resultados"
 MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 
 st.set_page_config(page_title="Tipologías de eventos migratorios", page_icon="🗺️", layout="wide")
@@ -37,6 +39,17 @@ def post(ruta, cuerpo):
     return r.json()
 
 
+def tabla_municipal(entidad, anio):
+    detalle = pd.DataFrame(get(f"/municipios/{entidad}", anio=int(anio))["registros"])
+    if detalle.empty:
+        return pd.DataFrame(columns=["Hombre", "Mujer", "Total", "% mujeres"])
+    tabla = detalle.pivot(index="municipio", columns="sexo", values="eventos").fillna(0)
+    tabla = tabla.reindex(columns=["Hombre", "Mujer"], fill_value=0)
+    tabla["Total"] = tabla.sum(axis=1)
+    tabla["% mujeres"] = (100 * tabla["Mujer"] / tabla["Total"].replace(0, np.nan)).round(1)
+    return tabla.sort_values("Total", ascending=False)
+
+
 try:
     salud = get("/health")
     resumen = get("/resumen")
@@ -45,6 +58,12 @@ except Exception as e:
     st.stop()
 
 st.title("🗺️ Tipologías territoriales de los eventos migratorios irregulares registrados en México")
+st.markdown(
+    f'<a href="{escape(RESULTADOS, quote=True)}" target="_self" '
+    'style="display:inline-block;padding:.4rem .75rem;border:1px solid currentColor;'
+    'border-radius:.5rem;font-weight:600;text-decoration:none">← Volver a resultados</a>',
+    unsafe_allow_html=True,
+)
 st.caption("Aprendizaje no supervisado sobre registros administrativos de la Unidad de Política Migratoria. "
            "Enfoque: Equidad social y de género. Foco de lectura: Puebla.")
 if salud.get("origen_datos") != "real":
@@ -60,8 +79,8 @@ with st.sidebar:
     st.caption("**Cómo leer esto:** los eventos son registros de la autoridad, no el flujo real de personas. "
                "Los grupos describen perfiles (proporciones), no tamaños.")
 
-t1, t2, t3, t4, t5 = st.tabs(["1. Contexto", "2. Mapa de tipologías", "3. Perfiles y equidad",
-                              "4. Cambio de régimen", "5. Asistente de interpretación"])
+t1, t2, t3, t4, t5, caso = st.tabs(["1. Contexto", "2. Mapa de tipologías", "3. Perfiles y equidad",
+                              "4. Cambio de régimen", "5. Asistente de interpretación", "Caso Puebla"])
 
 with t1:
     st.subheader("Serie histórica nacional de eventos registrados")
@@ -112,14 +131,11 @@ with t3:
                                   labels=dict(x="Mes", y="Grupo", color="% del periodo")),
                         use_container_width=True)
     eq = [c for c in ("share_mujeres", "share_menores", "share_nacional") if c in perf.columns]
-    detalle = pd.DataFrame(get(f"/municipios/{entidad_foco}", anio=int(anio))["registros"])
-    if not detalle.empty:
+    tabla = tabla_municipal(entidad_foco, anio)
+    if not tabla.empty:
         st.subheader(f"Eventos por municipio y sexo en {entidad_foco}, {anio}")
         st.caption("Municipio donde se registró el procedimiento. Periodo común: " + ", ".join(MESES[m-1] for m in comunes))
-        tabla = detalle.pivot(index="municipio", columns="sexo", values="eventos").fillna(0)
-        tabla["Total"] = tabla.sum(axis=1)
-        tabla["% mujeres"] = (100 * tabla["Mujer"] / tabla["Total"].replace(0, np.nan)).round(1)
-        st.dataframe(tabla.sort_values("Total", ascending=False))
+        st.dataframe(tabla)
         municipio = st.selectbox("Municipio de registro", tabla.index)
         st.bar_chart(tabla.loc[municipio, ["Hombre", "Mujer"]])
     if eq:
@@ -177,6 +193,62 @@ with t5:
                            else "Explicación de plantilla. El servicio de IA no produjo esta respuesta.")
             except Exception as e:
                 st.error(f"No se pudo generar la explicación: {e}")
+
+
+with caso:
+    st.subheader("Puebla para la toma de decisiones")
+    st.caption("Selecciona el año en la barra lateral. El caso usa siempre Puebla.")
+    datos_puebla = asign_all.loc[asign_all["entidad"] == "Puebla"].set_index("anio")
+    if anio not in datos_puebla.index:
+        st.info("Puebla no tiene una asignación para el periodo seleccionado.")
+    else:
+        periodo = datos_puebla.loc[anio]
+        previo = datos_puebla.loc[datos_puebla.index < anio].sort_index()
+        total = int(periodo["eventos_anio"])
+        grupo = int(periodo["cluster"])
+        serie_puebla = pd.DataFrame(get("/seasonality/Puebla")["serie"])
+        mensual = serie_puebla.loc[(serie_puebla["anio"] == anio) & serie_puebla["mes"].isin(comunes)]
+        pico = mensual.loc[mensual["eventos"].idxmax()]
+        mes_pico = MESES[int(pico["mes"]) - 1]
+
+        st.markdown("#### 1. Observa el cambio")
+        total_col, mes_col, grupo_col = st.columns(3)
+        total_col.metric("Eventos registrados", f"{total:,}")
+        mes_col.metric("Mes con más registros", mes_pico)
+        grupo_col.metric("Grupo territorial", str(grupo))
+        st.caption(f"{int(pico['eventos']):,} eventos en {mes_pico}, "
+                   f"{100 * pico['eventos'] / total:.1f} % del periodo comparable.")
+        if not previo.empty:
+            referencia = previo.iloc[-1]
+            st.write(f"En {previo.index[-1]}, Puebla registró {int(referencia['eventos_anio']):,} eventos "
+                     f"y quedó en el grupo {int(referencia['cluster'])}. "
+                     "El grupo resume similitudes del perfil y ayuda a decidir qué meses revisar.")
+        st.plotly_chart(px.bar(mensual, x="mes", y="eventos",
+                               labels={"mes": "Mes", "eventos": "Eventos registrados"}),
+                        use_container_width=True)
+
+        st.markdown("#### 2. Revisa la sede y el desglose por sexo")
+        sedes = tabla_municipal("Puebla", anio)
+        sedes = sedes.loc[sedes["Total"] > 0]
+        if sedes.empty:
+            st.info("Este periodo no tiene desglose municipal disponible.")
+        else:
+            sede = st.selectbox("Municipio para revisar", sedes.index)
+            fila = sedes.loc[sede]
+            st.write(f"**{sede}** registró **{int(fila['Total']):,} eventos** en el periodo, "
+                     f"de los cuales **{int(fila['Mujer']):,}** fueron registros de mujeres "
+                     f"(**{fila['% mujeres']:.1f} %**).")
+            st.caption("El municipio identifica la sede o el inicio del procedimiento. "
+                       "El porcentaje usa como denominador todos los eventos de esa sede en el periodo.")
+
+        st.markdown("#### 3. Contrasta antes de decidir")
+        st.markdown(
+            "- **Recursos.** Compara el mes y la sede con turnos disponibles y carga de trabajo.\n"
+            "- **Atención humanitaria.** Contrasta con ocupación de albergues, solicitudes de atención y capacidad.\n"
+            "- **Coordinación entre estados.** Usa el mapa para encontrar perfiles parecidos y verifica "
+            "las derivaciones con los equipos locales antes de coordinar una respuesta."
+        )
+
 
 st.markdown("---")
 st.caption("Limitaciones: son registros administrativos de eventos de detección. Dependen de la actividad "
