@@ -82,6 +82,38 @@ def main():
             respuesta = requests.post(url + "/predict", json={"features": entrada}, timeout=20)
             respuesta.raise_for_status()
             assert respuesta.json()["cluster"] == referencia["cluster"]
+            auditoria = {item["k"]: item for item in resumen["auditoria_kmeans"]}
+            assert {4, 5, 8}.issubset(auditoria)
+            final = auditoria[resumen["k"]]
+            assert sum(g["observaciones"] for g in final["grupos"]) == resumen["n_entrenamiento"]
+            tabla_pares = pd.DataFrame(consultar("/clusters")).pivot(index="entidad", columns="anio", values="cluster")
+            cohortes = tabla_pares[[2023, 2024, 2025, 2026]].dropna()
+            for fila in final["transiciones"]:
+                a, b = fila["anio_ref"], fila["anio"]
+                par = tabla_pares[[a, b]].dropna()
+                assert (fila["comparables"], fila["cambios"]) == (len(par), int(par[a].ne(par[b]).sum()))
+                assert (fila["cohorte"], fila["cambios_cohorte"]) == (
+                    len(cohortes), int(cohortes[a].ne(cohortes[b]).sum()),
+                )
+            assert any(fila["es_linea_base"] and fila["anio_ref"] == 2023 and fila["anio"] == 2024
+                       for fila in final["transiciones"])
+
+            desglose = pd.read_csv("data/processed/municipios.csv")
+            umbral = consultar("/municipios/Puebla?anio=2026")["umbral_base_baja"]
+            for anio in (2023, 2024, 2025, 2026):
+                mapa = pd.DataFrame(consultar(f"/clusters?anio={anio}"))[["entidad", "cluster"]]
+                registros = desglose.loc[desglose.anio.eq(anio) & desglose.mes.isin(resumen["meses_comparables"])
+                                         & desglose.sexo.isin(["Mujer", "Hombre"])]
+                regiones = registros.merge(mapa, on="entidad")
+                totales = regiones.groupby("cluster").eventos.sum()
+                mujeres = regiones.loc[regiones.sexo == "Mujer"].groupby("cluster").eventos.sum()
+                equidad = consultar(f"/equidad/grupos?anio={anio}")
+                assert equidad["umbral_base_baja"] == umbral
+                assert {fila["grupo"] for fila in equidad["grupos"]} == set(mapa["cluster"])
+                for fila in equidad["grupos"]:
+                    grupo = fila["grupo"]
+                    assert fila["eventos_con_sexo"] == int(totales.get(grupo, 0))
+                    assert fila["eventos_mujeres"] == int(mujeres.get(grupo, 0))
             tablero = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
             interfaz = AppTest.from_file(str(tablero), default_timeout=600).run()
             assert not interfaz.exception and not interfaz.error, (list(interfaz.exception), list(interfaz.error))
@@ -90,19 +122,28 @@ def main():
             assert any("Volver a resultados" in bloque.value for bloque in interfaz.markdown)
             assert any("Puebla para la toma de decisiones" in titulo.value for titulo in interfaz.subheader)
             tablas = [tabla.value for tabla in interfaz.dataframe]
-            assert list(tablas[0].columns) == [
+            assert any(list(tabla.columns) == [
                 "Entidad federativa", "Grupo asignado", "Uso del año", "Eventos registrados",
-            ]
-            assert tablas[1].index.name == "Municipio de registro"
-            assert "% de eventos de mujeres" in tablas[1].columns
-            assert "Método de agrupación" in tablas[2].columns
-            assert list(tablas[3].columns) == [
+            ] for tabla in tablas)
+            municipal = next(tabla for tabla in tablas if tabla.index.name == "Municipio de registro")
+            assert "% de eventos de mujeres" in municipal and "Base del porcentaje" in municipal
+            assert municipal.loc[municipal["Total de eventos"].between(1, umbral - 1),
+                                 "Base del porcentaje"].eq("Pocos eventos").all()
+            assert any("Método de agrupación" in tabla.columns for tabla in tablas)
+            assert any({"Eventos de mujeres", "Eventos con sexo registrado"}.issubset(tabla.columns)
+                       for tabla in tablas)
+            assert any("Cohorte fija (cambios / total)" in tabla.columns for tabla in tablas)
+
+            def tabla_cambios():
+                return next(tabla.value for tabla in interfaz.dataframe if "¿Cambió de grupo?" in tabla.value)
+
+            assert list(tabla_cambios().columns) == [
                 "Entidad federativa", "Año de referencia", "Grupo de referencia",
                 "Año comparado", "Grupo del año comparado", "¿Cambió de grupo?",
             ]
-            assert set(tablas[3]["¿Cambió de grupo?"]) == {"Sí"}
+            assert set(tabla_cambios()["¿Cambió de grupo?"]) == {"Sí"}
             interfaz.checkbox[0].uncheck().run()
-            assert set(interfaz.dataframe[3].value["¿Cambió de grupo?"]) == {"Sí", "No"}
+            assert set(tabla_cambios()["¿Cambió de grupo?"]) == {"Sí", "No"}
             for anio, actual, anio_ref, previo in [
                 (2026, "293", 2025, "867"), (2025, "867", 2024, "7,401"),
             ]:

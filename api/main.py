@@ -16,7 +16,7 @@ import pandas as pd
 import requests
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from api.db import SessionLocal, get_db
@@ -28,6 +28,7 @@ from ml.geo import normalizar_entidad
 
 ARTEFACTOS = Path(os.getenv("ARTIFACTS_DIR", "ml/artifacts"))
 PROCESADO = Path("data/processed")
+UMBRAL_BASE_BAJA = 30
 
 SISTEMA_LLM = (
     "Eres un analista de datos que explica resultados de agrupamiento a tomadores de decisiones "
@@ -167,7 +168,37 @@ def municipios(entidad: str, anio: int, db: Session = Depends(get_db)):
     consulta = (select(r.municipio, r.sexo, func.sum(r.eventos).label("eventos"))
                 .where(r.entidad == ent, r.anio == anio, r.mes.in_(meses))
                 .group_by(r.municipio, r.sexo).order_by(r.municipio, r.sexo))
-    return {"meses": meses, "registros": [dict(f) for f in db.execute(consulta).mappings()]}
+    return {"meses": meses, "umbral_base_baja": UMBRAL_BASE_BAJA,
+            "registros": [dict(f) for f in db.execute(consulta).mappings()]}
+
+
+
+@app.get("/equidad/grupos")
+def equidad_por_grupo(anio: int, db: Session = Depends(get_db)):
+    """Suma eventos con sexo publicado entre las entidades asignadas a cada grupo."""
+    meses = _resumen().get("meses_comparables", list(range(1, 13)))
+    r = RegistroMunicipal
+    por_entidad = (
+        select(r.entidad, func.sum(r.eventos).label("eventos"),
+               func.sum(case((r.sexo == "Mujer", r.eventos), else_=0)).label("mujeres"))
+        .where(r.anio == anio, r.mes.in_(meses), r.sexo.in_(("Hombre", "Mujer")))
+        .group_by(r.entidad)
+        .subquery()
+    )
+    a = Asignacion
+    consulta = (
+        select(a.cluster.label("grupo"), func.count().label("entidades_asignadas"),
+               func.count(case((por_entidad.c.eventos > 0, 1))).label("entidades_con_datos"),
+               func.coalesce(func.sum(por_entidad.c.eventos), 0).label("eventos_con_sexo"),
+               func.coalesce(func.sum(por_entidad.c.mujeres), 0).label("eventos_mujeres"))
+        .select_from(a)
+        .outerjoin(por_entidad, por_entidad.c.entidad == a.entidad)
+        .where(a.anio == anio)
+        .group_by(a.cluster)
+        .order_by(a.cluster)
+    )
+    return {"anio": anio, "umbral_base_baja": UMBRAL_BASE_BAJA,
+            "grupos": [dict(fila) for fila in db.execute(consulta).mappings()]}
 
 
 @app.post("/predict", response_model=PredictOut)
@@ -254,7 +285,9 @@ SISTEMA_ANALISIS_PUEBLA = (
     "asignaciones de K-Means, explica la silueta y respalda la lectura con al menos un "
     "pico mensual observado del estado de Puebla. Los perfiles promedio sirven de contexto "
     "y se expresan como proporciones, nunca como conteos observados. Distingue esos dos tipos "
-    "de datos y aclara que los números de grupo son etiquetas. Menciona las fuentes como "
+    "de datos y aclara que los números de grupo son etiquetas. Si se aporta una línea base "
+    "nacional, sitúa las reasignaciones posteriores frente a ella y no las interpretes "
+    "como prueba de un cambio geográfico. Menciona las fuentes como "
     "[1] y [2] al usar su contexto. Una acción oficial documentada ofrece contexto, pero "
     "no está enlazada con los eventos individuales del cuadro ni demuestra causalidad. "
     "No atribuyas cambios a partidos, funcionarios, programas u operativos. No presupongas "
@@ -316,6 +349,10 @@ def analisis_puebla(db: Session = Depends(get_db)):
         "asignaciones_puebla": asignaciones,
         "eventos_mensuales_puebla": serie,
         "perfiles_promedio_de_entrenamiento": perfiles_modelo,
+        "reasignaciones_nacionales": next(
+            (item["transiciones"] for item in resumen_modelo.get("auditoria_kmeans", [])
+             if item["k"] == resumen_modelo["k"]), [],
+        ),
         "contexto_documentado": CONTEXTO_PUEBLA,
     }, ensure_ascii=False, sort_keys=True)
     db.close()

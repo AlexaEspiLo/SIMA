@@ -40,19 +40,40 @@ def post(ruta, cuerpo):
 
 
 def tabla_municipal(entidad, anio):
-    detalle = pd.DataFrame(get(f"/municipios/{entidad}", anio=int(anio))["registros"])
+    datos = get(f"/municipios/{entidad}", anio=int(anio))
+    umbral = datos.get("umbral_base_baja", 30)
+    detalle = pd.DataFrame(datos["registros"])
     if detalle.empty:
-        return pd.DataFrame(columns=["Hombre", "Mujer", "Total", "% mujeres"])
+        return pd.DataFrame(columns=["Hombre", "Mujer", "Total", "% mujeres"]), umbral
     tabla = detalle.pivot(index="municipio", columns="sexo", values="eventos").fillna(0)
     tabla = tabla.reindex(columns=["Hombre", "Mujer"], fill_value=0)
     tabla["Total"] = tabla.sum(axis=1)
     tabla["% mujeres"] = (100 * tabla["Mujer"] / tabla["Total"].replace(0, np.nan)).round(1)
-    return tabla.sort_values("Total", ascending=False)
+    tabla["Base del porcentaje"] = np.select(
+        [tabla["Total"].eq(0), tabla["Total"].lt(umbral)], ["Sin eventos", "Pocos eventos"], default="",
+    )
+    return tabla.sort_values("Total", ascending=False), umbral
+
+
+
+def tabla_respaldo(grupos):
+    return pd.DataFrame([
+        {"Grupo": g["cluster"], "Observaciones (entidad y año)": g["observaciones"],
+         "Entidades distintas": g["entidades"], "Menor conteo de eventos": g["eventos_min"],
+         "Mediana de eventos": g["eventos_mediana"],
+         "Observaciones con menos de 100 eventos": g["observaciones_menos_100"],
+         "Mes de mayor concentración": MESES[g["mes_pico"] - 1],
+         "% en ese mes": round(g["proporcion_pico"] * 100, 1)}
+        for g in grupos
+    ])
+
 
 
 try:
     salud = get("/health")
     resumen = get("/resumen")
+    auditoria = resumen.get("auditoria_kmeans", [])
+    diagnostico = next((item for item in auditoria if item["k"] == resumen["k"]), {})
 except Exception as e:
     st.error(f"No pude conectar con la API en {API}. ¿Está corriendo? Detalle: {e}")
     st.stop()
@@ -139,7 +160,13 @@ with t3:
                                   labels=dict(x="Mes", y="Grupo", color="% del periodo")),
                         use_container_width=True)
     eq = [c for c in ("share_mujeres", "share_menores", "share_nacional") if c in perf.columns]
-    tabla = tabla_municipal(entidad_foco, anio)
+    if diagnostico.get("grupos"):
+        st.markdown("**Cuántas observaciones respaldan cada grupo**")
+        st.dataframe(tabla_respaldo(diagnostico["grupos"]), use_container_width=True, hide_index=True)
+        st.caption("Una observación corresponde a una entidad en un año de entrenamiento. La mediana y el mínimo "
+                   "son conteos de eventos por observación. El porcentaje del mes se obtiene al promediar "
+                   "los perfiles de sus integrantes.")
+    tabla, umbral_municipal = tabla_municipal(entidad_foco, anio)
     if not tabla.empty:
         st.subheader(f"Eventos por municipio y sexo en {entidad_foco}, {anio}")
         st.caption("Municipio donde se registró el procedimiento. Periodo común: " + ", ".join(MESES[m-1] for m in comunes))
@@ -147,10 +174,37 @@ with t3:
             "Hombre": "Eventos de hombres", "Mujer": "Eventos de mujeres",
             "Total": "Total de eventos", "% mujeres": "% de eventos de mujeres",
         }))
+        st.caption(f"Menos de {umbral_municipal} eventos se marcan como pocos eventos. Con una base "
+                   "pequeña, uno o dos registros pueden cambiar mucho el porcentaje.")
         municipio = st.selectbox("Municipio de registro", tabla.index)
         st.bar_chart(tabla.loc[municipio, ["Hombre", "Mujer"]])
+
+    st.subheader(f"Eventos registrados de mujeres por grupo · {anio}")
+    datos_equidad = get("/equidad/grupos", anio=int(anio))
+    equidad = pd.DataFrame(datos_equidad["grupos"])
+    if equidad.empty or not equidad["eventos_con_sexo"].any():
+        st.info("No hay desglose por sexo disponible para los grupos del año seleccionado.")
+    else:
+        base = equidad["eventos_con_sexo"].replace(0, np.nan)
+        equidad["% de eventos de mujeres"] = (100 * equidad["eventos_mujeres"] / base).round(1)
+        equidad["Entidades con datos"] = (
+            equidad["entidades_con_datos"].astype(str) + " de " + equidad["entidades_asignadas"].astype(str)
+        )
+        umbral_grupo = datos_equidad["umbral_base_baja"]
+        equidad["Base del porcentaje"] = np.select(
+            [base.isna(), base.lt(umbral_grupo)], ["Sin registros", "Pocos eventos"], default="",
+        )
+        st.dataframe(equidad.rename(columns={
+            "grupo": "Grupo", "eventos_mujeres": "Eventos de mujeres", "eventos_con_sexo": "Eventos con sexo registrado",
+        })[["Grupo", "Entidades con datos", "Eventos de mujeres", "Eventos con sexo registrado",
+           "% de eventos de mujeres", "Base del porcentaje"]], use_container_width=True, hide_index=True)
+        st.caption("Se suman los eventos de las entidades asignadas al grupo en el año seleccionado. El porcentaje "
+                   "divide los eventos de mujeres entre todos los eventos con sexo registrado. "
+                   "Es una proporción de eventos y describe su composición.")
+
     if eq:
-        st.markdown("**Equidad: composición por grupo** (proporción promedio de los eventos)")
+        st.markdown("**Composición media de los perfiles de entrenamiento** (cada entidad y año cuenta por igual)")
+
         etiquetas = {"share_mujeres": "Mujeres", "share_menores": "Menores de edad", "share_nacional": "Peso nacional"}
         long = perf[eq].reset_index().melt(id_vars="cluster", var_name="indicador", value_name="proporcion")
         long["indicador"] = long["indicador"].map(etiquetas)
@@ -181,8 +235,38 @@ with t3:
                    "mayor separación. Para la similitud entre grupos vecinos se usa Davies-Bouldin, "
                    "donde un valor más bajo es preferible. La estabilidad se mide con el índice ARI.")
 
+
+    if auditoria:
+        with st.expander("Comparación de K-Means con 4, 5 y 8 grupos"):
+            filas_auditoria = []
+            for candidato in auditoria:
+                siluetas = [valor for valor in candidato["siluetas_validacion"] if valor is not None]
+                fila = {
+                    "Número de grupos": candidato["k"],
+                    "Modelo en uso": "Sí" if candidato["k"] == resumen["k"] else "",
+                    "Silueta en entrenamiento": candidato["silueta"],
+                    "Silueta media de validación": sum(siluetas) / len(siluetas) if siluetas else None,
+                    "Estabilidad al repetir el análisis (ARI)": candidato["ari_remuestreo"],
+                    "Observaciones del grupo más pequeño": min(g["observaciones"] for g in candidato["grupos"]),
+                }
+                for prueba in candidato["transiciones"]:
+                    fila[f'{prueba["anio_ref"]} a {prueba["anio"]}'] = f'{prueba["cambios"]} de {prueba["comparables"]}'
+                filas_auditoria.append(fila)
+            st.dataframe(pd.DataFrame(filas_auditoria).round(3), use_container_width=True, hide_index=True)
+            if resumen.get("seleccion_k") == "fijado":
+                st.caption(f"Se fijó el modelo en {resumen['k']} grupos. Para la corrida oficial se consideraron "
+                           "el respaldo del grupo más pequeño y la silueta de los pliegues reservados. "
+                           "Las tasas de 2025 y 2026 se muestran como diagnóstico descriptivo posterior.")
+            anterior = next((item for item in auditoria if item["k"] == 8), None)
+            if anterior and resumen["k"] != 8:
+                st.markdown("**Tamaño de los grupos del modelo anterior**")
+                st.dataframe(tabla_respaldo(anterior["grupos"]), use_container_width=True, hide_index=True)
+                st.caption("Los picos de los grupos con pocas observaciones deben leerse junto con el número "
+                           "de entidades y eventos.")
+
+
 with t4:
-    st.subheader("¿Cambió la geografía después del año de corte?")
+    st.subheader("Cambios de grupo antes y después del año de corte")
     historico = pd.DataFrame(get(f"/seasonality/{entidad_foco}")["serie"])
     historico = historico[historico.mes.isin(comunes)].copy()
     denominador = historico.groupby("anio").eventos.transform("sum")
@@ -198,13 +282,41 @@ with t4:
     comparacion_mensual.update_xaxes(tickvals=comunes, ticktext=[MESES[m - 1] for m in comunes])
     comparacion_mensual.update_traces(line_width=3)
     st.plotly_chart(comparacion_mensual)
-    st.caption(f"El modelo se entrenó con datos hasta {resumen['train_end']}. Los años posteriores se asignan "
-               "a los grupos ya aprendidos y se compara con el último año de entrenamiento de cada entidad.")
+    st.caption(f"El modelo se entrenó con datos hasta {resumen['train_end']}. Los años posteriores "
+               "se comparan con las asignaciones del último año de entrenamiento.")
+    transiciones = diagnostico.get("transiciones", [])
+    if transiciones:
+        cambios_resumen = pd.DataFrame(transiciones)
+        cambios_resumen["Comparación"] = (
+            cambios_resumen["anio_ref"].astype(str) + " a " + cambios_resumen["anio"].astype(str)
+        )
+        cambios_resumen["% que cambió de grupo"] = (
+            100 * cambios_resumen["cambios"] / cambios_resumen["comparables"].replace(0, np.nan)
+        ).round(1)
+        cambios_resumen["Tipo"] = np.where(cambios_resumen["es_linea_base"], "Línea base", "Periodo posterior")
+        cambios_resumen["Cohorte fija (cambios / total)"] = (
+            cambios_resumen["cambios_cohorte"].astype(str) + " de " + cambios_resumen["cohorte"].astype(str)
+        )
+        st.plotly_chart(px.bar(cambios_resumen, x="Comparación", y="% que cambió de grupo",
+                               color="Tipo", color_discrete_map={"Línea base": "#0072B2", "Periodo posterior": "#007A5E"},
+                               range_y=[0, 100]), use_container_width=True)
+        st.dataframe(cambios_resumen.rename(columns={
+            "cambios": "Entidades que cambiaron", "comparables": "Entidades comparables",
+        })[["Comparación", "Tipo", "Entidades que cambiaron", "Entidades comparables",
+           "% que cambió de grupo", "Cohorte fija (cambios / total)"]], use_container_width=True, hide_index=True)
+        st.caption("La línea base compara dos años usados para entrenar el mismo modelo. La cohorte fija conserva "
+                   "las mismas entidades en todas las comparaciones. Las reasignaciones describen sensibilidad "
+                   "de los grupos; por sí solas no demuestran un cambio en la geografía de los eventos.")
     cam = pd.DataFrame(get("/cambios"))
-    if len(cam):
-        pct = cam.groupby("anio", as_index=False)["cambio"].mean()
-        pct["% de entidades que cambian de grupo"] = (pct["cambio"] * 100).round(1)
-        st.plotly_chart(px.bar(pct, x="anio", y="% de entidades que cambian de grupo"), use_container_width=True)
+    if not cam.empty:
+        cam = cam.loc[cam["anio_ref"] == resumen["train_end"]]
+    if not cam.empty:
+        if not transiciones:
+            pct = cam.groupby("anio", as_index=False)["cambio"].mean()
+            pct["% de entidades que cambian de grupo"] = (pct["cambio"] * 100).round(1)
+            st.plotly_chart(px.bar(pct, x="anio", y="% de entidades que cambian de grupo"), use_container_width=True)
+        st.markdown("**Detalle por entidad de los periodos posteriores**")
+
         solo = st.checkbox("Mostrar solo entidades que cambiaron", value=True)
         cambios_visibles = cam.loc[cam["cambio"] == 1] if solo else cam
         cambios_visibles = cambios_visibles.assign(
@@ -271,7 +383,7 @@ with caso:
                         f"en el grupo {int(referencia['cluster'])} en {anio_ref}.")
 
         st.markdown("#### 2. Revisa la sede y el desglose por sexo")
-        sedes = tabla_municipal("Puebla", anio)
+        sedes, umbral_sede = tabla_municipal("Puebla", anio)
         sedes = sedes.loc[sedes["Total"] > 0]
         if sedes.empty:
             st.info("Este periodo no tiene desglose municipal disponible.")
@@ -281,6 +393,9 @@ with caso:
             st.write(f"**{sede}** registró **{int(fila['Total']):,} eventos** en el periodo, "
                      f"de los cuales **{int(fila['Mujer']):,}** fueron registros de mujeres "
                      f"(**{fila['% mujeres']:.1f} %**).")
+            if fila["Total"] < umbral_sede:
+                st.warning(f"La sede tiene menos de {umbral_sede} eventos. Uno o dos registros pueden "
+                           "cambiar mucho el porcentaje. Consulta el conteo junto con la proporción.")
             st.caption("El municipio identifica la sede o el inicio del procedimiento. "
                        "El porcentaje usa como denominador todos los eventos de esa sede en el periodo.")
 

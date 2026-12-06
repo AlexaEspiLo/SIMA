@@ -67,7 +67,7 @@ set -a
 source .env
 set +a
 venv/bin/python -m etl.etl --input data/raw --s3-bucket "$S3_BUCKET" &&
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 venv/bin/python -m ml.train --train-end 2024 --s3-bucket "$S3_BUCKET" &&
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 venv/bin/python -m ml.train --train-end 2024 --k 4 --s3-bucket "$S3_BUCKET" &&
 venv/bin/python -m api.load_data
 ```
 

@@ -39,7 +39,7 @@ if [[ "${DATABASE_URL:-}" != postgresql* ]]; then
   exit 1
 fi
 ./venv/bin/python -m etl.etl --input data/raw
-./venv/bin/python -m ml.train --train-end 2024
+./venv/bin/python -m ml.train --train-end 2024 --k 4
 ./venv/bin/python -m api.load_data
 
 echo "== 6. Servicios systemd =="

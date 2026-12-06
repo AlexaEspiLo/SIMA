@@ -39,7 +39,7 @@ En Windows, desde la raíz del proyecto, usa un entorno con las dependencias de 
 
 ```powershell
 .\venv\Scripts\python.exe -m etl.etl --input data/raw
-.\venv\Scripts\python.exe -m ml.train --train-end 2024
+.\venv\Scripts\python.exe -m ml.train --train-end 2024 --k 4
 .\venv\Scripts\python.exe -m api.load_data
 .\venv\Scripts\python.exe -m uvicorn api.main:app --port 8000
 ```
@@ -56,7 +56,25 @@ La serie descriptiva conserva todos los meses publicados. El modelo compara ener
 
 ### Selección e interpretación
 
-K-Means minimiza distancias cuadráticas al centro en el espacio estandarizado y reducido por PCA. Permite aplicar los mismos centros a registros posteriores. Se selecciona el mayor valor de silueta entre los candidatos **K-Means** con al menos tres grupos. Ward y GMM actúan como comparadores. Una silueta cercana a cero indica perfiles que también se parecen a grupos vecinos. Para interpretar una reasignación consulta las proporciones mensuales de la entidad y los perfiles del entrenamiento. El tamaño de los grupos, el ARI por remuestreo y las siluetas en tres pliegues complementan la comparación. Los pliegues se calculan en entrenamiento reajustando escalador, PCA y centros; el valor de k ya fue seleccionado, por lo que esta medida es descriptiva. Los años posteriores se reservan para el contraste temporal.
+K-Means agrupa perfiles por cercanía en el espacio estandarizado y reducido por PCA. Ward y GMM se conservan como comparadores. La corrida oficial usa **k = 4**, fijado después de comparar las tres variantes con los mismos 62 registros entidad-año de entrenamiento. El corte temporal permanece en 2024.
+
+| Grupos | Silueta de entrenamiento | Silueta media en tres pliegues | ARI por remuestreo | Menor grupo, observaciones | 2023 a 2024 | 2024 a 2025 | 2024 a 2026 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 0.143 | 0.061 | 0.447 | 11 | 25 de 31 | 20 de 30 | 20 de 29 |
+| 5 | 0.171 | 0.046 | 0.482 | 4 | 25 de 31 | 21 de 30 | 20 de 29 |
+| 8 | 0.182 | 0.013 | 0.490 | 1 | 27 de 31 | 24 de 30 | 20 de 29 |
+
+Cuatro grupos ofrecen mayor respaldo mínimo y mejor silueta media de validación, a cambio de una silueta de entrenamiento y un ARI de remuestreo menores. Las siluetas de los tres pliegues con k = 4 son 0.021, 0.094 y 0.067. La separación sigue siendo baja. Los pliegues reajustan escalado, PCA y centros. Son una comparación interna de candidatos, sin una estimación externa independiente. Las reasignaciones de 2025 y 2026 se reservan para el contraste descriptivo.
+
+El grupo 5 del modelo anterior tenía cuatro observaciones de cuatro entidades, una mediana de 812 eventos y un pico medio de 46.2 % en septiembre. El grupo 7 tenía una observación, Jalisco en 2024, con 42 eventos y 22 en junio (52.4 %). El tablero muestra las observaciones y entidades distintas, el mínimo, la mediana y los picos para todos los grupos. Con cuatro grupos, los tamaños de entrenamiento son 20, 13, 11 y 18 observaciones.
+
+### Línea base y alcance temporal
+
+Con ocho grupos, 27 de 31 entidades cambiaron entre 2023 y 2024 (87.1 %), por encima de 24 de 30 en 2025 (80.0 %) y 20 de 29 en 2026 (69.0 %). Con cuatro grupos, la línea base es **25 de 31 (80.6 %)**, seguida de **20 de 30 (66.7 %)** y **20 de 29 (69.0 %)**. Al mantener las mismas 29 entidades para las tres comparaciones, se obtienen 23, 19 y 20 cambios. La alta reasignación dentro del entrenamiento y la baja separación impiden afirmar que los porcentajes posteriores demuestren un cambio geográfico excepcional. El contraste muestra asignaciones del mismo modelo y usa 2024 como referencia fija para 2025 y 2026.
+
+### Equidad y denominadores
+
+El tablero muestra los conteos de mujeres y el total con sexo registrado por municipio y por grupo del año elegido. El porcentaje por grupo divide la suma de eventos de mujeres entre la suma de eventos con sexo registrado de sus entidades. En los perfiles de entrenamiento, cada observación entidad-año aporta el mismo peso, por lo que esa media es una medida distinta. Se marcan como bases pequeñas los denominadores menores de 30 eventos. Es una señal de lectura: con 0 de 13, un registro adicional de una mujer movería la proporción cerca de siete puntos porcentuales. Los resultados siguen siendo descriptivos.
 
 El asistente devuelve `fuente=plantilla` cuando el servicio de IA está inactivo o falla. Para probar una integración real, configura la clave y un modelo habilitado en tu cuenta. Compara la respuesta con los valores de `GET /perfiles`. El repositorio excluye el archivo de credenciales.
 
@@ -69,9 +87,9 @@ El control contra el cuadro 3.1 reproduce los totales nacionales anuales de 2024
 | 2023 | 4,611 | 30.7 % | 3 |
 | 2024 | 7,401 | 36.6 % | 2 |
 | 2025 | 867 | 26.5 % | 2 |
-| 2026 | 293 | 14.3 % | 4 |
+| 2026 | 293 | 14.3 % | 0 |
 
-Con el modelo entrenado en 2023 y 2024, Puebla conservó el grupo 2 en 2025 y pasó al grupo 4 en 2026. Los identificadores pertenecen a esta corrida. El modelo final obtuvo una silueta de 0.182 y un ARI por remuestreo de 0.490. Las siluetas de validación fueron 0.018, 0.021 y −0.001, lo que indica escasa separación en los pliegues de validación. El tablero permite contrastar las asignaciones con los conteos municipales y el perfil mensual. Las cifras de 2026 son preliminares.
+Con cuatro grupos, Puebla conservó el grupo 2 en 2025 y pasó al grupo 0 en 2026. Enero fue el mes con más registros en 2024 y 2025 y julio lo fue en 2026. Los números de grupo son identificadores de esta corrida. Las cifras de 2026 son preliminares.
 
 Con SQLite cargada, ejecuta `python -m tests.verificar_local` para comprobar la API, inferencia, conciliación municipal y ejecución de Streamlit sobre un puerto local temporal.
 
@@ -112,7 +130,7 @@ streamlit run app/streamlit_app.py     # terminal 2  -> http://localhost:8501
 | K-Means, Ward y GMM con k = 2…8 | Compara familias de algoritmos |
 | Silueta, Davies-Bouldin, Calinski-Harabasz | Métricas internas (no hay etiquetas reales) |
 | Estabilidad por 50 remuestreos del 80 % (ARI) | Mide si los grupos son robustos |
-| k elegido por silueta con k ≥ 3 (`--k-min-select`) | Interpretabilidad; se puede forzar con `--k` |
+| Cuatro grupos en la corrida oficial (`--k 4`) | Mayor respaldo mínimo y mejor silueta media de los pliegues entre las tres variantes auditadas |
 | Split temporal | Los años posteriores al corte se asignan a grupos ya aprendidos (cambio de régimen) |
 | η² y ARI sin variable de tamaño | Chequeo de si los grupos son solo tamaño |
 
@@ -120,7 +138,7 @@ streamlit run app/streamlit_app.py     # terminal 2  -> http://localhost:8501
 
 - SIMA usa los cuadros estadísticos agregados publicados por SEGOB. La [ficha de la UPMRIP](https://portales.segob.gob.mx/es/PoliticaMigratoria/EvPerMigrIrreg) explica su origen administrativo y los resguardos en la publicación. Para una entidad pública, la [Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf) es la referencia si se llegaran a tratar datos personales. SIMA trabaja con los cuadros públicos agregados y no incorpora expedientes ni identificadores individuales.
 - Gemini recibe cifras agregadas y contexto público. Los secretos se guardan fuera de Git. En EC2, el archivo de configuración tiene permisos 600 y el acceso a S3 se realiza con el rol de instancia.
-- El control de sesgo compara los grupos con y sin peso nacional. Su ARI de 0.522 indica que esta variable sigue influyendo. La medición describe sensibilidad del agrupamiento, y no evalúa discriminación ni igualdad de acceso.
+- El control de sesgo compara los grupos con y sin peso nacional. En la corrida con cuatro grupos, el ARI con y sin esa variable es 0.337. La medición describe sensibilidad del agrupamiento, y no evalúa discriminación ni igualdad de acceso.
 - Lenguaje: "eventos registrados", sin asociar migración con delito.
 - La IA recibe únicamente estadísticas de grupo; su instrucción prohíbe inferir sobre personas o causas.
 - La interfaz muestra limitaciones y distingue datos sintéticos de reales.
@@ -138,7 +156,7 @@ La [guía para el laboratorio AWS](docs/despliegue_aws.md) explica cómo configu
 
 ## Endpoints principales
 `GET /health` · `GET /resumen` · `GET /metrics` · `GET /clusters?anio=` · `GET /clusters/{entidad}` ·
-`GET /perfiles` · `GET /cambios` · `GET /serie/nacional` · `GET /seasonality/{entidad}` ·
+`GET /perfiles` · `GET /cambios` · `GET /equidad/grupos?anio=` · `GET /serie/nacional` · `GET /seasonality/{entidad}` ·
 `POST /predict` · `POST /explain`
 
 ## Autor

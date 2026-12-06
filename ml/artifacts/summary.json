@@ -11,23 +11,319 @@
     9
   ],
   "silueta_validacion_3_pliegues": [
-    0.01794490932250398,
-    0.02073996141480387,
-    -0.0005735313103024692
+    0.020913632805094524,
+    0.09397713472301288,
+    0.06740193118148757
   ],
   "origen_datos": "real",
-  "k": 8,
+  "k": 4,
   "train_end": 2024,
+  "seleccion_k": "fijado",
+  "auditoria_kmeans": [
+    {
+      "k": 4,
+      "silueta": 0.14325121980623162,
+      "ari_remuestreo": 0.44734325983826606,
+      "siluetas_validacion": [
+        0.020913632805094524,
+        0.09397713472301288,
+        0.06740193118148757
+      ],
+      "grupos": [
+        {
+          "cluster": 0,
+          "observaciones": 20,
+          "entidades": 16,
+          "eventos_min": 42,
+          "eventos_mediana": 5253.0,
+          "observaciones_menos_100": 1,
+          "mes_pico": 9,
+          "proporcion_pico": 0.20121954528119076
+        },
+        {
+          "cluster": 1,
+          "observaciones": 13,
+          "entidades": 13,
+          "eventos_min": 161,
+          "eventos_mediana": 3249.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 4,
+          "proporcion_pico": 0.19060741935437953
+        },
+        {
+          "cluster": 2,
+          "observaciones": 11,
+          "entidades": 11,
+          "eventos_min": 455,
+          "eventos_mediana": 4731.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 1,
+          "proporcion_pico": 0.32243382466893383
+        },
+        {
+          "cluster": 3,
+          "observaciones": 18,
+          "entidades": 16,
+          "eventos_min": 41,
+          "eventos_mediana": 1278.0,
+          "observaciones_menos_100": 3,
+          "mes_pico": 3,
+          "proporcion_pico": 0.20259694956512067
+        }
+      ],
+      "transiciones": [
+        {
+          "anio_ref": 2023,
+          "anio": 2024,
+          "es_linea_base": true,
+          "comparables": 31,
+          "cambios": 25,
+          "cohorte": 29,
+          "cambios_cohorte": 23
+        },
+        {
+          "anio_ref": 2024,
+          "anio": 2025,
+          "es_linea_base": false,
+          "comparables": 30,
+          "cambios": 20,
+          "cohorte": 29,
+          "cambios_cohorte": 19
+        },
+        {
+          "anio_ref": 2024,
+          "anio": 2026,
+          "es_linea_base": false,
+          "comparables": 29,
+          "cambios": 20,
+          "cohorte": 29,
+          "cambios_cohorte": 20
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "silueta": 0.17090742676329548,
+      "ari_remuestreo": 0.4821974110488361,
+      "siluetas_validacion": [
+        -0.05628297856080845,
+        0.13007761511614643,
+        0.06309247721221442
+      ],
+      "grupos": [
+        {
+          "cluster": 0,
+          "observaciones": 8,
+          "entidades": 6,
+          "eventos_min": 6368,
+          "eventos_mediana": 100304.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 9,
+          "proporcion_pico": 0.16428942322027462
+        },
+        {
+          "cluster": 1,
+          "observaciones": 13,
+          "entidades": 12,
+          "eventos_min": 455,
+          "eventos_mediana": 7401.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 1,
+          "proporcion_pico": 0.309454058223903
+        },
+        {
+          "cluster": 2,
+          "observaciones": 17,
+          "entidades": 16,
+          "eventos_min": 42,
+          "eventos_mediana": 2020.0,
+          "observaciones_menos_100": 1,
+          "mes_pico": 5,
+          "proporcion_pico": 0.17206596142904487
+        },
+        {
+          "cluster": 3,
+          "observaciones": 20,
+          "entidades": 18,
+          "eventos_min": 41,
+          "eventos_mediana": 1401.0,
+          "observaciones_menos_100": 3,
+          "mes_pico": 3,
+          "proporcion_pico": 0.1990655420330146
+        },
+        {
+          "cluster": 4,
+          "observaciones": 4,
+          "entidades": 4,
+          "eventos_min": 187,
+          "eventos_mediana": 812.5,
+          "observaciones_menos_100": 0,
+          "mes_pico": 9,
+          "proporcion_pico": 0.46205791007838704
+        }
+      ],
+      "transiciones": [
+        {
+          "anio_ref": 2023,
+          "anio": 2024,
+          "es_linea_base": true,
+          "comparables": 31,
+          "cambios": 25,
+          "cohorte": 29,
+          "cambios_cohorte": 23
+        },
+        {
+          "anio_ref": 2024,
+          "anio": 2025,
+          "es_linea_base": false,
+          "comparables": 30,
+          "cambios": 21,
+          "cohorte": 29,
+          "cambios_cohorte": 20
+        },
+        {
+          "anio_ref": 2024,
+          "anio": 2026,
+          "es_linea_base": false,
+          "comparables": 29,
+          "cambios": 20,
+          "cohorte": 29,
+          "cambios_cohorte": 20
+        }
+      ]
+    },
+    {
+      "k": 8,
+      "silueta": 0.18184331405836845,
+      "ari_remuestreo": 0.4898983851151688,
+      "siluetas_validacion": [
+        0.017944909322503953,
+        0.020739961414803856,
+        -0.0005735313103024081
+      ],
+      "grupos": [
+        {
+          "cluster": 0,
+          "observaciones": 7,
+          "entidades": 5,
+          "eventos_min": 21216,
+          "eventos_mediana": 151577.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 9,
+          "proporcion_pico": 0.1674569359416204
+        },
+        {
+          "cluster": 1,
+          "observaciones": 13,
+          "entidades": 13,
+          "eventos_min": 161,
+          "eventos_mediana": 4138.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 4,
+          "proporcion_pico": 0.20023879177224937
+        },
+        {
+          "cluster": 2,
+          "observaciones": 11,
+          "entidades": 11,
+          "eventos_min": 455,
+          "eventos_mediana": 4731.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 1,
+          "proporcion_pico": 0.32243382466893383
+        },
+        {
+          "cluster": 3,
+          "observaciones": 15,
+          "entidades": 13,
+          "eventos_min": 67,
+          "eventos_mediana": 2106.0,
+          "observaciones_menos_100": 2,
+          "mes_pico": 2,
+          "proporcion_pico": 0.19618622688092163
+        },
+        {
+          "cluster": 4,
+          "observaciones": 7,
+          "entidades": 7,
+          "eventos_min": 41,
+          "eventos_mediana": 1021.0,
+          "observaciones_menos_100": 1,
+          "mes_pico": 7,
+          "proporcion_pico": 0.20831041374030676
+        },
+        {
+          "cluster": 5,
+          "observaciones": 4,
+          "entidades": 4,
+          "eventos_min": 187,
+          "eventos_mediana": 812.5,
+          "observaciones_menos_100": 0,
+          "mes_pico": 9,
+          "proporcion_pico": 0.46205791007838704
+        },
+        {
+          "cluster": 6,
+          "observaciones": 4,
+          "entidades": 4,
+          "eventos_min": 418,
+          "eventos_mediana": 1146.0,
+          "observaciones_menos_100": 0,
+          "mes_pico": 5,
+          "proporcion_pico": 0.3064385529019154
+        },
+        {
+          "cluster": 7,
+          "observaciones": 1,
+          "entidades": 1,
+          "eventos_min": 42,
+          "eventos_mediana": 42.0,
+          "observaciones_menos_100": 1,
+          "mes_pico": 6,
+          "proporcion_pico": 0.5238095238095238
+        }
+      ],
+      "transiciones": [
+        {
+          "anio_ref": 2023,
+          "anio": 2024,
+          "es_linea_base": true,
+          "comparables": 31,
+          "cambios": 27,
+          "cohorte": 29,
+          "cambios_cohorte": 25
+        },
+        {
+          "anio_ref": 2024,
+          "anio": 2025,
+          "es_linea_base": false,
+          "comparables": 30,
+          "cambios": 24,
+          "cohorte": 29,
+          "cambios_cohorte": 23
+        },
+        {
+          "anio_ref": 2024,
+          "anio": 2026,
+          "es_linea_base": false,
+          "comparables": 29,
+          "cambios": 20,
+          "cohorte": 29,
+          "cambios_cohorte": 20
+        }
+      ]
+    }
+  ],
   "n_entrenamiento": 62,
   "n_prueba": 59,
   "n_componentes_pca": 8,
-  "varianza_pca": 0.9108569374942578,
-  "silhouette": 0.18184331405836826,
-  "davies_bouldin": 1.242758811072505,
-  "calinski_harabasz": 10.434553483205036,
-  "estabilidad": 0.4898983851151688,
-  "eta2_tamano": 0.7574142098362455,
-  "ari_sin_tamano": 0.5220044450457878,
+  "varianza_pca": 0.9108569374942579,
+  "silhouette": 0.14325121980623162,
+  "davies_bouldin": 1.6513866448550458,
+  "calinski_harabasz": 9.602350476466631,
+  "estabilidad": 0.44734325983826606,
+  "eta2_tamano": 0.17205907564619177,
+  "ari_sin_tamano": 0.33693606254330427,
   "columnas_modelo": [
     "log_share_nacional",
     "mes_01",

@@ -83,6 +83,66 @@ def evaluar_candidatos(Z, k_max=8):
     return pd.DataFrame(filas, columns=["algoritmo", "k", "silhouette", "davies_bouldin", "calinski_harabasz", "estabilidad"])
 
 
+
+def validar_kmeans(muestra, k):
+    """Silueta en pliegues de entrenamiento reservados, con escalado y PCA propios."""
+    siluetas = []
+    for ajuste, prueba in KFold(n_splits=3, shuffle=True, random_state=SEMILLA).split(muestra):
+        escala, proyeccion = preparar(muestra.iloc[ajuste])
+        z_ajuste = proyeccion.transform(escala.transform(muestra.iloc[ajuste]))
+        z_prueba = proyeccion.transform(escala.transform(muestra.iloc[prueba]))
+        etiquetas = KMeans(n_clusters=k, n_init=20, random_state=SEMILLA).fit(z_ajuste).predict(z_prueba)
+        valor = metricas(z_prueba, etiquetas)[0]
+        siluetas.append(float(valor) if np.isfinite(valor) else None)
+    return siluetas
+
+
+def asignar_grupos(Ztr, Zall, pesos, k):
+    modelo = KMeans(n_clusters=k, n_init=20, random_state=SEMILLA).fit(Ztr)
+    # Ordénalos por peso nacional medio para conservar la convención de etiquetas.
+    orden = pesos.groupby(modelo.labels_).mean().sort_values(ascending=False).index
+    mapa = np.zeros(k, dtype=int)
+    mapa[orden] = np.arange(len(orden))
+    return modelo, mapa, mapa[modelo.predict(Zall)]
+
+
+def comparar_periodos(asignaciones, corte):
+    """Contrasta pares de años y una cohorte fija con observaciones en todos los años mostrados."""
+    tabla = asignaciones.pivot(index="entidad", columns="anio", values="cluster")
+    entrenamiento = [int(anio) for anio in tabla.columns if anio <= corte]
+    referencia = entrenamiento[-1]
+    pares = [(referencia, int(anio)) for anio in tabla.columns if anio > corte]
+    if len(entrenamiento) > 1:
+        pares.insert(0, (entrenamiento[-2], referencia))
+    visibles = sorted({anio for par in pares for anio in par})
+    cohorte = tabla[visibles].dropna()
+    filas = []
+    for anterior, posterior in pares:
+        par = tabla[[anterior, posterior]].dropna()
+        filas.append({
+            "anio_ref": anterior, "anio": posterior, "es_linea_base": posterior <= corte,
+            "comparables": len(par), "cambios": int(par[anterior].ne(par[posterior]).sum()),
+            "cohorte": len(cohorte), "cambios_cohorte": int(cohorte[anterior].ne(cohorte[posterior]).sum()),
+        })
+    return filas
+
+
+def respaldo_grupos(entrenamiento, meses):
+    cols_mes = [f"mes_{mes:02d}" for mes in meses]
+    filas = []
+    for grupo, muestra in entrenamiento.groupby("cluster"):
+        perfil = muestra[cols_mes].mean()
+        pico = perfil.idxmax()
+        filas.append({
+            "cluster": int(grupo), "observaciones": len(muestra), "entidades": int(muestra.entidad.nunique()),
+            "eventos_min": int(muestra.eventos_anio.min()), "eventos_mediana": float(muestra.eventos_anio.median()),
+            "observaciones_menos_100": int(muestra.eventos_anio.lt(100).sum()),
+            "mes_pico": int(pico[-2:]), "proporcion_pico": float(perfil[pico]),
+        })
+    return filas
+
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--train-end", type=int, default=2023, help="último año de ENTRENAMIENTO")
@@ -113,33 +173,32 @@ def main():
     print(f"[ML] PCA: {pca.n_components_} componentes, varianza explicada = {pca.explained_variance_ratio_.sum():.1%}")
 
     cand = evaluar_candidatos(Ztr)
-    km_c = cand[(cand.algoritmo == "kmeans") & (cand.k >= args.k_min_select)]
-    k = args.k or int(km_c.sort_values("silhouette", ascending=False).iloc[0]["k"])
-    # Validación adicional fuera de muestra, con escalado y PCA propios de cada pliegue.
-    muestra = F.loc[train, cols].reset_index(drop=True)
-    cv = []
-    for ajuste, prueba in KFold(n_splits=3, shuffle=True, random_state=SEMILLA).split(muestra):
-        escala, proyeccion = preparar(muestra.iloc[ajuste])
-        z_ajuste = proyeccion.transform(escala.transform(muestra.iloc[ajuste]))
-        z_prueba = proyeccion.transform(escala.transform(muestra.iloc[prueba]))
-        etiquetas = KMeans(n_clusters=k, n_init=20, random_state=SEMILLA).fit(z_ajuste).predict(z_prueba)
-        valor = metricas(z_prueba, etiquetas)[0]
-        cv.append(float(valor) if np.isfinite(valor) else None)
+    candidatos_kmeans = cand[cand.algoritmo == "kmeans"]
+    elegibles = candidatos_kmeans[candidatos_kmeans.k >= args.k_min_select]
+    k = args.k or int(elegibles.sort_values("silhouette", ascending=False).iloc[0]["k"])
     cand["es_final"] = (cand.algoritmo == "kmeans") & (cand.k == k)
     print(f"[ML] k elegido: {k}")
     print(cand.round(3).to_string(index=False))
 
-    # Modelo final
-    km = KMeans(n_clusters=k, n_init=20, random_state=SEMILLA).fit(Ztr)
-    # Se ordenan los grupos de mayor a menor peso nacional promedio para que 0 = el de mayor volumen relativo
-    peso = F.loc[train, "log_share_nacional"].groupby(km.labels_).mean()
-    orden = peso.sort_values(ascending=False).index.tolist()
-    label_map = np.zeros(k, dtype=int)
-    for nuevo, viejo in enumerate(orden):
-        label_map[viejo] = nuevo
-
     Zall = pca.transform(sc.transform(F[cols]))
-    F["cluster"] = label_map[km.predict(Zall)]
+    muestra = F.loc[train, cols].reset_index(drop=True)
+    pesos = F.loc[train, "log_share_nacional"]
+    auditoria = []
+    for candidato in candidatos_kmeans[candidatos_kmeans.k.isin({4, 5, 8, k})].itertuples():
+        modelo, mapa, etiquetas = asignar_grupos(Ztr, Zall, pesos, candidato.k)
+        asignaciones = F[["entidad", "anio", "eventos_anio", *[f"mes_{m:02d}" for m in meses]]].assign(
+            cluster=etiquetas,
+        )
+        siluetas = validar_kmeans(muestra, candidato.k)
+        auditoria.append({
+            "k": candidato.k, "silueta": float(candidato.silhouette),
+            "ari_remuestreo": float(candidato.estabilidad), "siluetas_validacion": siluetas,
+            "grupos": respaldo_grupos(asignaciones.loc[train], meses),
+            "transiciones": comparar_periodos(asignaciones, args.train_end),
+        })
+        if candidato.k == k:
+            km, label_map, cv = modelo, mapa, siluetas
+            F["cluster"] = etiquetas
     F["split"] = np.where(train, "entrenamiento", "prueba")
 
     # Cambio de régimen: comparar cada entidad en los años de prueba contra su último año de entrenamiento
@@ -174,6 +233,7 @@ def main():
     resumen = {
         "meses_comparables": meses, "silueta_validacion_3_pliegues": cv,
         "origen_datos": origen, "k": k, "train_end": args.train_end,
+        "seleccion_k": "fijado" if args.k else "mayor_silueta", "auditoria_kmeans": auditoria,
         "n_entrenamiento": n_tr, "n_prueba": n_te, "n_componentes_pca": int(pca.n_components_),
         "varianza_pca": float(pca.explained_variance_ratio_.sum()),
         "silhouette": float(fin.silhouette), "davies_bouldin": float(fin.davies_bouldin),
